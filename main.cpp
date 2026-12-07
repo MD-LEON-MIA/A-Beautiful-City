@@ -297,10 +297,93 @@ glEnd();
 
 
 }
+//ob7
+void tree5(){glBegin(GL_QUADS);  ///Bottom tree5   ///
+   glColor3ub(75,35,5);
+    glVertex2f(280, 0);
+    glVertex2f(285, 0);
+    glVertex2f(285, 20);
+    glVertex2f(280, 20);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(275, 10);
+    glVertex2f(290, 10);
+    glVertex2f(282.5, 40);
+    glVertex2f(282.5, 40);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(276, 15);
+    glVertex2f(289, 15);
+    glVertex2f(282.5, 45);
+    glVertex2f(282.5, 45);
+glEnd();
 
 
+}
 
 
+//ob8
+void tree6()
+{glBegin(GL_QUADS);  ///Bottom tree6   ///
+    glColor3ub(75,35,5);;
+    glVertex2f(180, 0);
+    glVertex2f(185, 0);
+    glVertex2f(185, 20);
+    glVertex2f(180, 20);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(175, 10);
+    glVertex2f(190, 10);
+    glVertex2f(182.5, 40);
+    glVertex2f(182.5, 40);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(176, 15);
+    glVertex2f(189, 15);
+    glVertex2f(182.5, 45);
+    glVertex2f(182.5, 45);
+glEnd();
+
+
+}
+
+
+//ob9
+void tree7(){
+   glColor3ub(75,35,5);
+glBegin(GL_QUADS);  ///Bottom tree7///
+    glVertex2f(80, 0);
+    glVertex2f(85, 0);
+    glVertex2f(85, 20);
+    glVertex2f(80, 20);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(75, 10);
+    glVertex2f(90, 10);
+    glVertex2f(82.5, 40);
+    glVertex2f(82.5, 40);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(76, 15);
+    glVertex2f(89, 15);
+    glVertex2f(82.5, 45);
+    glVertex2f(82.5, 45);
+glEnd();
+
+
+}
 
 
 void display() {
