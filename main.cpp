@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <cstdlib>
+#define GL_SILENCE_DEPRECATION
 
 #ifdef __APPLE__
   #include <GLUT/glut.h>
@@ -385,12 +386,981 @@ glEnd();
 
 }
 
+//ob10
+void firstBuilding(){
+     ///...1st Building main part-1
+    glBegin(GL_QUADS);
+    glColor3ub(204, 204, 204);
+    glVertex2f(50,90);
+    glVertex2f(110,90);
+    glVertex2f(110,475);
+    glVertex2f(50,475);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(52.5,90);        //1st Building main part 2
+    glVertex2f(106,90);
+    glVertex2f(106,460);
+    glVertex2f(52.5,460);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(204, 204, 204);
+    glVertex2f(110,90);         //1st Building 2nd part 2
+    glVertex2f(140,90);
+    glVertex2f(140,420);
+    glVertex2f(110,420);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(110,90);         //1st Building 2nd part 1
+    glVertex2f(137.5,90);
+    glVertex2f(137.5,410);
+    glVertex2f(110,410);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(113,370);   //part 2 1st Building 6th floor2 outlook
+    glVertex2f(137.5,370);
+    glVertex2f(137.5,400);
+    glVertex2f(113,400);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(123, 88, 71);
+    glVertex2f(113,365);   //part 2 1st Building 6th floor2 outlook
+    glVertex2f(123,365);
+    glVertex2f(123,400);
+    glVertex2f(113,400);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 255);
+    glVertex2f(118,365);   //Door 1st Building 6th floor2 outlook-1
+    glVertex2f(119,365);
+    glVertex2f(119,392);
+    glVertex2f(118,392);
+    glEnd();
+
+//
+    glBegin(GL_QUADS);
+    glColor3ub(204, 204, 204);
+    glVertex2f(90,90);  //1st Building 1st floor1
+    glVertex2f(197,90);
+    glVertex2f(197,145);
+    glVertex2f(90,145);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(204, 204, 204);
+    glVertex2f(90,145);   //1st Building 2nd floor1
+    glVertex2f(197,145);
+    glVertex2f(197,200);
+    glVertex2f(90,200);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(204, 204, 204);
+    glVertex2f(90,200);   //1st Building 3rd floor1
+    glVertex2f(197,200);
+    glVertex2f(197,255);
+    glVertex2f(90,255);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(204, 204, 204);
+    glVertex2f(90,255);   //1st Building 4th floor1
+    glVertex2f(197,255);
+    glVertex2f(197,310);
+    glVertex2f(90,310);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(204, 204, 204);
+    glVertex2f(90,310);   //1st Building 5th floor1
+    glVertex2f(197,310);
+    glVertex2f(197,365);
+    glVertex2f(90,365);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(204, 204, 204);
+    glVertex2f(90,365);   //1st Building 6th floor1
+    glVertex2f(197,365);
+    glVertex2f(197,420);
+    glVertex2f(90,420);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(204, 204, 204);
+    glVertex2f(90,420);   //1st Building 7th floor1
+    glVertex2f(197,420);
+    glVertex2f(197,475);
+    glVertex2f(90,475);
+    glEnd();
+
+
+
+    glColor3ub(0, 51, 204);
+    glRasterPos2f(133, 465);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10, 'H');
+
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10, 'O');
+
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10, 'T');
+
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10, 'E');
+
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10, 'L');
+
+
+
+    glBegin(GL_QUADS);              ///SIRI GHORE.//
+    glColor3ub(204, 204, 204);
+    glVertex2f(90,475);
+    glVertex2f(120,475);
+    glVertex2f(120,515);
+    glVertex2f(90,515);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 255);
+    glVertex2f(92,475);
+    glVertex2f(118,475);
+    glVertex2f(118,510);
+    glVertex2f(92,510);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(123, 88, 71);
+    glVertex2f(100,475);
+    glVertex2f(110,475);
+    glVertex2f(110,505);
+    glVertex2f(100,505);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 255);
+    glVertex2f(105,483);
+    glVertex2f(106,483);
+    glVertex2f(106,492);
+    glVertex2f(105,492);
+    glEnd();
+
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(110,420);   //part 2 1st Building 7th floor2 white
+    glVertex2f(194,420);
+    glVertex2f(194,460);
+    glVertex2f(110,460);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(140,365);   //part 2 1st Building 6th floor2
+    glVertex2f(194,365);
+    glVertex2f(194,405);
+    glVertex2f(140,405);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(140,310);   //part 2 1st Building 5th floor2
+    glVertex2f(194,310);
+    glVertex2f(194,350);
+    glVertex2f(140,350);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(140,255);   //part 2 1st Building 4th floor2
+    glVertex2f(194,255);
+    glVertex2f(194,295);
+    glVertex2f(140,295);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(140,200);   //part 2 1st Building 3rd floor2
+    glVertex2f(194,200);
+    glVertex2f(194,240);
+    glVertex2f(140,240);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(140,145);   //part 2 1st Building 2nd floor2
+    glVertex2f(194,145);
+    glVertex2f(194,185);
+    glVertex2f(140,185);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(140,90);  //part 2 1st Building 1st floor2
+    glVertex2f(194,90);
+    glVertex2f(194,130);
+    glVertex2f(140,130);
+    glEnd();
+
+
+    ///design of main building red and glass
+
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(52.5,420);  //7 1st Building main part3
+    glVertex2f(67,420);
+    glVertex2f(67,460);
+    glVertex2f(52.5,460);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(52.5,365);  //6 1st Building main part3
+    glVertex2f(67,365);
+    glVertex2f(67,405);
+    glVertex2f(52.5,405);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(52.5,310);  //5 1st Building main part3
+    glVertex2f(67,310);
+    glVertex2f(67,350);
+    glVertex2f(52.5,350);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(52.5,255);  //4 1st Building main part3
+    glVertex2f(67,255);
+    glVertex2f(67,295);
+    glVertex2f(52.5,295);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(52.5,200);  //3 1st Building main part3
+    glVertex2f(67,200);
+    glVertex2f(67,240);
+    glVertex2f(52.5,240);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(52.5,145);  //2 1st Building main part3
+    glVertex2f(67,145);
+    glVertex2f(67,185);
+    glVertex2f(52.5,185);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(52.5,90);  //1 1st Building main part3
+    glVertex2f(67,90);
+    glVertex2f(67,130);
+    glVertex2f(52.5,130);
+    glEnd();
+    //
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(95,420);  //7 1st Building main part3
+    glVertex2f(106,420);
+    glVertex2f(106,460);
+    glVertex2f(95,460);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(95,365);  //6 1st Building main part3
+    glVertex2f(106,365);
+    glVertex2f(106,405);
+    glVertex2f(95,405);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(95,310);  //5 1st Building main part3
+    glVertex2f(106,310);
+    glVertex2f(106,350);
+    glVertex2f(95,350);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(95,255);  //4 1st Building main part3
+    glVertex2f(106,255);
+    glVertex2f(106,295);
+    glVertex2f(95,295);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(95,200);  //3 1st Building main part3
+    glVertex2f(106,200);
+    glVertex2f(106,240);
+    glVertex2f(95,240);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(95,145);  //2 1st Building main part3
+    glVertex2f(106,145);
+    glVertex2f(106,185);
+    glVertex2f(95,185);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(85,90);  //door
+    glVertex2f(106,90);
+    glVertex2f(106,130);
+    glVertex2f(85,130);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 0, 77);
+    glVertex2f(95,90);  //door 1 main
+    glVertex2f(96,90);
+    glVertex2f(96,130);
+    glVertex2f(95,130);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(96,100);  //door 1 main
+    glVertex2f(97,100);
+    glVertex2f(97,120);
+    glVertex2f(96,120);
+    glEnd();
+
+    //
+
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,420);  //7 1st Building main part3
+    glVertex2f(110,420);
+    glVertex2f(110,421);
+    glVertex2f(50,421);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,365);  //6 1st Building main part3
+    glVertex2f(137.5,365);
+    glVertex2f(137.5,366);
+    glVertex2f(50,366);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,310);  //5 1st Building main part3
+    glVertex2f(110,310);
+    glVertex2f(110,311);
+    glVertex2f(50,311);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,255);  //4 1st Building main part3
+    glVertex2f(110,255);
+    glVertex2f(110,256);
+    glVertex2f(50,256);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,199);  //3 1st Building main part3
+    glVertex2f(110,199);
+    glVertex2f(110,200);
+    glVertex2f(50,200);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,145);  //2 1st Building main part3
+    glVertex2f(110,145);
+    glVertex2f(110,146);
+    glVertex2f(50,146);
+    glEnd();
+
+    //
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,405);  //7 1st Building main part3
+    glVertex2f(110,405);
+    glVertex2f(110,406);
+    glVertex2f(50,406);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,350);  //6 1st Building main part3
+    glVertex2f(110,350);
+    glVertex2f(110,351);
+    glVertex2f(50,351);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,295);  //5 1st Building main part3
+    glVertex2f(110,295);
+    glVertex2f(110,296);
+    glVertex2f(50,296);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,240);  //4  main part3
+    glVertex2f(110,240);
+    glVertex2f(110,241);
+    glVertex2f(50,241);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,185);  //3 1st Building main part3
+    glVertex2f(110,185);
+    glVertex2f(110,186);
+    glVertex2f(50,186);
+    glEnd();
+   glBegin(GL_QUADS);
+    glColor3ub(179, 179, 179);
+    glVertex2f(50,130);  //2 1st Building main part3
+    glVertex2f(110,130);
+    glVertex2f(110,131);
+    glVertex2f(50,131);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(89, 89, 89);
+    glVertex2f(140,90);  // part2
+    glVertex2f(141,90);
+    glVertex2f(141,420);
+    glVertex2f(140,420);
+    glEnd();
+
+
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(110,365);  //6 1st Building main part3
+    glVertex2f(120,365);
+    glVertex2f(120,385);
+    glVertex2f(110,385);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(128,365);  //6 1st Building main part3
+    glVertex2f(137.5,365);
+    glVertex2f(137.5,385);
+    glVertex2f(128,385);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(57,80,80);
+    glVertex2f(120,370);  //6 1st Building main part3
+    glVertex2f(128,370);
+    glVertex2f(128.5,372);
+    glVertex2f(120,372);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(57,80,80);
+    glVertex2f(120,379);  //6 1st Building main part3
+    glVertex2f(128,379);
+    glVertex2f(128.5,381);
+    glVertex2f(120,381);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(110,310);  //5 2nd part2
+    glVertex2f(137.5,310);
+    glVertex2f(137.5,350);
+    glVertex2f(110,350);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(110,255);  //4 2nd part3
+    glVertex2f(137.5,255);
+    glVertex2f(137.5,295);
+    glVertex2f(110,295);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(110,200);  //3 2nd part3
+    glVertex2f(137.5,200);
+    glVertex2f(137.5,240);
+    glVertex2f(110,240);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(110,145);  //2 2nd part3
+    glVertex2f(137.5,145);
+    glVertex2f(137.5,185);
+    glVertex2f(110,185);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(110,90);  //1 1st Building main part3
+    glVertex2f(137.5,90);
+    glVertex2f(137.5,130);
+    glVertex2f(110,130);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 0, 77);
+    glVertex2f(117,90);  //1 1st Building main part3
+    glVertex2f(118,90);
+    glVertex2f(118,130);
+    glVertex2f(117,130);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 0, 77);
+    glVertex2f(127,90);  //1 1st Building main part3
+    glVertex2f(128,90);
+    glVertex2f(128,130);
+    glVertex2f(127,130);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(118,100);  //1 1st Building main part3
+    glVertex2f(119,100);
+    glVertex2f(119,120);
+    glVertex2f(118,120);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(128,100);  //1 1st Building main part3
+    glVertex2f(129,100);
+    glVertex2f(129,120);
+    glVertex2f(128,120);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(0, 26, 51);
+    glVertex2f(110,90);   //partation
+    glVertex2f(111,90);
+    glVertex2f(111,475);
+    glVertex2f(110,475);
+    glEnd();
+
+    //7th Floor design
+
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(113,425);   //part 2 1st Building 7th floor2
+    glVertex2f(191,425);
+    glVertex2f(191,455);
+    glVertex2f(113,455);
+    glEnd();
+
+    //door+window
+    glBegin(GL_QUADS);
+    glColor3ub(123, 88, 71);
+    glVertex2f(113,420);   //d1 1st Building 7th floor2
+    glVertex2f(123,420);
+    glVertex2f(123,455);
+    glVertex2f(113,455);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 255);
+    glVertex2f(118,430);   //d1 1st Building 7th floor2
+    glVertex2f(119,430);
+    glVertex2f(119,445);
+    glVertex2f(118,445);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(133,432);   //w1 1st Building 7th floor2
+    glVertex2f(153,432);
+    glVertex2f(153,448);
+    glVertex2f(133,448);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(133.5,433);   //w1 1st Building 7th floor2
+    glVertex2f(152.5,433);
+    glVertex2f(152.5,447);
+    glVertex2f(133.5,447);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(143,432);   //w1 1st Building 7th floor2
+    glVertex2f(144,432);
+    glVertex2f(144,448);
+    glVertex2f(143,448);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(163,432);   //w2 1st Building 7th floor2
+    glVertex2f(183,432);
+    glVertex2f(183,448);
+    glVertex2f(163,448);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(163.5,433);   //w2 1st Building 7th floor2
+    glVertex2f(182.5,433);
+    glVertex2f(182.5,447);
+    glVertex2f(163.5,447);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(173,432);   //w2 1st Building 7th floor2
+    glVertex2f(174,432);
+    glVertex2f(174,448);
+    glVertex2f(173,448);
+    glEnd();
+
+
+    //6th Floor Design Door window
+
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(141,370);   //part 2 1st Building 6th floor2 Inlook
+    glVertex2f(191,370);
+    glVertex2f(191,400);
+    glVertex2f(141,400);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(141,377);   //w1 1st Building 6th floor2
+    glVertex2f(153,377);
+    glVertex2f(153,393);
+    glVertex2f(141,393);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(141,378);   //w1 1st Building 6th floor2
+    glVertex2f(152.5,378);
+    glVertex2f(152.5,392);
+    glVertex2f(141,392);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(143,377);   //w1 1st Building 6th floor2
+    glVertex2f(144,377);
+    glVertex2f(144,393);
+    glVertex2f(143,393);
+    glEnd();
+
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(163,377);   //w2 1st Building 6th floor2
+    glVertex2f(183,377);
+    glVertex2f(183,393);
+    glVertex2f(163,393);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(163.5,378);   //w2 1st Building 6th floor2
+    glVertex2f(182.5,378);
+    glVertex2f(182.5,392);
+    glVertex2f(163.5,392);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(173,377);   //w2 1st Building 6th floor2
+    glVertex2f(174,377);
+    glVertex2f(174,393);
+    glVertex2f(173,393);
+    glEnd();
+
+
+    ///5th floor design
+
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(141,315);   //part 2 1st Building 5th floor2
+    glVertex2f(191,315);
+    glVertex2f(191,345);
+    glVertex2f(141,345);
+    glEnd();
+
+    ///door + window
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(141,322);   //w1 1st Building 5th floor2
+    glVertex2f(153,322);
+    glVertex2f(153,338);
+    glVertex2f(141,338);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(141,323);   //w1 1st Building 5th floor2
+    glVertex2f(152.5,323);
+    glVertex2f(152.5,337);
+    glVertex2f(141,337);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(143,322);   //w1 1st Building 5th floor2
+    glVertex2f(144,322);
+    glVertex2f(144,338);
+    glVertex2f(143,338);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(163,322);   //w2 1st Building 5th floor2
+    glVertex2f(183,322);
+    glVertex2f(183,338);
+    glVertex2f(163,338);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(163.5,323);   //w2 1st Building 5th floor2
+    glVertex2f(182.5,323);
+    glVertex2f(182.5,337);
+    glVertex2f(163.5,337);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(173,322);   //w2 1st Building 5th floor2
+    glVertex2f(174,322);
+    glVertex2f(174,338);
+    glVertex2f(173,338);
+    glEnd();
+
+
+    ///4TH floor design
+
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(141,260);   //part 2 1st Building 5th floor2
+    glVertex2f(191,260);
+    glVertex2f(191,290);
+    glVertex2f(141,290);
+    glEnd();
+
+    ///door+window
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(141,267);   //w1 1st Building 4th floor2
+    glVertex2f(153,267);
+    glVertex2f(153,283);
+    glVertex2f(141,283);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(141,268);   //w1 1st Building 4th floor2
+    glVertex2f(152.5,268);
+    glVertex2f(152.5,282);
+    glVertex2f(141,282);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(143,267);   //w1 1st Building 4th floor2
+    glVertex2f(144,267);
+    glVertex2f(144,283);
+    glVertex2f(143,283);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(163,267);   //w2 1st Building 4th floor2
+    glVertex2f(183,267);
+    glVertex2f(183,283);
+    glVertex2f(163,283);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(163.5,268);   //w2 1st Building 4th floor2
+    glVertex2f(182.5,268);
+    glVertex2f(182.5,282);
+    glVertex2f(163.5,282);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(173,267);   //w2 1st Building 4th floor2
+    glVertex2f(174,267);
+    glVertex2f(174,283);
+    glVertex2f(173,283);
+    glEnd();
+
+    ///3TH floor design
+
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(141,205);   //part 2 1st Building 3th floor2
+    glVertex2f(191,205);
+    glVertex2f(191,235);
+    glVertex2f(141,235);
+    glEnd();
+
+    ///door+window
+
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(141,212);   //w1 1st Building 3rd floor2
+    glVertex2f(153,212);
+    glVertex2f(153,228);
+    glVertex2f(141,228);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(141,213);   //w1 1st Building 3rd floor2
+    glVertex2f(152.5,213);
+    glVertex2f(152.5,227);
+    glVertex2f(141,227);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(143,212);   //w1 1st Building 3rd floor2
+    glVertex2f(144,212);
+    glVertex2f(144,228);
+    glVertex2f(143,228);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(163,212);   //w2 1st Building 3rd floor2
+    glVertex2f(183,212);
+    glVertex2f(183,228);
+    glVertex2f(163,228);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(163.5,213);   //w2 1st Building 3rd floor2
+    glVertex2f(182.5,213);
+    glVertex2f(182.5,227);
+    glVertex2f(163.5,227);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(173,212);   //w2 1st Building 3rd floor2
+    glVertex2f(174,212);
+    glVertex2f(174,228);
+    glVertex2f(173,228);
+    glEnd();
+
+    ///2nd floor design
+
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(141,150);   //part 2 1st Building 2nd floor2
+    glVertex2f(191,150);
+    glVertex2f(191,180);
+    glVertex2f(141,180);
+    glEnd();
+
+    ///door+window
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(141,157);   //w1 1st Building 2nd floor2
+    glVertex2f(153,157);
+    glVertex2f(153,173);
+    glVertex2f(141,173);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(141,158);   //w1 1st Building 2nd floor2
+    glVertex2f(152.5,158);
+    glVertex2f(152.5,172);
+    glVertex2f(141,172);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(143,157);   //w1 1st Building 2nd floor2
+    glVertex2f(144,157);
+    glVertex2f(144,173);
+    glVertex2f(143,173);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(163,157);   //w2 1st Building 2nd floor2
+    glVertex2f(183,157);
+    glVertex2f(183,173);
+    glVertex2f(163,173);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(163.5,158);   //w2 1st Building 2nd floor2
+    glVertex2f(182.5,158);
+    glVertex2f(182.5,172);
+    glVertex2f(163.5,172);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(173,157);   //w2 1st Building 2nd floor2
+    glVertex2f(174,157);
+    glVertex2f(174,173);
+    glVertex2f(173,173);
+    glEnd();
+
+    ///1st floor design
+
+    glBegin(GL_QUADS);
+    glColor3ub(177,124,119);
+    glVertex2f(141,95);   //part 2 1st Building 1st floor red
+    glVertex2f(191,95);
+    glVertex2f(191,125);
+    glVertex2f(141,125);
+    glEnd();
+
+    ///door+window
+
+    glBegin(GL_QUADS);
+    glColor3ub(123, 88, 71);
+    glVertex2f(196,90);   //d2 AB2 1st floor
+    glVertex2f(206,90);
+    glVertex2f(206,125);
+    glVertex2f(196,125);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 255);
+    glVertex2f(201,100);   //d2 1st Building 1st floor
+    glVertex2f(202,100);
+    glVertex2f(202,115);
+    glVertex2f(201,115);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(141,102);   //w1 1st Building 1st floor2
+    glVertex2f(153,102);
+    glVertex2f(153,118);
+    glVertex2f(141,118);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(141,103);   //w1 1st Building 1st floor2
+    glVertex2f(152.5,103);
+    glVertex2f(152.5,117);
+    glVertex2f(141,117);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(143,102);   //w1 1st Building 1st floor2
+    glVertex2f(144,102);
+    glVertex2f(144,118);
+    glVertex2f(143,118);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(163,102);   //w2 1st Building 1st floor2
+    glVertex2f(183,102);
+    glVertex2f(183,118);
+    glVertex2f(163,118);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(143,175,175);
+    glVertex2f(163.5,103);   //w2 1st Building 1st floor2
+    glVertex2f(182.5,103);
+    glVertex2f(182.5,117);
+    glVertex2f(163.5,117);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(255,255,255);
+    glVertex2f(173,102);   //w2 1st Building 1st floor2
+    glVertex2f(174,102);
+    glVertex2f(174,118);
+    glVertex2f(173,118);
+    glEnd();
+}
 
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
-    background1();   // chaile background() diye dekho
+    background1();
     road();
-    tree1(); tree2(); tree3(); tree4();
+    firstBuilding();
+    tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
 
