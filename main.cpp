@@ -1799,12 +1799,45 @@ glBegin(GL_QUADS);
     ///End 2nd building//
 }
 
+//ob12    //tower make er jonno
+void tower(float angle) {
+glPushMatrix();
+
+    glBegin(GL_QUADS);
+        glColor3ub(140, 140, 140);
+        glVertex2f(273, 395);
+        glVertex2f(274, 395);
+        glVertex2f(274, 520);//tower body
+        glVertex2f(273, 520);
+    glEnd();
+
+    glColor3ub(102, 102, 102);
+    circle(8, 11.5, 273, 500);
+    glColor3ub(217, 217, 217);// tower circle shape korar jonno
+    circle(7.5, 10, 273, 500);
+
+    glLineWidth(2);
+    glTranslatef(273, 500, 0);
+    glRotatef(angle, 0.0f, 0.0f, 1.0f);
+    glTranslatef(-273, -500, 0);
+    glBegin(GL_LINES);
+        glColor3ub(140, 140, 140);//pakha asbe
+        glVertex2f(269, 500);
+        glVertex2f(277, 500);
+        glVertex2f(273, 504);
+        glVertex2f(273, 496);
+
+    glEnd();
+    glPopMatrix();
+}
+
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
     background1();
     road();
     firstBuilding();
     secondBuilding();
+    tower(angle);
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
