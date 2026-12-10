@@ -2973,6 +2973,82 @@ void foodCourt(){
 }
 
 
+
+//ob19
+void triangleTree1(){
+
+    glBegin(GL_QUADS);  ///tree beside 4th Building-1   ///
+    glColor3ub(139,99,47);
+    glVertex2f(650,90);
+    glVertex2f(655,90);
+    glVertex2f(655,110);
+    glVertex2f(650,110);
+    glEnd();
+
+
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(640,110);
+    glVertex2f(665,110);
+    glVertex2f(652.5,140);
+    glVertex2f(652.5,140);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(641,120);
+    glVertex2f(664,120);
+    glVertex2f(652.5,160);
+    glVertex2f(652.5,160);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(642,130);
+    glVertex2f(663,130);
+    glVertex2f(652.5,180);
+    glVertex2f(652.5,180);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(642.5,140);
+    glVertex2f(662.5,140);
+    glVertex2f(652.5,185);
+    glVertex2f(652.5,185);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(643,150);
+    glVertex2f(662,150);
+    glVertex2f(652.5,195);
+    glVertex2f(652.5,195);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(643.5,160);
+    glVertex2f(661.5,160);
+    glVertex2f(652.5,210);
+    glVertex2f(652.5,210);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(644,170);
+    glVertex2f(661,170);
+    glVertex2f(652.5,230);
+    glVertex2f(652.5,230);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(644.5,180);
+    glVertex2f(660.5,180);
+    glVertex2f(652.5,250);
+    glVertex2f(652.5,250);
+    glEnd();
+
+}
+
+
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
     background1();
@@ -2983,6 +3059,7 @@ void display() {
     forthBuilding();
     tower(angle);
     triangleTree();
+    triangleTree1();
     foodCourt();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
