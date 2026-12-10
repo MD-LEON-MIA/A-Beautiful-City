@@ -2270,6 +2270,7 @@ void triangleTree(){
     glVertex2f(662.5,185);
     glVertex2f(635,185);
     glEnd();
+
     glBegin(GL_QUADS);
     glColor3ub(143,175,175);
     glVertex2f(635,90);  //1 3rd Building main part3
@@ -2277,6 +2278,7 @@ void triangleTree(){
     glVertex2f(662.5,130);
     glVertex2f(635,130);
     glEnd();
+
     glBegin(GL_QUADS);
     glColor3ub(0, 0, 77);
     glVertex2f(642,90);  //1 main part3
@@ -2284,6 +2286,7 @@ void triangleTree(){
     glVertex2f(643,130);
     glVertex2f(642,130);
     glEnd();
+
     glBegin(GL_QUADS);
     glColor3ub(0, 0, 77);
     glVertex2f(652,90);  //1 main part3
@@ -2291,6 +2294,7 @@ void triangleTree(){
     glVertex2f(653,130);
     glVertex2f(652,130);
     glEnd();
+
     glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
     glVertex2f(643,100);  //1 main part3
@@ -2298,6 +2302,7 @@ void triangleTree(){
     glVertex2f(644,120);
     glVertex2f(643,120);
     glEnd();
+
     glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
     glVertex2f(653,100);  ///1 main part3
@@ -2359,6 +2364,7 @@ void forthBuilding(){
     glVertex2f(563,154);
     glVertex2f(475,154);
     glEnd();
+
     //floor divided
     glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
@@ -2367,6 +2373,7 @@ void forthBuilding(){
     glVertex2f(563,193);
     glVertex2f(475,193);
     glEnd();
+
     //floor divided
     glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
@@ -2375,6 +2382,7 @@ void forthBuilding(){
     glVertex2f(563,234);
     glVertex2f(475,234);
     glEnd();
+
     //floor divided
     glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
@@ -2383,6 +2391,7 @@ void forthBuilding(){
     glVertex2f(563,273);
     glVertex2f(475,273);
     glEnd();
+
     //floor divided
     glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
@@ -2391,6 +2400,7 @@ void forthBuilding(){
     glVertex2f(563,314);
     glVertex2f(475,314);
     glEnd();
+
     //floor divided
     glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
@@ -2423,20 +2433,23 @@ void forthBuilding(){
     glVertex2f(491.5,440);
     glVertex2f(491,440);
     glEnd();
-     glBegin(GL_QUADS);
+
+    glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
     glVertex2f(505,119);  /// 4th Building white line vertical
     glVertex2f(505.5,119);
     glVertex2f(505.5,440);
     glVertex2f(505,440);
     glEnd();
-     glBegin(GL_QUADS);
+
+    glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
     glVertex2f(519,119);  /// 4th Building white line vertical
     glVertex2f(519.5,119);
     glVertex2f(519.5,440);
     glVertex2f(519,440);
     glEnd();
+
     glBegin(GL_QUADS);
     glColor3ub(242, 242, 242);
     glVertex2f(533,119);  /// 4th Building white line vertical
@@ -2509,7 +2522,6 @@ void forthBuilding(){
     glRasterPos2f(525,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'T');
    
-
     glRasterPos2f(529,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'A');
    
@@ -2517,6 +2529,447 @@ void forthBuilding(){
     glRasterPos2f(534,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'L');
    
+}
+
+
+//ob16 // foodcourt er kaj hoise
+void foodCourt(){
+ /// Food court big Right part///
+    glBegin(GL_QUADS);
+    glColor3ub(52, 67, 74);///Food Court main part 2
+    glVertex2f(373,90);
+    glVertex2f(466,90);
+    glVertex2f(466,442);
+    glVertex2f(373,442);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(91,102,108);
+    glVertex2f(377.5,90);        ///Food Court main part 2
+    glVertex2f(461,90);
+    glVertex2f(461,440);
+    glVertex2f(377.5,440);
+    glEnd();
+
+  //floor divided
+    glBegin(GL_QUADS);
+    glColor3ub(52, 67, 74);
+    glVertex2f(282.5,270);  ///Middle divided left right
+    glVertex2f(466,270);
+    glVertex2f(466,281);
+    glVertex2f(282.5,281);
+    glEnd();
+
+   ///stairs Top chad
+    glBegin(GL_QUADS);
+    glColor3ub(33, 46, 47);
+    glVertex2f(371,442);  ///3//
+    glVertex2f(467.5,442);
+    glVertex2f(467.5,451);
+    glVertex2f(371,451);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(20, 25, 33);
+    glVertex2f(371,454);  ///2//
+    glVertex2f(467.5,454);
+    glVertex2f(467.5,451);
+    glVertex2f(371,451);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(33, 46, 47);
+    glVertex2f(367,454);  ///1//
+    glVertex2f(471.5,454);
+    glVertex2f(471.5,463);
+    glVertex2f(367,463);
+    glEnd();
+
+    ///stairs Top End//
+
+    glBegin(GL_QUADS);
+    glColor3ub(72, 85, 93);
+    glVertex2f(377.5,433);
+    glVertex2f(461,433);
+    glVertex2f(461,440);
+    glVertex2f(377.5,440);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(382,290);        ///black Food Court Right part
+    glVertex2f(457,290);
+    glVertex2f(457,429);
+    glVertex2f(382,429);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(254, 246, 223);
+    glVertex2f(383.5,293.6);        /// white color Food Court Right part
+    glVertex2f(455.4,293.6);
+    glVertex2f(455.4,425.4);
+    glVertex2f(383.5,425.4);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(382,314.2);  ///middle line 2
+    glVertex2f(457,314.2);
+    glVertex2f(457,310.2);
+    glVertex2f(382,310.2);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(368,409.1);  ///middle line 1
+    glVertex2f(457,409.1);
+    glVertex2f(457,405.1);
+    glVertex2f(368,405.1);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(368,429.1);  ///middle line for sign board
+    glVertex2f(382,429.1);
+    glVertex2f(382,426);
+    glVertex2f(368,426);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(402,290);   ///partation of Blue line
+    glVertex2f(400.6,290);
+    glVertex2f(400.6,426);
+    glVertex2f(402,426);
+    glEnd();
+     glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(420,290);   ///partation of Blue line
+    glVertex2f(418.6,290);
+    glVertex2f(418.6,426);
+    glVertex2f(420,426);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(438,290);   ///partation of Blue line
+    glVertex2f(436.5,290);
+    glVertex2f(436.5,426);
+    glVertex2f(438,426);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(52, 67, 74);
+    glVertex2f(388.5,255.6);      ///  Food Court board Black
+    glVertex2f(450.2,255.6);
+    glVertex2f(450.2,283.4);
+    glVertex2f(388.5,283.4);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(182, 138, 94);
+    glVertex2f(386.5,258.3);      /// Food Court board
+    glVertex2f(448.3,258.3);
+    glVertex2f(448.3,287);
+    glVertex2f(386.5,287);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(250, 201, 143);
+    glVertex2f(386.5,281.2);    /// food court board middle line 1
+    glVertex2f(448.3,281.2);
+    glVertex2f(448.3,279);
+    glVertex2f(386.5,279);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(250, 201, 143);
+    glVertex2f(386.5,273.2);     ///middle line 2
+    glVertex2f(448.3,273.2);
+    glVertex2f(448.3,271);
+    glVertex2f(386.5,271);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(250, 201, 143);
+    glVertex2f(386.5,265.2);    ///middle line 3
+    glVertex2f(448.3,265.2);
+    glVertex2f(448.3,263);
+    glVertex2f(386.5,263);
+    glEnd();
+
+    glColor3ub(31, 46, 53);
+    glRasterPos2f(400,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'F');
+    glColor3ub(31, 46, 53);
+    glRasterPos2f(404,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'O');
+    glColor3ub(31, 46, 53);
+    glRasterPos2f(408,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'O');
+    glColor3ub(31, 46, 53);
+    glRasterPos2f(412,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'D');
+    glColor3ub(31, 46, 53);
+    glRasterPos2f(416,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,' ');
+    glColor3ub(31, 46, 53);
+
+    glRasterPos2f(420,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'C');
+    glColor3ub(31, 46, 53);
+    glRasterPos2f(424,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'O');
+     glColor3ub(31, 46, 53);
+    glRasterPos2f(428,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'U');
+    glColor3ub(31, 46, 53);
+    glRasterPos2f(432,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'R');
+    glColor3ub(31, 46, 53);
+    glRasterPos2f(436,270);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'T');
+
+   glBegin(GL_QUADS);
+    glColor3ub(33, 45, 51);
+    glVertex2f(377.6,241.4);  ///middle line
+    glVertex2f(460.9,241.4);
+    glVertex2f(460.9,239.2);
+    glVertex2f(377.6,239.2);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(33, 45, 51);
+    glVertex2f(377.6,230.4);  ///middle line
+    glVertex2f(460.9,230.4);
+    glVertex2f(460.9,228.2);
+    glVertex2f(377.6,228.2);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(33, 45, 51);
+    glVertex2f(377.6,220.4);  ///middle line
+    glVertex2f(460.9,220.4);
+    glVertex2f(460.9,218.2);
+    glVertex2f(377.6,218.2);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(33, 45, 51);
+    glVertex2f(377.6,210.5);  ///middle line
+    glVertex2f(460.9,210.5);
+    glVertex2f(460.9,208.4);
+    glVertex2f(377.6,208.4);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(33, 45, 51);
+    glVertex2f(377.6,200.5);  ///middle line
+    glVertex2f(460.9,200.5);
+    glVertex2f(460.9,198.4);
+    glVertex2f(377.6,198.4);
+    glEnd();
+
+    ///Door///
+    glBegin(GL_QUADS);
+    glColor3ub(104, 111, 119);
+    glVertex2f(397,110);        ///black color Food court door
+    glVertex2f(442,110);
+    glVertex2f(442,230);
+    glVertex2f(397,230);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(34, 45, 51);
+    glVertex2f(398.5,110);        /// Food Court black color
+    glVertex2f(440,110);
+    glVertex2f(440,226.5);
+    glVertex2f(398.5,226.5);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(254, 242, 205);
+    glVertex2f(401.5,110);        /// Food Court Right part
+    glVertex2f(437,110);
+    glVertex2f(437,220.5);
+    glVertex2f(401.5,220.5);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(399,118.7);  ///
+    glVertex2f(440,118.7);
+    glVertex2f(440,124.6);
+    glVertex2f(399,124.6);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(34, 45, 51);
+    glVertex2f(420,110);   ///partation of Blue line
+    glVertex2f(416.6,110);
+    glVertex2f(416.6,226);
+    glVertex2f(420,226);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(104, 111, 119);
+    glVertex2f(421,110);   ///partation
+    glVertex2f(419.6,110);
+    glVertex2f(419.6,226);
+    glVertex2f(421,226);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(34, 45, 51);
+    glVertex2f(424,110);   ///partation of Blue line
+    glVertex2f(420.6,110);
+    glVertex2f(420.6,226);
+    glVertex2f(424,226);
+    glEnd();
+
+
+    ///End Right part///
+
+    ///Food Court left part
+    glBegin(GL_QUADS);
+    glColor3ub(91, 102, 108);///Food Court small left part
+    glVertex2f(288,110);
+    glVertex2f(373,110);
+    glVertex2f(373,270);
+    glVertex2f(288,270);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(293,120);        ///black Food Court small left part
+    glVertex2f(368,120);
+    glVertex2f(368,259);
+    glVertex2f(293,259);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(254, 246, 223);
+    glVertex2f(295,124);        /// white color Food Court small left part
+    glVertex2f(366,124);
+    glVertex2f(366,256);
+    glVertex2f(295,256);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(294.5,190);  ///middle line
+    glVertex2f(368,190);
+    glVertex2f(368,187);
+    glVertex2f(294.5,187);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(350,120);   ///partation of Blue line
+    glVertex2f(348.6,120);
+    glVertex2f(348.6,256);
+    glVertex2f(350,256);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(332,120);   ///partation of Blue line
+    glVertex2f(330.6,120);
+    glVertex2f(330.6,256);
+    glVertex2f(332,256);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(314,120);   ///partation of Blue line
+    glVertex2f(312.6,120);
+    glVertex2f(312.6,256);
+    glVertex2f(314,256);
+    glEnd();
+
+    ///top Boundary
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(284.3,280);   ///partation of Blue line
+    glVertex2f(282.5,280);
+    glVertex2f(282.5,321);
+    glVertex2f(284.3,321);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(302,280);   ///partation of Blue line
+    glVertex2f(300.2,280);
+    glVertex2f(300.2,321);
+    glVertex2f(302,321);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(320,280);   ///partation of Blue line
+    glVertex2f(318.2,280);
+    glVertex2f(318.2,321);
+    glVertex2f(320,321);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(338,280);   ///partation of Blue line
+    glVertex2f(336.1,280);
+    glVertex2f(336.1,321);
+    glVertex2f(338,321);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(356,280);   ///partation of Blue line
+    glVertex2f(354.2,280);
+    glVertex2f(354.2,321);
+    glVertex2f(356,321);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(373,280);   ///partation of Blue line
+    glVertex2f(371.2,280);
+    glVertex2f(371.2,321);
+    glVertex2f(373,321);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(282.5,314);  ///middle line
+    glVertex2f(372,314);
+    glVertex2f(372,309.6);
+    glVertex2f(282.5,309.6);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(282.5,304);  ///middle line
+    glVertex2f(372,304);
+    glVertex2f(372,300);
+    glVertex2f(282.5,300);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(27, 45, 54);
+    glVertex2f(282.5,294);  ///middle line
+    glVertex2f(372,294);
+    glVertex2f(372,290);
+    glVertex2f(282.5,290);
+    glEnd();
+    ///End top Boundary//
+    ///End left part//
+
+
+
+    ///stairs//
+    glBegin(GL_QUADS);
+    glColor3ub(33, 46, 47);
+    glVertex2f(284,90);  ///Bottom3
+    glVertex2f(471.5,90);
+    glVertex2f(471.5,99);
+    glVertex2f(284,99);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(20, 25, 33);
+    glVertex2f(286,102);  ///middle2
+    glVertex2f(468,102);
+    glVertex2f(468,99);
+    glVertex2f(286,99);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(33, 46, 47);
+    glVertex2f(286,102);  ///Top1
+    glVertex2f(468,102);
+    glVertex2f(468,110);
+    glVertex2f(286,110);
+    glEnd();
+
+    ///stairs End//
 }
 
 
@@ -2530,6 +2983,7 @@ void display() {
     forthBuilding();
     tower(angle);
     triangleTree();
+    foodCourt();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
