@@ -2485,30 +2485,38 @@ void forthBuilding(){
 
     ///Hospital lekha asbe tar kaj hoise
 
-    glColor3ub(0, 51, 204);
+       ///Hospital lekha (white + bold)
+    glColor3ub(255, 255, 255);
+
     glRasterPos2f(504,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'H');
-    glColor3ub(0, 51, 204);
+    
+
     glRasterPos2f(509,455);
-    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'0');
-    glColor3ub(0, 51, 204);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'O');
+ 
+
     glRasterPos2f(513,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'S');
-    glColor3ub(0, 51, 204);
+  
+
     glRasterPos2f(517,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'P');
-    glColor3ub(0, 51, 204);
+
     glRasterPos2f(521,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'I');
-    glColor3ub(0, 51, 204);
+  
     glRasterPos2f(525,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'T');
-     glColor3ub(0, 51, 204);
+   
+
     glRasterPos2f(529,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'A');
-    glColor3ub(0, 51, 204);
+   
+
     glRasterPos2f(534,455);
     glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'L');
+   
 }
 
 
