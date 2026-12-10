@@ -2315,6 +2315,203 @@ void triangleTree(){
     glEnd();
  }
 
+
+//ob14
+
+void forthBuilding(){
+ glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);///4th Building main part 2
+    glVertex2f(483.5,440);
+    glVertex2f(555.2,440);
+    glVertex2f(555.2,472);
+    glVertex2f(483.5,472);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(483.5,440);        ///4th Building main part 2
+    glVertex2f(555.2,440);
+    glVertex2f(555.2,467);
+    glVertex2f(483.5,467);
+    glEnd();
+///white part///
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);///4th Building main part 2
+    glVertex2f(475,119);
+    glVertex2f(563.5,119);
+    glVertex2f(563.5,442);
+    glVertex2f(475,442);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(85,119,119);
+    glVertex2f(477.5,119);        ///4th Building main part 2
+    glVertex2f(561,119);
+    glVertex2f(561,434);
+    glVertex2f(477.5,434);
+    glEnd();
+
+    ///floor divided y+40//
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(475,150);  ///4th Building 1st floor1
+    glVertex2f(563,150);
+    glVertex2f(563,154);
+    glVertex2f(475,154);
+    glEnd();
+    //floor divided
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(475,190);  ///4th Building 2nd floor1
+    glVertex2f(563,190);
+    glVertex2f(563,193);
+    glVertex2f(475,193);
+    glEnd();
+    //floor divided
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(475,230);  ///4th Building 3rd floor1
+    glVertex2f(563,230);
+    glVertex2f(563,234);
+    glVertex2f(475,234);
+    glEnd();
+    //floor divided
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(475,270);  ///4th Building 4th floor1
+    glVertex2f(563,270);
+    glVertex2f(563,273);
+    glVertex2f(475,273);
+    glEnd();
+    //floor divided
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(475,310);  ///4th Building 5th floor1
+    glVertex2f(563,310);
+    glVertex2f(563,314);
+    glVertex2f(475,314);
+    glEnd();
+    //floor divided
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(475,310);  ///4th Building 6th floor1
+    glVertex2f(563,310);
+    glVertex2f(563,314);
+    glVertex2f(475,314);
+    glEnd();
+    //floor divided
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(475,350);  ///4th Building 7th floor1
+    glVertex2f(563,350);
+    glVertex2f(563,353);
+    glVertex2f(475,353);
+    glEnd();
+    //floor divided
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(475,390);  ///4th Building 8th floor1
+    glVertex2f(563,390);
+    glVertex2f(563,394);
+    glVertex2f(475,394);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(491,119);  /// 4th Building white line vertical
+    glVertex2f(491.5,119);
+    glVertex2f(491.5,440);
+    glVertex2f(491,440);
+    glEnd();
+     glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(505,119);  /// 4th Building white line vertical
+    glVertex2f(505.5,119);
+    glVertex2f(505.5,440);
+    glVertex2f(505,440);
+    glEnd();
+     glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(519,119);  /// 4th Building white line vertical
+    glVertex2f(519.5,119);
+    glVertex2f(519.5,440);
+    glVertex2f(519,440);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(533,119);  /// 4th Building white line vertical
+    glVertex2f(533.5,119);
+    glVertex2f(533.5,440);
+    glVertex2f(533,440);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(242, 242, 242);
+    glVertex2f(547,119);  /// 4th Building white line vertical
+    glVertex2f(547.5,119);
+    glVertex2f(547.5,440);
+    glVertex2f(547,440);
+    glEnd();
+
+    ///Door
+    glBegin(GL_QUADS);
+    glColor3ub(0, 26, 51);
+    glVertex2f(505,140);  ///4th Building 1st floor1
+    glVertex2f(533,140);
+    glVertex2f(533,144);
+    glVertex2f(505,144);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 26, 51);
+    glVertex2f(532,119);  /// 4th Building white line vertical
+    glVertex2f(533.6,119);
+    glVertex2f(533.6,140);
+    glVertex2f(532,140);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 26, 51);
+    glVertex2f(518,119);  /// 4th Building white line vertical
+    glVertex2f(519.6,119);
+    glVertex2f(519.6,140);
+    glVertex2f(518,140);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 26, 51);
+    glVertex2f(505,119);  ///4th Building white line vertical
+    glVertex2f(506.6,119);
+    glVertex2f(506.6,140);
+    glVertex2f(505,140);
+    glEnd();
+    ///End 4th Building///
+
+    ///Hospital lekha asbe tar kaj hoise
+
+    glColor3ub(0, 51, 204);
+    glRasterPos2f(504,455);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'H');
+    glColor3ub(0, 51, 204);
+    glRasterPos2f(509,455);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'0');
+    glColor3ub(0, 51, 204);
+    glRasterPos2f(513,455);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'S');
+    glColor3ub(0, 51, 204);
+    glRasterPos2f(517,455);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'P');
+    glColor3ub(0, 51, 204);
+    glRasterPos2f(521,455);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'I');
+    glColor3ub(0, 51, 204);
+    glRasterPos2f(525,455);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'T');
+     glColor3ub(0, 51, 204);
+    glRasterPos2f(529,455);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'A');
+    glColor3ub(0, 51, 204);
+    glRasterPos2f(534,455);
+    glutBitmapCharacter(GLUT_BITMAP_TIMES_ROMAN_10,'L');
+}
+
+
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
     background1();
@@ -2322,6 +2519,7 @@ void display() {
     firstBuilding();
     secondBuilding();
     thirdBuilding();
+    forthBuilding();
     tower(angle);
     triangleTree();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
