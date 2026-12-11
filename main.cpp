@@ -3117,6 +3117,40 @@ void triangleTree2(){
     glEnd();
 }
 
+//ob21
+void triangleTree3(){
+ glBegin(GL_QUADS);  ///tree beside 4th Building-3   ///
+    glColor3ub(139,99,47);
+    glVertex2f(680,90);
+    glVertex2f(685,90);
+    glVertex2f(685,100);
+    glVertex2f(680,100);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(675,100);
+    glVertex2f(690,100);
+    glVertex2f(682.5,130);
+    glVertex2f(682.5,130);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(676,110);
+    glVertex2f(689,110);
+    glVertex2f(682.5,140);
+    glVertex2f(682.5,140);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0, 102, 0);
+    glVertex2f(677,122);
+    glVertex2f(688,122);
+    glVertex2f(682.5,155);
+    glVertex2f(682.5,155);
+    glEnd();
+
+}
+
 
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
@@ -3131,6 +3165,7 @@ void display() {
     triangleTree();
     triangleTree1();
     triangleTree2();
+    triangleTree3();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
