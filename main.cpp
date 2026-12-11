@@ -3201,8 +3201,11 @@ void triangleTree6(){
 }
 
 void sun(){
+    float sx = 150.0f;    // sun er x position (bam dike)
+    float sy = 690.0f;    // sun er y position (akashe, building er upore)
+
     glPushMatrix();
-    glTranslatef(sunPosX, sunPosY, 0.0f);   // sun ke tar position e nao
+    glTranslatef(sx, sy, 0.0f);
 
     // window stretch thik kora (sun gol rakhar jonno)
     float w = glutGet(GLUT_WINDOW_WIDTH);
@@ -3221,12 +3224,12 @@ void sun(){
     glColor3ub(253, 183, 77);
     circle(22, 22, 0, 0);
 
-    // 4. Rays (8 ta rekha, loop diye)
+    // 4. Rays (8 ta rekha)
     glColor3ub(253, 183, 77);
     glLineWidth(2);
     glBegin(GL_LINES);
     for (int i = 0; i < 8; i++) {
-        float a = i * 45 * 3.1416f / 180;   // protita 45 degree por por
+        float a = i * 45 * 3.1416f / 180;
         glVertex2f(cosf(a) * 50, sinf(a) * 50);
         glVertex2f(cosf(a) * 65, sinf(a) * 65);
     }
@@ -3235,10 +3238,59 @@ void sun(){
     glPopMatrix();
 }
 
+//ob23
+void sunCoverCloud(){
+  glColor3ub(232,241,255);        ///Megh-1 covering sun///
+    circle(13,20,400,665);
+    glColor3ub(252,254,255);
+    circle(11,18,400,665);
+
+    glColor3ub(232,241,255);
+    circle(10,20,410,675);
+    glColor3ub(252,254,255);
+    circle(10,20,412,672);
+
+    glColor3ub(232,241,255);
+    circle(13,20,410,655);
+
+     glColor3ub(221,229,247);
+    circle(9,20,420,680);
+    glColor3ub(252,254,255);
+    circle(8,18,420,679);
+
+    glColor3ub(232,241,255);
+    circle(9,20,420,650);
+    glColor3ub(252,254,255);
+    circle(8,18,420,652);
+
+    glColor3ub(221,229,247);
+    circle(9,20,430,685);
+    glColor3ub(252,254,255);
+    circle(8,18,430,683);
+
+    glColor3ub(232,241,255);
+    circle(9,20,425,655);
+    glColor3ub(252,254,255);
+    circle(8,18,435,657);
+
+    glColor3ub(232,241,255);
+    circle(9,20,440,675);
+
+    glColor3ub(221,229,247);
+    circle(8,18,445,665);
+    glColor3ub(252,254,255);
+    circle(8,18,443,663);
+    glColor3ub(252,254,255);
+    circle(18,18,420,664);
+    glColor3ub(252,254,255);
+    circle(18,25,417,665);
+}
+
 
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
     background1();
+    sun();
     road();
     firstBuilding();
     secondBuilding();
@@ -3253,7 +3305,7 @@ void display() {
     triangleTree4();
     triangleTree5();
     triangleTree6();
-    sun();
+    sunCoverCloud();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
