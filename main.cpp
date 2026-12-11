@@ -3191,6 +3191,15 @@ void triangleTree5(){
     glPopMatrix();
 }
 
+//ob28
+void triangleTree6(){
+    glPushMatrix();
+    glTranslatef(-660,0,0);
+    triangleTree2();
+    glPopMatrix();
+
+}
+
 
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
@@ -3208,9 +3217,12 @@ void display() {
     triangleTree3();
     triangleTree4();
     triangleTree5();
+    triangleTree6();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
+
+
 
 int main(int argc, char** argv) {
     glutInit(&argc, argv);
