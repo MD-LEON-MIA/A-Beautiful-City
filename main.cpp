@@ -3048,6 +3048,75 @@ void triangleTree1(){
 
 }
 
+//ob20
+void triangleTree2(){
+ glBegin(GL_QUADS);  ///tree beside 4th Building-2   ///
+    glColor3ub(139,99,47);
+    glVertex2f(670,90);
+    glVertex2f(675,90);
+    glVertex2f(675,120);
+    glVertex2f(670,120);
+    glEnd();
+
+
+    glBegin(GL_QUADS);  ///triangle tree-1 beside 3rd building-2   ///
+    glColor3ub(0,99,47);
+    glVertex2f(660,120);
+    glVertex2f(685,120);
+    glVertex2f(672.5,180);
+    glVertex2f(672.5,180);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(661,135);
+    glVertex2f(684,135);
+    glVertex2f(672.5,190);
+    glVertex2f(672.5,190);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(662,150);
+    glVertex2f(683,150);
+    glVertex2f(672.5,180);
+    glVertex2f(672.5,180);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(663,160);
+    glVertex2f(682,160);
+    glVertex2f(672.5,190);
+    glVertex2f(672.5,190);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(664,170);
+    glVertex2f(681,170);
+    glVertex2f(672.5,200);
+    glVertex2f(672.5,200);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(665,180);
+    glVertex2f(680,180);
+    glVertex2f(672.5,210);
+    glVertex2f(672.5,210);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(666,190);
+    glVertex2f(679,190);
+    glVertex2f(672.5,260);
+    glVertex2f(672.5,260);
+    glEnd();
+    glBegin(GL_QUADS);
+    glColor3ub(0,99,47);
+    glVertex2f(666,200);
+    glVertex2f(679,200);
+    glVertex2f(672.5,270);
+    glVertex2f(672.5,270);
+    glEnd();
+}
+
 
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
@@ -3058,9 +3127,10 @@ void display() {
     thirdBuilding();
     forthBuilding();
     tower(angle);
+    foodCourt();
     triangleTree();
     triangleTree1();
-    foodCourt();
+    triangleTree2();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
