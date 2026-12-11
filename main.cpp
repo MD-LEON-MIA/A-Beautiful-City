@@ -3253,7 +3253,7 @@ void sunCoverCloud(){
     glColor3ub(232,241,255);
     circle(13,20,410,655);
 
-     glColor3ub(221,229,247);
+    glColor3ub(221,229,247);
     circle(9,20,420,680);
     glColor3ub(252,254,255);
     circle(8,18,420,679);
