@@ -3200,6 +3200,41 @@ void triangleTree6(){
 
 }
 
+void sun(){
+    glPushMatrix();
+    glTranslatef(sunPosX, sunPosY, 0.0f);   // sun ke tar position e nao
+
+    // window stretch thik kora (sun gol rakhar jonno)
+    float w = glutGet(GLUT_WINDOW_WIDTH);
+    float h = glutGet(GLUT_WINDOW_HEIGHT);
+    glScalef((h * 700.0f) / (w * 800.0f), 1.0f, 1.0f);
+
+    // 1. Boro halka circle (glow)
+    glColor3ub(255, 236, 170);
+    circle(45, 45, 0, 0);
+
+    // 2. Majhari circle
+    glColor3ub(255, 214, 102);
+    circle(32, 32, 0, 0);
+
+    // 3. Chhoto gaadho circle (sun er mul ongsho)
+    glColor3ub(253, 183, 77);
+    circle(22, 22, 0, 0);
+
+    // 4. Rays (8 ta rekha, loop diye)
+    glColor3ub(253, 183, 77);
+    glLineWidth(2);
+    glBegin(GL_LINES);
+    for (int i = 0; i < 8; i++) {
+        float a = i * 45 * 3.1416f / 180;   // protita 45 degree por por
+        glVertex2f(cosf(a) * 50, sinf(a) * 50);
+        glVertex2f(cosf(a) * 65, sinf(a) * 65);
+    }
+    glEnd();
+
+    glPopMatrix();
+}
+
 
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
@@ -3218,6 +3253,7 @@ void display() {
     triangleTree4();
     triangleTree5();
     triangleTree6();
+    sun();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
