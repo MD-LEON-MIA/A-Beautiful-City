@@ -3183,6 +3183,14 @@ glBegin(GL_QUADS);  ///tree beside 4th Building-4   ///
     glEnd();
 }
 
+//ob17
+void triangleTree5(){
+    glPushMatrix();
+    glTranslatef(-620,0,0);
+    triangleTree1();
+    glPopMatrix();
+}
+
 
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
@@ -3199,6 +3207,7 @@ void display() {
     triangleTree2();
     triangleTree3();
     triangleTree4();
+    triangleTree5();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
