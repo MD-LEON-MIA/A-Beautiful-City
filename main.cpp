@@ -19,8 +19,8 @@ bool  bus2On = true;        // Scenario 1: blue bus on/off
 float sunPosX = 400.0f;
 float sunPosY = 400.0f;
 float speedY = 0.8f;
-float cloudposition = -500;
-float cloudpositiony = -50;
+float cloudposition = -300;
+float cloudpositiony = 0;
 float cloudSpeed =1.2;
 static float angle =0.0f;
 float dropX[totalDrops], dropY[totalDrops];
@@ -3342,8 +3342,8 @@ void cloud(){
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
     background1();
+     cloud();
     sun();
-    cloud();
     road();
     firstBuilding();
     secondBuilding();
