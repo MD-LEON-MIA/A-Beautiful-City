@@ -3339,10 +3339,65 @@ void cloud(){
 }
 
 
+//ob25
+void cloud2(){
+    glPushMatrix();
+    glTranslatef(-50, -60, 0);
+
+    glColor3ub(232,241,255);
+    circle(13,20,400,665);
+    glColor3ub(252,254,255);
+    circle(11,18,400,665);
+
+    glColor3ub(232,241,255);
+    circle(10,20,410,675);
+    glColor3ub(252,254,255);
+    circle(10,20,412,672);
+
+    glColor3ub(232,241,255);
+    circle(13,20,410,655);
+
+     glColor3ub(221,229,247);
+    circle(9,20,420,680);
+    glColor3ub(252,254,255);
+    circle(8,18,420,679);
+
+    glColor3ub(232,241,255);
+    circle(9,20,420,650);
+    glColor3ub(252,254,255);
+    circle(8,18,420,652);
+
+    glColor3ub(221,229,247);
+    circle(9,20,430,685);
+    glColor3ub(252,254,255);
+    circle(8,18,430,683);
+
+    glColor3ub(232,241,255);
+    circle(9,20,425,655);
+    glColor3ub(252,254,255);
+    circle(8,18,435,657);
+
+    glColor3ub(232,241,255);
+    circle(9,20,440,675);
+
+    glColor3ub(221,229,247);
+    circle(8,18,445,665);
+    glColor3ub(252,254,255);
+    circle(8,18,443,663);
+    glColor3ub(252,254,255);
+    circle(18,18,420,664);
+    glColor3ub(252,254,255);
+    circle(18,25,417,665);
+    glPopMatrix();
+}
+
+
+
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
     background1();
-     cloud();
+    cloud();
+    cloud2();
     sun();
     road();
     firstBuilding();
