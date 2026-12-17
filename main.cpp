@@ -4,8 +4,14 @@
 #include <cstdlib>
 #define GL_SILENCE_DEPRECATION
 
-#include <GLUT/glut.h>
-
+#ifdef __APPLE__
+  #include <GLUT/glut.h>
+#else
+  #ifdef _WIN32
+    #include <windows.h>
+  #endif
+  #include <GL/glut.h>
+#endif
 
 using namespace std;
 
@@ -3695,6 +3701,85 @@ void drawRainfall() {
 }
 
 
+// BEZIER CURVE - Scenario-1 draw hobe
+
+void drawBezierPoint(float t, float p0x, float p0y, float p1x, float p1y, float p2x, float p2y, float p3x, float p3y, float &bx, float &by)
+{
+    float mt = 1.0f - t;
+    bx = mt*mt*mt*p0x + 3*mt*mt*t*p1x + 3*mt*t*t*p2x + t*t*t*p3x;
+    by = mt*mt*mt*p0y + 3*mt*mt*t*p1y + 3*mt*t*t*p2y + t*t*t*p3y;
+}
+
+void drawBezierBridge()
+{
+    int segments = 60;
+    float bx, by;
+
+    glColor3ub(220, 50, 50);
+    glLineWidth(4);
+
+    // 5 ti curve bridge add hobe (beizer)
+    float archPts[6][4] = {
+        {0,   160},
+        {160, 320},
+        {320, 480},
+        {480, 640},
+        {640, 800}
+    };
+    int numArches = 5;
+
+    for (int a = 0; a < numArches; a++) {
+        float x0 = a * 160.0f;
+        float x1 = x0 + 160.0f;
+        float cx0 = x0 + 40.0f;
+        float cx1 = x1 - 40.0f;
+
+        glBegin(GL_LINE_STRIP);
+        for (int i = 0; i <= segments; i++) {
+            float t = (float)i / segments;
+            drawBezierPoint(t, x0,39, cx0,81, cx1,81, x1,39, bx, by);
+            glVertex2f(bx, by);
+        }
+        glEnd();
+
+        // Cables from arch peak down to road base
+        glColor3ub(180, 30, 30);
+        glLineWidth(1);
+        for (int j = 1; j <= 5; j++) {
+            float t = j / 6.0f;
+            drawBezierPoint(t, x0,39, cx0,81, cx1,81, x1,39, bx, by);
+            glBegin(GL_LINES);
+            glVertex2f(bx, by);
+            glVertex2f(bx, 39);
+            glEnd();
+        }
+        glColor3ub(220, 50, 50);
+        glLineWidth(4);
+    }
+
+    glLineWidth(1);
+}
+
+void updateTime(int value) {
+    cloudposition += cloudSpeed;
+    if (bus1On) {
+        busPosition += speed;
+        if (busPosition > 800) busPosition = -100.0;
+    }
+    if (bus2On) {
+        busPosition2 += speed2;
+        if (busPosition2 > 800) busPosition2 = -100.0;
+    }
+    sunPosY += speedY;
+    angle -= 1.0f;
+
+    if (cloudposition > 800) cloudposition = -450.0;
+    if (sunPosY > 705)       sunPosY = 705;
+    if (angle < -360)        angle += 360;
+
+    glutPostRedisplay();
+    glutTimerFunc(16, updateTime, 0);
+}
 
 
 
@@ -3706,6 +3791,7 @@ void display() {
     cloud();
     cloud2();
     road();
+   // drawBezierBridge();
     firstBuilding();
     secondBuilding();
     thirdBuilding();
