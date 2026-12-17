@@ -3524,6 +3524,139 @@ circle(3, 6, 78, 55);
   glPopMatrix();
 }
 
+//ob27  //bus-blue
+void bus2(){
+
+    glPushMatrix();
+    glTranslatef(busPosition2,0,0);
+
+glBegin(GL_QUADS);
+    glColor3ub(43, 58, 139);
+    glVertex2f(90, 98);  //bus-2
+    glVertex2f(95, 98);
+    glVertex2f(95, 100);
+    glVertex2f(90, 100);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(26, 26, 0);
+    glVertex2f(94, 89);   // bus font glass
+    glVertex2f(96, 89);
+    glVertex2f(96, 100);
+    glVertex2f(94, 100);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(43, 58, 139);
+    glVertex2f(10, 80);  //bus-2
+    glVertex2f(90, 80);
+    glVertex2f(90, 105);
+    glVertex2f(10, 105);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(43, 58, 139);
+    glVertex2f(10, 55);  //top lowerpart
+    glVertex2f(92, 55);
+    glVertex2f(92, 80);
+    glVertex2f(10, 80);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(0, 51, 0);
+    glVertex2f(11, 81);  //top
+    glVertex2f(89, 81);
+    glVertex2f(89, 102);
+    glVertex2f(11, 102);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(230, 255, 255);
+    glVertex2f(12, 85);  //window
+    glVertex2f(20, 85);
+    glVertex2f(20, 100);
+    glVertex2f(12, 100);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(230, 255, 255);
+    glVertex2f(22, 85);  //window
+    glVertex2f(30, 85);
+    glVertex2f(30, 100);
+    glVertex2f(22, 100);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(230, 255, 255);
+    glVertex2f(32, 85);  //window
+    glVertex2f(40, 85);
+    glVertex2f(40, 100);
+    glVertex2f(32, 100);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(230, 255, 255);
+    glVertex2f(42, 85);  //window
+    glVertex2f(50, 85);
+    glVertex2f(50, 100);
+    glVertex2f(42, 100);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(230, 255, 255);
+    glVertex2f(52, 85);  //window
+    glVertex2f(60, 85);
+    glVertex2f(60, 100);
+    glVertex2f(52, 100);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(230, 247, 255);
+    glVertex2f(62, 55);  //door
+    glVertex2f(70, 55);
+    glVertex2f(70, 95);
+    glVertex2f(62, 95);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(230, 255, 255);
+    glVertex2f(72, 85);  //window
+    glVertex2f(80, 85);
+    glVertex2f(80, 100);
+    glVertex2f(72, 100);
+glEnd();
+
+glBegin(GL_QUADS);
+    glColor3ub(230, 255, 255);
+    glVertex2f(82, 85);  //window
+    glVertex2f(88, 85);
+    glVertex2f(88, 100);
+    glVertex2f(82, 100);
+glEnd();
+
+glColor3ub(255, 255, 204);      //circle design
+circle(4, 8, 45, 65);
+glColor3ub(255, 255, 204);
+circle(2, 4, 55, 75);
+glColor3ub(255, 255, 204);
+circle(3, 6, 15, 75);
+glColor3ub(255, 255, 204);
+circle(2, 4, 35, 65);
+glColor3ub(255, 255, 204);
+circle(2, 4, 75, 75);
+
+glColor3ub(0, 0, 0);          //....chaka....black
+circle(5, 10, 25, 55);
+glColor3ub(255, 255, 255);
+circle(3, 6, 25, 55);
+
+glColor3ub(0, 0, 0);
+circle(5, 10, 78, 55);
+glColor3ub(255, 255, 255);
+circle(3, 6, 78, 55);
+glPopMatrix();
+
+}
 
 
 void display() {
@@ -3548,9 +3681,13 @@ void display() {
     triangleTree6();
     sunCoverCloud();
     bus();
+    bus2();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
     glFlush();
 }
+
+
+
 
 void update(int value) {
     busPosition += speed * 2;
@@ -3564,6 +3701,13 @@ void update(int value) {
 
     glutPostRedisplay();
     glutTimerFunc(16, update, 0);
+
+    busPosition += speed * 2;
+    if (busPosition > 720) busPosition = -110;
+
+    busPosition2 += speed2 * 2;
+    if (busPosition2 > 720) busPosition2 = -110;
+
 }
 
 
