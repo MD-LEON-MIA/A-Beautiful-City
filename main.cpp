@@ -2,16 +2,8 @@
 #include <stdio.h>
 #include <math.h>
 #include <cstdlib>
-#define GL_SILENCE_DEPRECATION
-
-#ifdef __APPLE__
-  #include <GLUT/glut.h>
-#else
-  #ifdef _WIN32
-    #include <windows.h>
-  #endif
-  #include <GL/glut.h>
-#endif
+#include <windows.h>
+#include <GL/glut.h>
 
 using namespace std;
 
@@ -3779,6 +3771,4455 @@ void updateTime(int value) {
 
     glutPostRedisplay();
     glutTimerFunc(16, updateTime, 0);
+}
+
+
+
+
+// ============================================================
+//     SCENARIO 2: RIVER CITY SCENE
+// ============================================================
+
+void Circle(float x, float y, float r)
+{
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 500; i++)
+    {
+        float a = 2 * 3.1416f * i / 500;
+        glVertex2f(x + cos(a) * r, y + sin(a) * r);
+    }
+    glEnd();
+}
+
+
+
+//////////////////////////////////////////////////////////////////////  GROUND
+void Ground(float x, float y, float scale) //obj1
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scale, scale, 1);
+    glColor3ub(0, 50, 0);
+    glBegin(GL_POLYGON);
+    glVertex2f(-200 , 0 );
+    glVertex2f(200 , 0 );
+    glVertex2f(200 , 20 );
+    glVertex2f(-200 , 20 );
+    glEnd();
+    glPopMatrix();
+}
+
+
+
+// SKY
+
+int nightSky = -1;
+
+void Sky(float x, float y, float scale, float a, float b, float c) //obj2
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scale, scale, 1);
+    if(nightSky == 1)
+        glColor3ub(10, 15, 40);
+    else
+        glColor3ub(255, 190, 140);
+    glBegin(GL_POLYGON);
+    glVertex2f(200 , 20 );
+    glVertex2f(-200 , 20 );
+    glVertex2f(-200 , 150 );
+    glVertex2f(200 , 150 );
+    glEnd();
+    glPopMatrix();
+}
+
+
+
+
+// RIVER
+float moveWave[7] = {0,0,0,0,0,0,0};
+float waveSpeed[7] = {1.2f, 1.0f, 1.4f, 0.8f, 1.1f, 0.9f, 1.3f};
+// ============================================================
+// BEZIER CURVE - Scenario 2: River Waves
+// ============================================================
+void drawBezierWave(float x1, float y1, float cx1, float cy1, float cx2, float cy2, float x2, float y2, int segments)
+{
+    glBegin(GL_LINE_STRIP);
+    for (int i = 0; i <= segments; i++) {
+        float t  = (float)i / segments;
+        float mt = 1.0f - t;
+        float bx = mt*mt*mt*x1 + 3*mt*mt*t*cx1 + 3*mt*t*t*cx2 + t*t*t*x2;
+        float by = mt*mt*mt*y1 + 3*mt*mt*t*cy1 + 3*mt*t*t*cy2 + t*t*t*y2;
+        glVertex2f(bx, by);
+    }
+    glEnd();
+}
+
+void River(float y, float scale)//obj3
+{
+    glPushMatrix();
+    glTranslatef(0, y, 0);
+    glScalef(scale, scale, 1);
+
+    // ---------------- river base ----------------
+    glColor3ub(0, 100, 200);
+    glBegin(GL_POLYGON);
+        glVertex2f(-200, -100);
+        glVertex2f(-200 , -60);
+        glVertex2f(200 , -60);
+        glVertex2f(200 , -100);
+    glEnd();
+
+    // ---------------- waves (Bezier curves) ----------------
+    glColor3ub(255,255,255);
+    glLineWidth(2);
+
+    // Wave 1
+    glPushMatrix();
+    glTranslatef(moveWave[0], 0, 0);
+    drawBezierWave(-190,-82, -175,-77, -160,-77, -145,-82, 20);
+    drawBezierWave(-145,-82, -132,-87, -120,-87, -105,-82, 20);
+    glPopMatrix();
+
+    // Wave 2
+    glPushMatrix();
+    glTranslatef(moveWave[1], 0, 0);
+    drawBezierWave(-100,-88, -83,-83, -67,-83, -50,-88, 20);
+    drawBezierWave(-50,-88, -38,-93, -25,-93, -10,-88, 20);
+    glPopMatrix();
+
+    // Wave 3
+    glPushMatrix();
+    glTranslatef(moveWave[2], 0, 0);
+    drawBezierWave(-20,-80, -5,-75, 12,-75, 28,-80, 20);
+    drawBezierWave(28,-80, 45,-85, 60,-85, 78,-80, 20);
+    glPopMatrix();
+
+    // Wave 4
+    glPushMatrix();
+    glTranslatef(moveWave[3], 0, 0);
+    drawBezierWave(60,-92, 88,-87, 118,-87, 148,-92, 20);
+    drawBezierWave(148,-92, 165,-97, 180,-97, 198,-92, 20);
+    glPopMatrix();
+
+    // Wave 5
+    glPushMatrix();
+    glTranslatef(moveWave[4], 0, 0);
+    drawBezierWave(-170,-78, -152,-73, -135,-73, -118,-78, 20);
+    drawBezierWave(-118,-78, -103,-83, -88,-83, -72,-78, 20);
+    glPopMatrix();
+
+    // Wave 6
+    glPushMatrix();
+    glTranslatef(moveWave[5], 0, 0);
+    drawBezierWave(0,-85, 15,-80, 32,-80, 50,-85, 20);
+    drawBezierWave(50,-85, 65,-90, 80,-90, 98,-85, 20);
+    glPopMatrix();
+
+    // Wave 7
+    glPushMatrix();
+    glTranslatef(moveWave[6], 0, 0);
+    drawBezierWave(100,-78, 118,-73, 135,-73, 155,-78, 20);
+    drawBezierWave(155,-78, 172,-83, 188,-83, 205,-78, 20);
+    glPopMatrix();
+
+    glPopMatrix();
+}
+
+
+void moveRiver(int value) // AF1
+{
+    for(int i = 0; i < 7; i++)
+    {
+        moveWave[i] += waveSpeed[i];
+        if(moveWave[i] > 400) moveWave[i] -= 400;
+    }
+
+    glutPostRedisplay();
+    glutTimerFunc(20, moveRiver, 0);
+}
+
+
+
+
+
+//  ROAD
+void Road(float x, float y, float scale)//obj4
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scale, scale, 1);
+
+
+    glColor3ub(50, 50, 50);
+    glBegin(GL_POLYGON);
+    glVertex2f(-200, 0);
+    glVertex2f(200, 0);
+    glVertex2f(200, -60);
+    glVertex2f(-200, -60);
+    glEnd();
+
+
+    glColor3ub(255, 255, 255);
+    float dashLength = 5.0f;
+    float gap = 5.0f;
+    float startX = -195;
+
+    for(int i = 0; i < 80; i++)
+    {
+    glBegin(GL_LINES);
+    glVertex2f(startX, -30);
+    glVertex2f(startX + dashLength, -30);
+    glEnd();
+
+    startX += dashLength + gap;
+    }
+
+    glPopMatrix();
+}
+
+int nlRoad = 1;
+
+void RoadLight(float x, float y, float scale)
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scale, scale, 1);
+
+    // Base
+    glColor3ub(50, 50, 50);
+    glBegin(GL_POLYGON);
+        glVertex2f(-1, 0);
+        glVertex2f(4, 0);
+        glVertex2f(3.8, 0.4);
+        glVertex2f(-0.8, 0.4);
+    glEnd();
+
+    // Base top
+    glColor3ub(180, 180, 180);
+    glBegin(GL_POLYGON);
+        glVertex2f(-0.8, 0.4);
+        glVertex2f(3.8, 0.4);
+        glVertex2f(2.5, 3);
+        glVertex2f(0.5, 3);
+    glEnd();
+
+    // Pole of the light
+    glColor3ub(180, 180, 180);
+    glBegin(GL_POLYGON);
+        glVertex2f(1, 3);
+        glVertex2f(2, 3);
+        glVertex2f(2, 15);
+        glVertex2f(1, 15);
+    glEnd();
+
+    // Light part
+    if (nlRoad == 1)
+        glColor3ub(255, 220, 120); // yellow
+    else
+        glColor3ub(200, 220, 255); // off
+    glBegin(GL_POLYGON);
+        glVertex2f(0.8, 15);
+        glVertex2f(2.2, 15);
+        glVertex2f(3.5, 19);
+        glVertex2f(-0.5, 19);
+    glEnd();
+
+    // Top
+    glColor3ub(180, 180, 180);
+    glBegin(GL_POLYGON);
+        glVertex2f(-0.5, 19);
+        glVertex2f(3.5, 19);
+        glVertex2f(2.2, 20);
+        glVertex2f(0.8, 20);
+    glEnd();
+
+    glPopMatrix();
+}
+
+
+void CallingRoadLight()  //obj5
+{
+    RoadLight(0, 0, 1);
+	RoadLight(35, 0, 1);
+	RoadLight(70, 0, 1);
+	RoadLight(105, 0, 1);
+	RoadLight(140, 0, 1);
+	RoadLight(175, 0, 1);
+	RoadLight(-35, 0, 1);
+	RoadLight(-70, 0, 1);
+	RoadLight(-105, 0, 1);
+	RoadLight(-140, 0, 1);
+	RoadLight(-175, 0, 1);
+
+}
+
+
+
+
+// CLOUDS
+
+float moveCloud1 = 0.0f;
+float moveCloud2 = 0.0f;
+float moveCloud3 = 0.0f;
+float moveCloud4 = 0.0f;
+
+float speedCloud = 0.0f;
+int moveClouds = -1;
+
+
+
+void Cloud1(float y, float scale)//obj6
+{
+    glPushMatrix();
+    glTranslatef(moveCloud1, y, 0);
+    glScalef(scale, scale, 1);
+    if(nightSky == - 1)
+    {
+        glColor3ub(220, 220, 220);
+    }
+    else
+    glColor3ub(51, 64, 89);
+    Circle(-150, 70, 9);
+    Circle(-138, 72, 11);
+    Circle(-125, 70, 9);
+    Circle(-132, 67, 7);
+    Circle(-145, 67, 6);
+    glPopMatrix();
+}
+
+void Cloud2(float y, float scale)//obj7
+{
+    glPushMatrix();
+    glTranslatef(moveCloud2, y, 0);
+    glScalef(scale, scale, 1);
+    if(nightSky == - 1)
+    {
+        glColor3ub(220, 220, 220);
+    }
+    else
+    glColor3ub(51, 64, 89);
+    Circle(-60, 70, 10);
+    Circle(-70, 68, 8);
+    Circle(-50, 68, 8);
+    Circle(-65, 75, 7);
+    Circle(-55, 75, 7);
+    glPopMatrix();
+}
+
+void Cloud3(float y, float scale)//obj8
+{
+    glPushMatrix();
+    glTranslatef(moveCloud3, y, 0);
+    glScalef(scale, scale, 1);
+    if(nightSky == - 1)
+    {
+        glColor3ub(220, 220, 220);
+    }
+    else
+    glColor3ub(51, 64, 89);
+    Circle(-5, 80, 10);
+    Circle(-10, 68, 8);
+    Circle(0, 68, 8);
+    glPopMatrix();
+}
+
+void Cloud4(float y, float scale)//obj9
+{
+    glPushMatrix();
+    glTranslatef(moveCloud4, y, 0);
+    glScalef(scale, scale, 1);
+    if(nightSky == - 1)
+    {
+        glColor3ub(220, 220, 220);
+    }
+    else
+    glColor3ub(51, 64, 89);
+    Circle(110, 70, 7);
+    Circle(118, 73, 9);
+    Circle(125, 68, 6);
+    Circle(133, 70, 8);
+    Circle(126, 76, 6);
+    glPopMatrix();
+}
+
+void moveCloud(int value)  // AF2
+{
+
+if(moveClouds == 1)
+{
+    moveCloud1 += 0.5f + speedCloud ;
+    moveCloud2 += 0.3f+ speedCloud ;
+    moveCloud3 += 0.4f+ speedCloud ;
+    moveCloud4 += 0.3f+ speedCloud ;
+
+
+    if(speedCloud >1)
+    {
+    if(moveCloud1 > 360) moveCloud1 = -120;
+    if(moveCloud2 > 300) moveCloud2 = -170;
+    if(moveCloud3 > 240) moveCloud3 = -230;
+    if(moveCloud4 > 100) moveCloud4 = -350;
+    }
+
+    else
+    {
+    if(moveCloud1 < -360) moveCloud1 = 120;
+    if(moveCloud2 < -300) moveCloud2 = 170;
+    if(moveCloud3 < -240) moveCloud3 = 230;
+    if(moveCloud4 < -100) moveCloud4 = 350;
+
+    }
+
+}
+
+
+
+    glutPostRedisplay();
+    glutTimerFunc(20, moveCloud, 0);
+}
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////   CAR
+int   dirCar1 = -1;    // Car1
+float speedCar1 = 0.0f;
+float moveCar1  = 0.0f;
+float angle1 = 0.0f;
+float wheelSpeed1 = 0.0f;
+
+int hlCar1 = 1;
+int blCar1 = 1;
+
+
+int   dirCar2 = 1;  // Car2
+float speedCar2 = 0.0f;
+float moveCar2  = 0.0f;
+float angle2 = 0.0f;
+float wheelSpeed2 = 0.0f;
+
+int hlCar2 = 1;
+int blCar2 = 1;
+
+float accel = 0.3f;
+float maxSpeed = 6.0f;
+
+void moveCar(int value) // AF3
+{
+    moveCar1 += dirCar1 * speedCar1;
+    moveCar2 += dirCar2 * speedCar2;
+
+    // Move
+    if(moveCar1 > 360)  moveCar1 = -360;
+    if(moveCar1 < -360) moveCar1 = 360;
+
+    if(moveCar2 > 360)  moveCar2 = -360;
+    if(moveCar2 < -360) moveCar2 = 360;
+
+    // brake and backlight
+    if(speedCar1 == 0)
+    blCar1 = 1;
+    else
+    blCar1 = 0;
+
+    if(speedCar2 == 0)
+    blCar2 = 1;
+    else
+    blCar2 = 0;
+
+    // wheel speed sync
+    wheelSpeed1 = speedCar1 * 1.5f;
+    wheelSpeed2 = speedCar2 * 1.5f;
+
+    glutPostRedisplay();
+    glutTimerFunc(20, moveCar, 0);
+}
+void updateWheelRotation(int value) // AF4
+{
+    if(speedCar1 > 0)
+        angle1 += dirCar1 * wheelSpeed1*(-1);
+
+    if(speedCar2 > 0)
+        angle2 += dirCar2 * wheelSpeed2*(-1);
+
+    if(angle1 >= 360) angle1 -= 360;
+    if(angle1 < 0)    angle1 += 360;
+
+    if(angle2 >= 360) angle2 -= 360;
+    if(angle2 < 0)    angle2 += 360;
+
+    glutPostRedisplay();
+    glutTimerFunc(16, updateWheelRotation, 0);
+}
+
+void Wheel(float x, float y, float r , float angle)
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glRotatef(angle, 0.0f, 0.0f, 1.0f);
+
+    // Tyre Outer
+    glColor3ub(30, 30, 30); // dark tyre
+    Circle(0, 0, r);
+
+    // Rim
+    glColor3ub(180, 180, 180);
+    Circle(0, 0, r * 0.7f);
+
+    // Center Cap
+    glColor3ub(220, 220, 220);
+    Circle(0, 0, r * 0.15f);
+
+    // Spokes
+    glLineWidth(2);
+    glColor3ub(200, 200, 200);
+
+    glBegin(GL_LINES);
+        glVertex2f(0, 0); glVertex2f( r*0.7f, 0);
+        glVertex2f(0, 0); glVertex2f(-r*0.7f, 0);
+        glVertex2f(0, 0); glVertex2f(0,  r*0.7f);
+        glVertex2f(0, 0); glVertex2f(0, -r*0.7f);
+    glEnd();
+
+    glPopMatrix();
+}
+
+void CarBody1()
+{
+    glColor3ub(80, 200, 170);  //body
+    glBegin(GL_POLYGON);
+    glVertex2f(130, -18);
+    glVertex2f(135, -10);
+    glVertex2f(155, -10);
+    glVertex2f(160, -18);
+    glVertex2f(170, -18);
+    glVertex2f(170, -25);
+    glVertex2f(110, -25);
+    glVertex2f(116, -18);
+    glEnd();
+
+
+    //windows
+    glColor3ub(200, 235, 255);
+    glBegin(GL_POLYGON);
+    glVertex2f(134, -18);
+    glVertex2f(144, -18);
+    glVertex2f(144, -11);
+    glVertex2f(138, -11);
+    glEnd();
+
+
+     glBegin(GL_POLYGON);
+    glVertex2f(146, -18);
+    glVertex2f(156, -18);
+    glVertex2f(152, -11);
+    glVertex2f(146, -11);
+    glEnd();
+
+
+
+
+    if(hlCar1 == 1)     //headlight
+    {
+    glBegin(GL_POLYGON);
+    glColor4ub(120, 100, 50, 50);
+    glVertex2f(96, -26);
+    glVertex2f(114.3, -20);
+    glVertex2f(116, -18);
+    glVertex2f(96, -12);
+    glEnd();
+        glColor3ub(255, 255, 200);
+    }
+    else
+    {
+        glColor3ub(120, 120, 120);
+    }
+    glBegin(GL_POLYGON);
+    glVertex2f(114.3, -20);
+    glVertex2f(119, -20);
+    glVertex2f(120, -18);
+    glVertex2f(116, -18);
+    glEnd();
+
+    if(blCar1 == 1)
+    {
+        glColor3ub(200, 0, 0);
+
+    }
+    else
+    {
+        glColor3ub(90, 90, 90);   // dark gray
+
+    }
+
+    glBegin(GL_POLYGON);  //headlight
+    glVertex2f(166, -20);
+    glVertex2f(170, -20);
+    glVertex2f(170, -18);
+    glVertex2f(166, -18);
+    glEnd();
+
+
+
+}
+
+void Car1(float y, float scale)//obj10
+{
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+
+    glTranslatef(moveCar1, y, 0);
+    glScalef(scale, scale, 1);
+
+    CarBody1();
+    Wheel(123, -23, 4, angle1);
+    Wheel(161, -23, 4, angle1);
+
+    glPopMatrix();
+}
+
+void CarBody2()
+{
+    glColor3ub(0, 0, 0);  //Head
+    glBegin(GL_POLYGON);
+    glVertex2f(-90, -55);
+    glVertex2f(-70, -55);
+    glVertex2f(-70, -45);
+    glVertex2f(-90, -45);
+    glEnd();
+
+
+    //windows
+    glColor3ub(180, 220, 255);
+    glBegin(GL_POLYGON);
+    glVertex2f(-90, -45);
+    glVertex2f(-70, -45);
+    glVertex2f(-79, -36);
+    glVertex2f(-90, -36);
+    glEnd();
+
+
+    glColor3ub(255, 190, 120); //back
+    glBegin(GL_POLYGON);
+    glVertex2f(-130, -50);
+    glVertex2f(-90, -50);
+    glVertex2f(-90, -25);
+    glVertex2f(-130, -25);
+    glEnd();
+
+
+    glColor3ub(0, 0, 0); //bottom
+    glBegin(GL_POLYGON);
+    glVertex2f(-130, -55);
+    glVertex2f(-90, -55);
+    glVertex2f(-90, -50);
+    glVertex2f(-130, -50);
+    glEnd();
+
+
+    if(hlCar2 == 1)     //headlight
+    {
+        glBegin(GL_POLYGON);
+        glColor4ub(120, 100, 50, 50);
+        glVertex2f(-70, -48);
+        glVertex2f(-48, -54);
+        glVertex2f(-48, -36);
+        glVertex2f(-70, -45);
+        glEnd();
+        glColor3ub(255, 255, 200);
+    }
+    else
+    {
+        glColor3ub(120, 120, 120);
+    }
+    glBegin(GL_POLYGON);
+    glVertex2f(-74, -48);
+    glVertex2f(-70, -48);
+    glVertex2f(-70, -45);
+    glVertex2f(-74, -45);
+    glEnd();
+
+    if(blCar2 == 1)
+    {
+        glColor3ub(200, 0, 0);
+
+    }
+    else
+    {
+        glColor3ub(90, 90, 90);   // dark gray
+
+    }
+
+    glBegin(GL_POLYGON);  //headlight
+    glVertex2f(-130, -52);
+    glVertex2f(-126, -52);
+    glVertex2f(-126, -50);
+    glVertex2f(-130, -50);
+    glEnd();
+
+
+}
+
+void Car2(float y, float scale)//obj11
+{
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix();
+
+    glTranslatef(moveCar2, y, 0);
+    glScalef(scale, scale, 1);
+
+    CarBody2();
+    Wheel(-78, -53, 5, angle2);
+    Wheel(-118, -53, 5, angle2);
+
+    glPopMatrix();
+}
+
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////   STARS
+int callStars = 1;
+
+void Stars()
+{
+    glColor3ub(255, 255, 255);
+
+    float starsNight[26][2] = {
+        {-190, 92}, {-186, 74}, {-170, 84}, {-151, 72}, {-136, 89},
+        {-115, 72}, {-111, 91}, {-94, 85},  {-73, 87},  {-53, 78},
+        {-35, 89},  {-28, 78},  {-19, 90},  {6, 83},
+        {20, 87},   {25, 95},   {34, 76},   {47, 87},
+        {92, 85},   {104, 76},  {109, 87},  {126, 81},
+        {141, 91},  {160, 86},  {177, 75},  {186, 92}
+    };
+
+    float starsDay[15][2] = {
+        {-170, 84}, {-136, 89}, {-151, 72},
+        {-111, 91}, {-73, 87}, {-53, 78},
+        {-35, 89},  {-19, 90}, {6, 83},
+        {20, 87},
+        {92, 85},   {109, 87},
+        {141, 91}, {160, 86},  {186, 92}
+    };
+
+    if (nightSky == 1)
+    {
+        for(int i = 0; i < 26; i++)
+        {
+            Circle(starsNight[i][0], starsNight[i][1], 1.5);
+        }
+    }
+    else
+    {
+        for(int i = 0; i < 15; i++)
+        {
+            Circle(starsDay[i][0], starsDay[i][1], 1.5);
+        }
+    }
+}
+
+void CallingStars()//obj12
+{
+    if(callStars == 1)
+    {
+        Stars();
+    }
+}
+
+
+
+
+/////////////////////////////////////////////////////////////////////   BOAT
+int nlBoat = 1;
+float boatSpeed = 0;
+int moveBoat = -1;
+
+void BoatMovement(int value) // AF5
+{
+     if(moveBoat == 1)
+    {
+        boatSpeed  -= 1.2f;
+        if(boatSpeed < -400) boatSpeed = +230;
+    }
+
+    glutPostRedisplay();
+    glutTimerFunc(20, BoatMovement, 0);
+}
+
+void Boat(float y, float scale)//obj13
+{
+    glPushMatrix();
+
+    glTranslatef(boatSpeed, y, 0);
+    glScalef(scale, scale, 1);
+
+    glColor3ub(20, 20, 20); //Bottom
+    glBegin(GL_POLYGON);
+    glVertex2f(60, -95);
+    glVertex2f(40, -85);
+    glVertex2f(180, -85);
+    glVertex2f(170, -95);
+    glEnd();
+
+    glColor3ub(235, 235, 235); //Top
+    glBegin(GL_POLYGON);
+    glVertex2f(70, -85);
+    glVertex2f(70, -78);
+    glVertex2f(170, -78);
+    glVertex2f(170, -85);
+    glEnd();
+
+
+    glColor3ub(180, 200, 220); //Under Chimni
+    glBegin(GL_POLYGON);
+    glVertex2f(75, -78);
+    glVertex2f(75, -75);
+    glVertex2f(165, -75);
+    glVertex2f(165, -78);
+    glEnd();
+
+
+
+    glColor3ub(40, 40, 40); // Chimni1
+    glBegin(GL_POLYGON);
+    glVertex2f(85, -75);
+    glVertex2f(90, -65);
+    glVertex2f(100, -65);
+    glVertex2f(95, -75);
+    glEnd();
+
+
+
+    glBegin(GL_POLYGON); // Chimni2
+    glVertex2f(112.5, -75);
+    glVertex2f(118, -65);
+    glVertex2f(127, -65);
+    glVertex2f(122, -75);
+    glEnd();
+
+
+    glBegin(GL_POLYGON); // Chimni3
+    glVertex2f(140, -75);
+    glVertex2f(145, -65);
+    glVertex2f(155, -65);
+    glVertex2f(150, -75);
+    glEnd();
+
+
+    glColor3ub(60, 80, 120); // Door
+    glBegin(GL_POLYGON);
+    glVertex2f(80, -85);
+    glVertex2f(80, -80);
+    glVertex2f(85, -80);
+    glVertex2f(85, -85);
+    glEnd();
+
+
+
+    //window
+
+    if(nlBoat == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(180, 220, 255);
+    glBegin(GL_POLYGON);
+    glVertex2f(95, -82);
+    glVertex2f(95, -80);
+    glVertex2f(115, -80);
+    glVertex2f(115, -82);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(120, -82);
+    glVertex2f(120, -80);
+    glVertex2f(140, -80);
+    glVertex2f(140, -82);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(145, -82);
+    glVertex2f(145, -80);
+    glVertex2f(168, -80);
+    glVertex2f(168, -82);
+    glEnd();
+
+
+    glPopMatrix();
+
+}
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////   SUNMOON
+int callMoon = 1;
+float moveSunMoon =40;
+
+void moveSunMoonLocation(int value) //AF6
+{
+
+    moveSunMoon += 0.5f;
+
+    if(moveSunMoon > 80) moveSunMoon = 80;
+
+    glutPostRedisplay();
+    glutTimerFunc(20, moveSunMoonLocation, 0);
+}
+
+void SunMoon(float x, float y, float scale)//obj14
+{
+    glPushMatrix();
+    glTranslatef(x, moveSunMoon, 0);
+    glScalef(scale, scale, 1);
+
+    if(nightSky == 1)
+    glColor3ub(245, 245, 220);
+    else
+    glColor3ub(255, 100, 60);
+
+
+    // Circle 1
+
+    Circle(0, 0, 12);
+
+    // Circle 2
+    if(nightSky == 1)
+    {
+    glColor3ub(10, 15, 40);
+    Circle(-4, 2, 10);
+    }
+
+
+
+    glPopMatrix();
+}
+
+void CallingSunMoon(float x, float y, float scale)
+{
+    if(callMoon == 1)
+    {
+        SunMoon(x, y, scale);
+    }
+}
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////   TREE
+float leafOffset = 0.0f;
+int moveLeaf = 1;
+void DrawTrunk()
+{
+    glColor3f(0.4f, 0.2f, 0.0f);
+    glBegin(GL_POLYGON);
+    glVertex2f(-170, 0);
+    glVertex2f(-168, 0);
+    glVertex2f(-168, 4.2);
+    glVertex2f(-170, 4.2);
+    glEnd();
+}
+
+void DrawLeaves()
+{
+    if(moveLeaf == -1)
+    {
+        leafOffset = 0;
+    }
+    glColor3ub(0, 153, 0);
+    glBegin(GL_POLYGON);
+    glVertex2f(-174 - leafOffset, 4.2);
+    glVertex2f(-164 - leafOffset, 4.2);
+    glVertex2f(-169 - leafOffset, 8.2);
+    glEnd();
+
+    glColor3ub(0, 130, 0);
+    glBegin(GL_POLYGON);
+    glVertex2f(-173 + leafOffset, 6.2);
+    glVertex2f(-165 + leafOffset, 6.2);
+    glVertex2f(-169 + leafOffset, 10.2);
+    glEnd();
+
+    glColor3ub(0, 153, 0);
+    glBegin(GL_POLYGON);
+    glVertex2f(-172 - leafOffset, 9.2);
+    glVertex2f(-166 - leafOffset, 9.2);
+    glVertex2f(-169 - leafOffset, 12.2);
+    glEnd();
+
+    glColor3ub(0, 130, 0);
+    glBegin(GL_POLYGON);
+    glVertex2f(-171 + leafOffset, 11.2);
+    glVertex2f(-167 + leafOffset, 11.2);
+    glVertex2f(-169 + leafOffset, 13.7);
+    glEnd();
+
+
+
+}
+
+
+void DrawTree(float x, float y, float scale)
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scale, scale, 1);
+    DrawTrunk();
+    DrawLeaves();
+    glPopMatrix();
+}
+
+void timer(int value) //AF7
+{
+    leafOffset = 0.2*sin(value*0.1f);
+    glutPostRedisplay();
+    glutTimerFunc(30,timer,value+1);
+}
+
+void CallingTree() //obj15
+{
+    DrawTree(0, 0, 1);
+    DrawTree(50, 10, 1);
+    DrawTree(70, 5, 1);
+    DrawTree(100, 0, 1);
+    DrawTree(160, 10, 1);
+    DrawTree(230, 20, 1);
+    DrawTree(250, 5, 1);
+    DrawTree(290, 10, 1);
+    DrawTree(340, 20, 1);
+    DrawTree(360, 10, 1);
+}
+
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////   BUILDING
+int ntWindow = -1;
+int nlBuilding1 = 1;
+int nlBuilding2 = -1;
+int nlBuilding3 = -1;
+int nlBuilding4 = 1;
+int nlBuilding5 = 1;
+int nlBuilding6 = -1;
+int nlBuilding7 = 1;
+
+int nlBackBuilding1 = 1;
+int nlBackBuilding2 = 1;
+int nlBackBuilding3 = -1;
+int nlBackBuilding4 = 1;
+void Building1(float x, float y, float scalex, float scaley)//obj16
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3ub(160,0,0); //left Side
+    glBegin(GL_POLYGON);
+    glVertex2f(-200, 40);
+    glVertex2f(-196, 40);
+    glVertex2f(-196, 10);
+    glVertex2f(-200, 10);
+    glEnd();
+
+    glColor3ub(0,0,180); //right Side
+    glBegin(GL_POLYGON);
+    glVertex2f(-196, 38);
+    glVertex2f(-180, 38);
+    glVertex2f(-180, 10);
+    glVertex2f(-196, 10);
+    glEnd();
+
+
+    //window
+
+    if(nlBuilding1 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-194, 36);
+    glVertex2f(-190, 36);
+    glVertex2f(-190, 30);
+    glVertex2f(-194, 30);
+    glEnd();
+
+    if(ntWindow == 1)
+        glColor3ub(255, 255, 255 );
+    else
+         glColor3ub(190, 200, 215);
+     //200, 220, 255
+    glBegin(GL_POLYGON);
+    glVertex2f(-186, 36);
+    glVertex2f(-182, 36);
+    glVertex2f(-182, 30);
+    glVertex2f(-186, 30);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-194, 26);
+    glVertex2f(-190, 26);
+    glVertex2f(-190, 20);
+    glVertex2f(-194, 20);
+    glEnd();
+
+    if(nlBuilding1 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-186, 26);
+    glVertex2f(-182, 26);
+    glVertex2f(-182, 20);
+    glVertex2f(-186, 20);
+    glEnd();
+
+    //glColor3ub(0,0,0); //door
+    glColor3ub(150, 105, 65);
+    glBegin(GL_POLYGON);
+    glVertex2f(-186, 18);
+    glVertex2f(-182, 18);
+    glVertex2f(-182, 10);
+    glVertex2f(-186, 10);
+    glEnd();
+
+
+
+    glColor3ub(0,0,0); //roof
+    glBegin(GL_POLYGON);
+    glVertex2f(-200, 38);
+    glVertex2f(-200, 40);
+    glVertex2f(-180, 40);
+    glVertex2f(-180, 38);
+    glEnd();
+
+
+    glPopMatrix();
+}
+
+void Building2(float x, float y, float scalex, float scaley)//obj17
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3ub(180,0,0); //left Side
+    glBegin(GL_POLYGON);
+    glVertex2f(-125, 48);
+    glVertex2f(-125, 10);
+    glVertex2f(-150, 10);
+    glVertex2f(-150, 45);
+    glVertex2f(-155, 45);
+    glVertex2f(-155, 48);
+    glEnd();
+
+    glColor3ub(0,0,200); //right Side
+    glBegin(GL_POLYGON);
+    glVertex2f(-125, 48);
+    glVertex2f(-125, 10);
+    glVertex2f(-147, 10);
+    glVertex2f(-147, 46.5);
+    glVertex2f(-150, 46.5);
+    glVertex2f(-150, 48);
+    glEnd();
+
+
+                         //window
+    if(ntWindow == 1)
+        glColor3ub(255, 255, 255 );
+    else
+         glColor3ub(190, 200, 215);
+    glBegin(GL_POLYGON);
+    glVertex2f(-144, 46);
+    glVertex2f(-138, 46);
+    glVertex2f(-138, 38);
+    glVertex2f(-144, 38);
+    glEnd();
+    if(nlBuilding2 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+    glBegin(GL_POLYGON);
+    glVertex2f(-134, 46);
+    glVertex2f(-128, 46);
+    glVertex2f(-128, 38);
+    glVertex2f(-134, 38);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-144, 34);
+    glVertex2f(-138, 34);
+    glVertex2f(-138, 26);
+    glVertex2f(-144, 26);
+    glEnd();
+
+    if(ntWindow == 1)
+        glColor3ub(255, 255, 255 );
+    else
+         glColor3ub(190, 200, 215);
+    glBegin(GL_POLYGON);
+    glVertex2f(-134, 34);
+    glVertex2f(-128, 34);
+    glVertex2f(-128, 26);
+    glVertex2f(-134, 26);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-144, 22);
+    glVertex2f(-138, 22);
+    glVertex2f(-138, 14);
+    glVertex2f(-144, 14);
+    glEnd();
+
+     if(nlBuilding2 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+    glBegin(GL_POLYGON);
+    glVertex2f(-134, 22);
+    glVertex2f(-128, 22);
+    glVertex2f(-128, 14);
+    glVertex2f(-134, 14);
+    glEnd();
+
+    glPopMatrix();
+}
+
+void Building3(float x, float y, float scalex, float scaley)//obj18
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3f(0.1f, 0.5f, 0.9f);
+    glBegin(GL_QUADS);
+        glVertex2f(-110, 10);
+        glVertex2f(-75, 10);
+        glVertex2f(-75, 60);
+        glVertex2f(-110, 60);
+    glEnd();
+
+
+    glColor3f(0.5f, 0.6f, 0.8f);
+    glBegin(GL_LINES);
+        glVertex2f(-110, 55); glVertex2f(-75, 55);
+        glVertex2f(-110, 50); glVertex2f(-75, 50);
+        glVertex2f(-110, 45); glVertex2f(-75, 45);
+        glVertex2f(-110, 40); glVertex2f(-75, 40);
+        glVertex2f(-110, 35); glVertex2f(-75, 35);
+        glVertex2f(-110, 30); glVertex2f(-75, 30);
+        glVertex2f(-110, 25); glVertex2f(-75, 25);
+        glVertex2f(-110, 20); glVertex2f(-75, 20);
+        glVertex2f(-110, 15); glVertex2f(-75, 15);
+    glEnd();
+
+    if(nlBuilding3 == 1)
+    {
+    glColor3ub(255, 220, 120);
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-104, 56);
+    glVertex2f(-102, 56);
+    glVertex2f(-102, 59);
+    glVertex2f(-104, 59);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-98, 51);
+    glVertex2f(-96, 51);
+    glVertex2f(-96, 54);
+    glVertex2f(-98, 54);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-86, 51);
+    glVertex2f(-84, 51);
+    glVertex2f(-84, 54);
+    glVertex2f(-86, 54);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-101, 46);
+    glVertex2f(-99, 46);
+    glVertex2f(-99, 49);
+    glVertex2f(-101, 49);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-92, 41);
+    glVertex2f(-90, 41);
+    glVertex2f(-90, 44);
+    glVertex2f(-92, 44);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-101, 31);
+    glVertex2f(-99, 31);
+    glVertex2f(-99, 34);
+    glVertex2f(-101, 34);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-94, 31);
+    glVertex2f(-92, 31);
+    glVertex2f(-92, 34);
+    glVertex2f(-94, 34);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-86, 31);
+    glVertex2f(-84, 31);
+    glVertex2f(-84, 34);
+    glVertex2f(-86, 34);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-94, 21);
+    glVertex2f(-92, 21);
+    glVertex2f(-92, 24);
+    glVertex2f(-94, 24);
+    glEnd();
+
+    }
+
+
+    glPopMatrix();
+}
+
+void Building4(float x, float y, float scalex, float scaley)//obj19
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    // Left Side
+    glColor3ub(190, 0, 0);
+    glBegin(GL_POLYGON);
+    glVertex2f(-45, 10);
+    glVertex2f(-38, 10);
+    glVertex2f(-38, 60);
+    glVertex2f(-45, 60);
+    glEnd();
+
+    // Right Side
+    glColor3ub(0, 0, 200);
+    glBegin(GL_POLYGON);
+    glVertex2f(-38, 10);
+    glVertex2f(-17, 10);
+    glVertex2f(-17, 60);
+    glVertex2f(-38, 60);
+    glEnd();
+
+    // Windows
+   if(nlBuilding4 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+
+    // Top row
+    glBegin(GL_POLYGON);
+    glVertex2f(-36, 50); glVertex2f(-32, 50);
+    glVertex2f(-32, 54); glVertex2f(-36, 54);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-30, 50); glVertex2f(-26, 50);
+    glVertex2f(-26, 54); glVertex2f(-30, 54);
+    glEnd();
+
+
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-24, 50); glVertex2f(-20, 50);
+    glVertex2f(-20, 54); glVertex2f(-24, 54);
+    glEnd();
+
+    // Middle row
+    glBegin(GL_POLYGON);
+    glVertex2f(-36, 38); glVertex2f(-32, 38);
+    glVertex2f(-32, 42); glVertex2f(-36, 42);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-30, 38); glVertex2f(-26, 38);
+    glVertex2f(-26, 42); glVertex2f(-30, 42);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-24, 38); glVertex2f(-20, 38);
+    glVertex2f(-20, 42); glVertex2f(-24, 42);
+    glEnd();
+
+    // Bottom row
+    glBegin(GL_POLYGON);
+    glVertex2f(-36, 26); glVertex2f(-32, 26);
+    glVertex2f(-32, 30); glVertex2f(-36, 30);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-30, 26); glVertex2f(-26, 26);
+    glVertex2f(-26, 30); glVertex2f(-30, 30);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-24, 26); glVertex2f(-20, 26);
+    glVertex2f(-20, 30); glVertex2f(-24, 30);
+    glEnd();
+
+    // Window Lines
+    glColor3ub(0, 0, 0);
+    glLineWidth(3);
+    glBegin(GL_LINES);
+    glVertex2f(-36, 48); glVertex2f(-20, 48);
+    glVertex2f(-36, 36); glVertex2f(-20, 36);
+    glVertex2f(-36, 24); glVertex2f(-20, 24);
+    glEnd();
+
+    // Door
+    glBegin(GL_POLYGON);
+    glVertex2f(-30, 10);
+    glVertex2f(-26, 10);
+    glVertex2f(-26, 20);
+    glVertex2f(-30, 20);
+    glEnd();
+
+    // Roof
+    glBegin(GL_POLYGON);
+    glVertex2f(-45, 58);
+    glVertex2f(-17, 58);
+    glVertex2f(-17, 60);
+    glVertex2f(-45, 60);
+    glEnd();
+
+    glPopMatrix();
+}
+
+void Building5(float x, float y, float scalex, float scaley)//obj20
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3ub(200,0,0); //left Side
+    glBegin(GL_POLYGON);
+    glVertex2f(0, 10);
+    glVertex2f(0, 50);
+    glVertex2f(46, 50);
+    glVertex2f(46, 10);
+    glEnd();
+
+    glColor3ub(0,0,180); //right Side
+    glBegin(GL_POLYGON);
+    glVertex2f(46, 50);
+    glVertex2f(46, 10);
+    glVertex2f(55, 10);
+    glVertex2f(55, 50);
+    glEnd();
+
+
+    //window
+
+    if(nlBuilding5 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+
+//////////////////row 1
+
+    glBegin(GL_POLYGON);
+    glVertex2f(4, 40);
+    glVertex2f(8, 40);
+    glVertex2f(8, 46);
+    glVertex2f(4, 46);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(12, 40);
+    glVertex2f(16, 40);
+    glVertex2f(16, 46);
+    glVertex2f(12, 46);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(20, 40);
+    glVertex2f(24, 40);
+    glVertex2f(24, 46);
+    glVertex2f(20, 46);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(28, 40);
+    glVertex2f(32, 40);
+    glVertex2f(32, 46);
+    glVertex2f(28, 46);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(36, 40);
+    glVertex2f(40, 40);
+    glVertex2f(40, 46);
+    glVertex2f(36, 46);
+    glEnd();
+
+///////////////row 2
+    glBegin(GL_POLYGON);
+    glVertex2f(4, 30);
+    glVertex2f(8, 30);
+    glVertex2f(8, 36);
+    glVertex2f(4, 36);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(12, 30);
+    glVertex2f(16, 30);
+    glVertex2f(16, 36);
+    glVertex2f(12, 36);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(20, 30);
+    glVertex2f(24, 30);
+    glVertex2f(24, 36);
+    glVertex2f(20, 36);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(28, 30);
+    glVertex2f(32, 30);
+    glVertex2f(32, 36);
+    glVertex2f(28, 36);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(36, 30);
+    glVertex2f(40, 30);
+    glVertex2f(40, 36);
+    glVertex2f(36, 36);
+    glEnd();
+
+////////////////////// row 3
+
+    glBegin(GL_POLYGON);
+    glVertex2f(4, 20);
+    glVertex2f(8, 20);
+    glVertex2f(8, 26);
+    glVertex2f(4, 26);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(12, 20);
+    glVertex2f(16, 20);
+    glVertex2f(16, 26);
+    glVertex2f(12, 26);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(20, 20);
+    glVertex2f(24, 20);
+    glVertex2f(24, 26);
+    glVertex2f(20, 26);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(28, 20);
+    glVertex2f(32, 20);
+    glVertex2f(32, 26);
+    glVertex2f(28, 26);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(36, 20);
+    glVertex2f(40, 20);
+    glVertex2f(40, 26);
+    glVertex2f(36, 26);
+    glEnd();
+
+
+
+    glColor3ub(0,0,0); //roof
+    glBegin(GL_POLYGON);
+    glVertex2f(0, 50);
+    glVertex2f(55, 50);
+    glVertex2f(55, 52);
+    glVertex2f(0, 52);
+    glEnd();
+
+
+    glPopMatrix();
+}
+void Building6(float x, float y, float scalex, float scaley)//obj21
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3ub(200,0,0); //left Side
+    glBegin(GL_POLYGON);
+    glVertex2f(70, 10);
+    glVertex2f(90, 10);
+    glVertex2f(90, 60);
+    glVertex2f(70, 60);
+    glEnd();
+
+    glColor3ub(0,0,180); //right Side
+    glBegin(GL_POLYGON);
+    glVertex2f(90, 10);
+    glVertex2f(90, 60);
+    glVertex2f(100, 60);
+    glVertex2f(100, 10);
+    glEnd();
+
+
+                          //window
+
+    //Left Window
+    if(nlBuilding6 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+
+    glBegin(GL_POLYGON);
+    glVertex2f(74, 52);
+    glVertex2f(78, 52);
+    glVertex2f(78, 56);
+    glVertex2f(74, 56);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(82, 52);
+    glVertex2f(86, 52);
+    glVertex2f(86, 56);
+    glVertex2f(82, 56);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(74, 44);
+    glVertex2f(78, 44);
+    glVertex2f(78, 48);
+    glVertex2f(74, 48);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(82, 44);
+    glVertex2f(86, 44);
+    glVertex2f(86, 48);
+    glVertex2f(82, 48);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(74, 36);
+    glVertex2f(78, 36);
+    glVertex2f(78, 40);
+    glVertex2f(74, 40);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(82, 36);
+    glVertex2f(86, 36);
+    glVertex2f(86, 40);
+    glVertex2f(82, 40);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(74, 28);
+    glVertex2f(78, 28);
+    glVertex2f(78, 32);
+    glVertex2f(74, 32);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(82, 28);
+    glVertex2f(86, 28);
+    glVertex2f(86, 32);
+    glVertex2f(82, 32);
+    glEnd();
+
+
+    // Right Window
+
+    if(ntWindow == 1)
+        glColor3ub(255, 255, 255 );
+    else
+         glColor3ub(190, 200, 215);
+
+    glBegin(GL_POLYGON);
+    glVertex2f(92, 52);
+    glVertex2f(94, 52);
+    glVertex2f(94, 56);
+    glVertex2f(92, 56);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(96, 52);
+    glVertex2f(98, 52);
+    glVertex2f(98, 56);
+    glVertex2f(96, 56);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(92, 44);
+    glVertex2f(94, 44);
+    glVertex2f(94, 48);
+    glVertex2f(92, 48);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(96, 44);
+    glVertex2f(98, 44);
+    glVertex2f(98, 48);
+    glVertex2f(96, 48);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(92, 36);
+    glVertex2f(94, 36);
+    glVertex2f(94, 40);
+    glVertex2f(92, 40);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(96, 36);
+    glVertex2f(98, 36);
+    glVertex2f(98, 40);
+    glVertex2f(96, 40);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(92, 28);
+    glVertex2f(94, 28);
+    glVertex2f(94, 32);
+    glVertex2f(92, 32);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(92, 28);
+    glVertex2f(94, 28);
+    glVertex2f(94, 32);
+    glVertex2f(92, 32);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(96, 28);
+    glVertex2f(98, 28);
+    glVertex2f(98, 32);
+    glVertex2f(96, 32);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(92, 20);
+    glVertex2f(94, 20);
+    glVertex2f(94, 24);
+    glVertex2f(92, 24);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(96, 20);
+    glVertex2f(98, 20);
+    glVertex2f(98, 24);
+    glVertex2f(96, 24);
+    glEnd();
+
+    glColor3ub(0,0,0); //door
+    glBegin(GL_POLYGON);
+    glVertex2f(75, 10);
+    glVertex2f(85, 10);
+    glVertex2f(85, 25);
+    glVertex2f(75, 25);
+    glEnd();
+
+
+
+    glColor3ub(0,0,0); //roof right
+    glBegin(GL_POLYGON);
+    glVertex2f(70, 60);
+    glVertex2f(85, 75);
+    glVertex2f(90, 60);
+    glEnd();
+
+    glColor3ub(200,200,0); //roof left
+    glBegin(GL_POLYGON);
+    glVertex2f(85, 75);
+    glVertex2f(100, 60);
+    glVertex2f(90, 60);
+    glEnd();
+
+    glColor3ub(0,200,0); //roof bottom
+    glBegin(GL_POLYGON);
+    glVertex2f(70, 60);
+    glVertex2f(72, 64);
+    glVertex2f(96, 64);
+    glVertex2f(100, 60);
+    glEnd();
+
+
+
+    glPopMatrix();
+}
+
+void Building7(float x, float y, float scalex, float scaley)//obj22
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3ub(160,0,0); //left Side
+    glBegin(GL_POLYGON);
+    glVertex2f(125, 10);
+    glVertex2f(130, 10);
+    glVertex2f(130, 50);
+    glVertex2f(125, 50);
+    glEnd();
+
+    glColor3ub(0,0,200); //right Side
+    glBegin(GL_POLYGON);
+    glVertex2f(130, 10);
+    glVertex2f(130, 50);
+    glVertex2f(155, 50);
+    glVertex2f(155, 10);
+    glEnd();
+
+
+    //window
+    if(nlBuilding7 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+
+    glBegin(GL_POLYGON);
+    glVertex2f(138, 40);
+    glVertex2f(142, 40);
+    glVertex2f(142, 46);
+    glVertex2f(138, 46);
+    glEnd();
+
+    if(ntWindow == 1)
+        glColor3ub(255, 255, 255 );
+    else
+         glColor3ub(190, 200, 215);
+    glBegin(GL_POLYGON);
+    glVertex2f(148, 40);
+    glVertex2f(152, 40);
+    glVertex2f(152, 46);
+    glVertex2f(148, 46);
+    glEnd();
+
+    if(nlBuilding7 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+    glBegin(GL_POLYGON);
+    glVertex2f(134, 30);
+    glVertex2f(138, 30);
+    glVertex2f(138, 36);
+    glVertex2f(134, 36);
+    glEnd();
+
+    if(ntWindow == 1)
+        glColor3ub(255, 255, 255 );
+    else
+         glColor3ub(190, 200, 215);
+    glBegin(GL_POLYGON);
+    glVertex2f(144, 30);
+    glVertex2f(148, 30);
+    glVertex2f(148, 36);
+    glVertex2f(144, 36);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(138, 20);
+    glVertex2f(142, 20);
+    glVertex2f(142, 26);
+    glVertex2f(138, 26);
+    glEnd();
+
+    if(nlBuilding7 == 1)
+         glColor3ub(255, 220, 120);
+    else
+         glColor3ub(190, 200, 215);
+    glBegin(GL_POLYGON);
+    glVertex2f(148, 20);
+    glVertex2f(152, 20);
+    glVertex2f(152, 26);
+    glVertex2f(148, 26);
+    glEnd();
+
+
+
+    glPopMatrix();
+}
+
+void BackBuilding1(float x, float y, float scalex, float scaley)//obj23
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3ub(50, 70, 90); //left Side
+    glBegin(GL_POLYGON);
+    glVertex2f(-175, 20);
+    glVertex2f(-170, 20);
+    glVertex2f(-170, 65);
+    glVertex2f(-175, 65);
+    glEnd();
+
+    glColor3ub(90, 120, 150); //right Side
+    glBegin(GL_POLYGON);
+    glVertex2f(-170, 20);
+    glVertex2f(-170, 65);
+    glVertex2f(-160, 65);
+    glVertex2f(-160, 55);
+    glVertex2f(-155, 50);
+    glVertex2f(-155, 20);
+    glEnd();
+
+
+    if(nlBackBuilding1 == 1)
+    {
+    glColor3ub(255, 220, 120);
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-168, 56);
+    glVertex2f(-166, 56);
+    glVertex2f(-166, 60);
+    glVertex2f(-168, 60);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-164, 50);
+    glVertex2f(-162, 50);
+    glVertex2f(-162, 54);
+    glVertex2f(-164, 54);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-166, 42);
+    glVertex2f(-164, 42);
+    glVertex2f(-164, 46);
+    glVertex2f(-166, 46);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-162, 34);
+    glVertex2f(-160, 34);
+    glVertex2f(-160, 38);
+    glVertex2f(-162, 38);
+    glEnd();
+
+    }
+
+
+    glPopMatrix();
+}
+
+void BackBuilding2(float x, float y, float scalex, float scaley)//obj24
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3ub(110, 70, 40); //left Side
+    glBegin(GL_POLYGON);
+    glVertex2f(-60, 20);
+    glVertex2f(-56, 20);
+    glVertex2f(-56, 70);
+    glVertex2f(-60, 70);
+    glEnd();
+
+    glColor3ub(160, 120, 80); //right Side
+    glBegin(GL_POLYGON);
+    glVertex2f(-56, 20);
+    glVertex2f(-56, 70);
+    glVertex2f(-45, 70);
+    glVertex2f(-45, 65);
+    glVertex2f(-40, 60);
+    glVertex2f(-40, 20);
+    glEnd();
+
+
+    if(nlBackBuilding2 == 1)
+    {
+    glColor3ub(255, 220, 120);
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-54, 62);
+    glVertex2f(-52, 62);
+    glVertex2f(-52, 66);
+    glVertex2f(-54, 66);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-50, 54);
+    glVertex2f(-48, 54);
+    glVertex2f(-48, 58);
+    glVertex2f(-50, 58);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-54, 42);
+    glVertex2f(-52, 42);
+    glVertex2f(-52, 46);
+    glVertex2f(-54, 46);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(-52, 32);
+    glVertex2f(-50, 32);
+    glVertex2f(-50, 36);
+    glVertex2f(-52, 36);
+    glEnd();
+
+
+    }
+
+
+    glPopMatrix();
+}
+
+
+void BackBuilding3(float x, float y, float scalex, float scaley)//obj25
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3ub(60, 90, 60);
+    glBegin(GL_POLYGON);
+    glVertex2f(80, 20);
+    glVertex2f(80, 90);
+    glVertex2f(70, 90);
+    glVertex2f(65, 83);
+    glVertex2f(65, 75);
+    glVertex2f(60, 70);
+    glVertex2f(60, 20);
+    glEnd();
+
+
+    if(nlBackBuilding3 == 1)
+    {
+    glColor3ub(255, 220, 120);
+
+    glBegin(GL_POLYGON);
+    glVertex2f(70, 76);
+    glVertex2f(74, 76);
+    glVertex2f(74, 82);
+    glVertex2f(70, 82);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(64, 60);
+    glVertex2f(68, 60);
+    glVertex2f(68, 66);
+    glVertex2f(64, 66);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(64, 46);
+    glVertex2f(68, 46);
+    glVertex2f(68, 52);
+    glVertex2f(64, 52);
+    glEnd();
+
+
+    }
+
+
+    glPopMatrix();
+}
+
+
+void BackBuilding4(float x, float y, float scalex, float scaley)//obj26
+{
+    glPushMatrix();
+    glTranslatef(x, y, 0);
+    glScalef(scalex, scaley, 1);
+
+    glColor3ub(170, 160, 90); //left Side
+    glBegin(GL_POLYGON);
+    glVertex2f(165, 20);
+    glVertex2f(165, 80);
+    glVertex2f(150, 80);
+    glVertex2f(150, 60);
+    glVertex2f(148, 56);
+    glVertex2f(148, 20);
+    glEnd();
+
+    glColor3ub(120, 110, 60); //right Side
+    glBegin(GL_POLYGON);
+    glVertex2f(165, 20);
+    glVertex2f(172, 20);
+    glVertex2f(172, 70);
+    glVertex2f(170, 75);
+    glVertex2f(170, 80);
+    glVertex2f(165, 80);
+    glEnd();
+
+
+    if(nlBackBuilding4 == 1)
+    {
+    glColor3ub(255, 220, 120);
+
+    glBegin(GL_POLYGON);
+    glVertex2f(154, 72);
+    glVertex2f(156, 72);
+    glVertex2f(156, 76);
+    glVertex2f(154, 76);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(158, 64);
+    glVertex2f(160, 64);
+    glVertex2f(160, 68);
+    glVertex2f(158, 68);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(152, 56);
+    glVertex2f(154, 56);
+    glVertex2f(154, 60);
+    glVertex2f(152, 60);
+    glEnd();
+
+
+    glBegin(GL_POLYGON);
+    glVertex2f(156, 56);
+    glVertex2f(158, 56);
+    glVertex2f(158, 60);
+    glVertex2f(156, 60);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glVertex2f(160, 50);
+    glVertex2f(162, 50);
+    glVertex2f(162, 54);
+    glVertex2f(160, 54);
+    glEnd();
+
+
+
+    }
+
+
+    glPopMatrix();
+}
+
+
+
+
+
+//  HANDELKEY
+// ============================================================
+// SCENARIO SWITCH VARIABLE
+// ============================================================
+int currentScenario = 1;  // 1=City Scene  2=River City  3=Train&Bridge
+
+
+// DISPLAY FUNCTIONS
+
+int winWidth = 1450;
+int winHeight = 750;
+
+void reshape(int w, int h)
+{
+    winWidth = w;
+    winHeight = h;
+    glViewport(0, 0, w, h);
+    glutPostRedisplay();
+}
+
+void sc1_drawBird(float x, float y, float wingA)
+{
+    // Wing flap: wingA oscillates 0..1
+    float dip = 6.0f * sinf(wingA);   // wing tip vertical displacement
+    glColor3ub(10, 10, 20);
+    glLineWidth(1.8f);
+    glBegin(GL_LINE_STRIP);            // left wing
+    glVertex2f(x - 14, y - dip);
+    glVertex2f(x - 7,  y + 3);
+    glVertex2f(x,      y);
+    glEnd();
+    glBegin(GL_LINE_STRIP);            // right wing
+    glVertex2f(x,      y);
+    glVertex2f(x + 7,  y + 3);
+    glVertex2f(x + 14, y - dip);
+    glEnd();
+    glLineWidth(1.0f);
+}
+
+void sc1_updateBird(int value)
+{
+    // Flock A (5 birds)
+    if(sc1_AWait) {
+        sc1_ATimer--;
+        if(sc1_ATimer <= 0) {
+            // reset all 5 birds to left entry positions
+            float baseX[5] = {-60,-90,-75,-115,-100};
+            float baseY[5] = {680, 695, 668, 685, 702};
+            for(int i=0;i<5;i++){sc1_AX[i]=baseX[i]; sc1_AY[i]=baseY[i];}
+            sc1_AWait = false;
+        }
+    } else {
+        bool allOut = true;
+        for(int i=0;i<5;i++){
+            sc1_AX[i]  += sc1_ASpd;
+            sc1_AWing[i]+= 0.18f;
+            if(sc1_AX[i] < 840) allOut = false;
+        }
+        if(allOut){ sc1_AWait=true; sc1_ATimer=SC1_A_PAUSE; }
+    }
+
+    // Flock B (3 birds)
+    if(sc1_BWait) {
+        sc1_BTimer--;
+        if(sc1_BTimer <= 0) {
+            float baseX[3] = {-60,-90,-75};
+            float baseY[3] = {675, 690, 660};
+            for(int i=0;i<3;i++){sc1_BX[i]=baseX[i]; sc1_BY[i]=baseY[i];}
+            sc1_BWait = false;
+        }
+    } else {
+        bool allOut = true;
+        for(int i=0;i<3;i++){
+            sc1_BX[i]  += sc1_BSpd;
+            sc1_BWing[i]+= 0.18f;
+            if(sc1_BX[i] < 840) allOut = false;
+        }
+        if(allOut){ sc1_BWait=true; sc1_BTimer=SC1_B_PAUSE; }
+    }
+
+    // Flock C (2 birds)
+    if(sc1_CWait) {
+        sc1_CTimer--;
+        if(sc1_CTimer <= 0) {
+            float baseX[2] = {-60,-85};
+            float baseY[2] = {688, 670};
+            for(int i=0;i<2;i++){sc1_CX[i]=baseX[i]; sc1_CY[i]=baseY[i];}
+            sc1_CWait = false;
+        }
+    } else {
+        bool allOut = true;
+        for(int i=0;i<2;i++){
+            sc1_CX[i]  += sc1_CSpd;
+            sc1_CWing[i]+= 0.18f;
+            if(sc1_CX[i] < 840) allOut = false;
+        }
+        if(allOut){ sc1_CWait=true; sc1_CTimer=SC1_C_PAUSE; }
+    }
+
+    glutPostRedisplay();
+    glutTimerFunc(16, sc1_updateBird, 0);
+}
+
+void displayScenario1()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+    glViewport(0, 0, winWidth, winHeight);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(0, 700, 0, 800, -10.0, 10.0);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    background();
+    road();
+    firstBuilding(); secondBuilding(); tower(angle); thirdBuilding(); forthBuilding();
+    sun(); foodCourt();
+    triangleTree5(); triangleTree6(); triangleTree(); triangleTree1();
+    triangleTree2(); triangleTree3(); triangleTree4();
+    tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
+    sunCoverCloud(); cloud(); cloud2();
+    bus(); bus2();
+    drawBezierBridge();
+    if(!sc1_AWait) for(int i=0;i<5;i++) sc1_drawBird(sc1_AX[i], sc1_AY[i], sc1_AWing[i]);
+    if(!sc1_BWait) for(int i=0;i<3;i++) sc1_drawBird(sc1_BX[i], sc1_BY[i], sc1_BWing[i]);
+    if(!sc1_CWait) for(int i=0;i<2;i++) sc1_drawBird(sc1_CX[i], sc1_CY[i], sc1_CWing[i]);
+
+    glutSwapBuffers();
+    glFlush();
+}
+
+void displayScenario1Rain()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+    glViewport(0, 0, winWidth, winHeight);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(0, 700, 0, 800, -10.0, 10.0);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    background1();
+    road();
+    firstBuilding(); secondBuilding(); tower(angle); thirdBuilding(); forthBuilding();
+    foodCourt();
+    triangleTree5(); triangleTree6(); triangleTree(); triangleTree1();
+    triangleTree2(); triangleTree3(); triangleTree4();
+    tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
+    cloud(); cloud2();
+    bus(); bus2();
+    drawRainfall(); drawRainfall();
+    drawBezierBridge();
+    if(!sc1_AWait) for(int i=0;i<5;i++) sc1_drawBird(sc1_AX[i], sc1_AY[i], sc1_AWing[i]);
+    if(!sc1_BWait) for(int i=0;i<3;i++) sc1_drawBird(sc1_BX[i], sc1_BY[i], sc1_BWing[i]);
+    if(!sc1_CWait) for(int i=0;i<2;i++) sc1_drawBird(sc1_CX[i], sc1_CY[i], sc1_CWing[i]);
+
+    glutSwapBuffers();
+}
+
+void displayScenario2()
+{
+    glClearColor(1.0f, 0.745f, 0.549f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    glViewport(0, 0, winWidth, winHeight);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(-200, 200, -100, 155);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    Ground(0, 0, 1);
+    Road(0, 0, 1);
+    River(0, 1);
+    Sky(0, 0, 1, 10, 15, 40);
+    CallingStars();
+    CallingSunMoon(40, 80, 1.0f);
+
+    BackBuilding1(0, 0, 1, 1);
+    BackBuilding2(0, 0, 1, 1);
+    BackBuilding3(0, 0, 1, 1);
+    BackBuilding4(0, 0, 1, 1);
+
+    CallingTree();
+
+    Cloud1(0, 1); Cloud2(0, 1); Cloud3(0, 1); Cloud4(0, 1);
+
+    Building1(0, 0, 1, 1);
+    Building2(0, 0, 1, 1);
+    Building3(0, 0, 1, 1);
+    Building4(0, 0, 1, 1);
+    Building5(0, 0, 1, 1);
+    Building6(0, 0, 1, 1);
+    Building7(0, 0, 1, 1);
+
+    Car1(0, 1); Car2(0, 1);
+    Boat(0, 1);
+
+    CallingRoadLight();
+    RoadLight(0, -60, 1);   RoadLight(35, -60, 1);  RoadLight(70, -60, 1);
+    RoadLight(105, -60, 1); RoadLight(140, -60, 1); RoadLight(175, -60, 1);
+    RoadLight(-35, -60, 1); RoadLight(-70, -60, 1); RoadLight(-105, -60, 1);
+    RoadLight(-140, -60, 1); RoadLight(-175, -60, 1);
+
+    glutSwapBuffers();
+    glFlush();
+}
+
+
+void s3_bogi(float x,float y,float z);
+void s3_train_tier(float x,float y,float z);
+void s3_train_door(float x,float y,float z);
+void s3_windowline(float a,float b,float c);
+void s3_bridge_blinkinglight();
+void s3_bridge_blinkinglight2();
+void s3_cargo_design(float a , float b , float c);
+void s3_car1wheels(float x,float y , float z);
+
+bool s3_fogOn = false;
+float s3_fogDensity = 0.55f;  // 0.0 = no fog, 1.0 = full white
+float s3_cloud1 = 0.0f;
+float s3_cloud2 = 0.0f;
+float s3_train_pos = 0.0f;
+float s3_train_speed = 7.0f;
+float s3_boatPosition2 = -278.0f;
+float s3_boatSpeed2 = 6.0f;
+float s3_cargoPosition3= 0.0;
+float s3_cargoSpeed3 = -3;
+float s3_car2_move = 0.0f;
+float s3_car2_speed = 6.0f;
+float s3_waveX[4] = {0, 80, 120, 160};
+float s3_waveY[4] = {0, 20, -20, 0};
+float s3_waveMove = 0.0f;
+float s3_birdX[4] = {100, 300, 660, 700};
+float s3_birdY[4] = {840, 780, 830, 800};
+
+//s3_Train
+void s3_Train()
+{
+    glPushMatrix();
+    glTranslatef(s3_train_pos, 0.0f, 0.0f);
+
+    //Train_tier
+    s3_train_tier(0,0,0);
+    s3_train_tier(-100,0,0);
+    s3_train_tier(-200,0,0);
+    s3_train_tier(-300,0,0);
+    s3_train_tier(-400,0,0);
+    s3_train_tier(-500,0,0);
+
+    //Train_Body
+    glBegin(GL_QUADS);
+    glColor3ub(255, 255, 255); // White body
+        glVertex2f(90,540);
+        glVertex2f(600,540);
+        glVertex2f(600,590);
+        glVertex2f(90,590);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(255, 255, 255); // White body polygon
+        glVertex2f(600, 590);
+        glVertex2f(613, 590);
+        glVertex2f(624, 590);
+        glVertex2f(640, 590);
+        glVertex2f(658, 590);
+        glVertex2f(673, 587.5);
+        glVertex2f(684, 584);
+        glVertex2f(694, 579);
+        glVertex2f(701, 575);
+        glVertex2f(707, 571);
+        glVertex2f(713, 566);
+        glVertex2f(718, 560);
+        glVertex2f(721, 557);
+        glVertex2f(722, 555);
+        glVertex2f(723, 553);
+        glVertex2f(723, 552);
+        glVertex2f(723, 550);
+        glVertex2f(723, 549);
+        glVertex2f(722, 547);
+        glVertex2f(720, 546);
+        glVertex2f(718, 544);
+        glVertex2f(716, 543);
+        glVertex2f(713, 542);
+        glVertex2f(711, 541);
+        glVertex2f(707, 540);
+        glVertex2f(703, 540);
+        glVertex2f(700, 540);
+        glVertex2f(697, 539);
+        glVertex2f(694, 539);
+        glVertex2f(691, 539);
+        glVertex2f(687, 539);
+        glVertex2f(682, 539);
+        glVertex2f(660, 539);
+        glVertex2f(631, 539);
+        glVertex2f(600, 540);
+        glVertex2f(600, 590);
+    glEnd();
+
+    //Windows
+    glBegin(GL_QUADS);
+    glColor3ub(30, 30, 30); // Dark gray windows
+        glVertex2f(655, 560);
+        glVertex2f(705, 560);
+        glVertex2f(677, 580);
+        glVertex2f(655, 580);
+
+        glVertex2f(620, 560);
+        glVertex2f(650, 560);
+        glVertex2f(650, 580);
+        glVertex2f(620, 580);
+
+    glColor3ub(0, 128, 0); //Green Design
+        glVertex2f(90, 545);
+        glVertex2f(660, 545);
+        glVertex2f(705, 551);
+        glVertex2f(90, 551);
+
+    glColor3ub(0, 128, 0); //Green Design
+        glVertex2f(90, 552);
+        glVertex2f(705, 552);
+        glVertex2f(660, 556);
+        glVertex2f(90, 556);
+    glEnd();
+
+    s3_bogi(0,0,0);
+    s3_bogi(-105,0,0);
+    s3_bogi(-205,0,0);
+    s3_bogi(-310,0,0);
+    s3_bogi(-410,0,0);
+    s3_bogi(-515,0,0);
+
+    s3_train_door(10,0,0);
+    s3_train_door(-94,0,0);
+    s3_train_door(-194,0,0);
+    s3_train_door(-298,0,0);
+    s3_train_door(-398,0,0);
+
+    glPopMatrix();
+}
+
+//Train_Door
+void s3_train_door(float x,float y , float z)
+{
+    glPushMatrix();
+    glTranslatef(x,y,z);
+
+    glBegin(GL_QUADS);
+    glColor3ub(215, 221, 194);
+        glVertex2f(576, 540);
+        glVertex2f(590, 540);
+        glVertex2f(590, 575);
+        glVertex2f(576, 575);
+
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3ub(0,0,0);
+        glVertex2f(576, 540);
+        glVertex2f(576, 575);
+
+        glVertex2f(576, 575);
+        glVertex2f(590, 575);
+
+        glVertex2f(590, 575);
+        glVertex2f(590, 540);
+    glEnd();
+
+   //s3_Train window
+    glBegin(GL_QUADS);
+    glColor3ub(64, 114, 89);
+        glVertex2f(578, 560);
+        glVertex2f(588, 560);
+        glVertex2f(588, 572);
+        glVertex2f(578, 572);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(58, 59, 53);
+        glVertex2f(510, 560);
+        glVertex2f(570, 560);
+        glVertex2f(570, 580);
+        glVertex2f(510, 580);
+    glEnd();
+
+    glPopMatrix();
+}
+
+//Bogi
+void s3_bogi(float x,float y , float z)
+{
+    glPushMatrix();
+    glTranslatef(x,y,z);
+
+    glBegin(GL_QUADS);
+    glColor3ub(99, 101, 100);
+        glVertex2f(605, 540);
+        glVertex2f(610, 540);
+        glVertex2f(610, 590);
+        glVertex2f(605, 590);
+    glEnd();
+    glPopMatrix();
+}
+
+//Traintier
+void s3_train_tier(float x,float y , float z)
+{
+    glPushMatrix();
+    glTranslatef(x,y,z);
+
+    glBegin(GL_POLYGON);// Draw a Red 1x1 Square centered at origin
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(0,0,0);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=10.13;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+627.3872299289397,y+ 540.118203258706);
+        }
+
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(0,0,0);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=10.13;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+650,y+  540);
+        }
+    glEnd();
+
+    glBegin(GL_POLYGON);
+         for(int i=0;i<200;i++)
+         {
+            glColor3ub(0,0,0);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=10.13;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+673,y+540);
+         }
+    glEnd();
+    glPopMatrix();
+}
+
+//Train_timer
+void s3_train_update(int value)
+{
+    s3_train_pos += s3_train_speed;
+    if (s3_train_pos > 1900)
+        s3_train_pos = -700;
+
+    glutPostRedisplay();
+    glutTimerFunc(16, s3_train_update, 0);
+}
+
+void s3_Land() //F02
+{
+    glColor3ub(93, 199, 101);
+    glBegin(GL_POLYGON);
+        glVertex2f(0,50);
+        glVertex2f(99.5,136.2);
+        glVertex2f(140.3,181.5);
+        glVertex2f(200,200);
+        glVertex2f(255,195.9);
+        glVertex2f(290.6,263.8);
+        glVertex2f(350.4,327.7);
+        glVertex2f(350,350);
+        glVertex2f(378.4,359);
+        glVertex2f(396.03,385.5);
+        glVertex2f(427.1,398.5);
+        glVertex2f(0,400);
+        glVertex2f(0,50);
+
+    glColor3ub(206, 171, 85);
+        glVertex2f(0,83);
+        glVertex2f(72.5,155.8);
+        glVertex2f(150,200);
+        glVertex2f(210,170);
+        glVertex2f(280,250);
+        glVertex2f(300,300);
+        glVertex2f(300,350);
+        glVertex2f(360,360);
+        glVertex2f(380,380);
+    glEnd();
+}
+
+void s3_drawWave(float moveX, float moveY)
+{
+    glPushMatrix();
+
+    glTranslatef(moveX + s3_waveMove, moveY, 0);
+
+    glColor3ub(220,240,255);
+    glLineWidth(3);
+
+    glBegin(GL_LINE_STRIP);
+
+    int segments = 50;
+
+    for(int i=0; i<=segments; i++)
+    {
+        float t = (float)i / segments;
+        float omt = 1.0f - t;
+
+        // Cubic B�zier formula
+        float x = omt*omt*omt*s3_waveX[0] + 3*t*omt*omt*s3_waveX[1] + 3*t*t*omt*s3_waveX[2] + t*t*t*s3_waveX[3];
+
+        float y = omt*omt*omt*s3_waveY[0] + 3*t*omt*omt*s3_waveY[1] + 3*t*t*omt*s3_waveY[2] + t*t*t*s3_waveY[3];
+
+        glVertex2f(x, y);
+    }
+
+    glEnd();
+
+    glPopMatrix();
+}
+
+void s3_river() //F03
+{
+    // Draw river water body
+    // Top of river reduced to 480 so boat (y=490-610) is visible above water surface
+    glColor3ub(67, 172, 217);
+    glBegin(GL_QUADS);
+        glVertex2f(820,480);
+        glVertex2f(820,0);
+        glVertex2f(1900,0);
+        glVertex2f(1900,480);
+
+        glVertex2f(820,480);
+        glVertex2f(820,420);
+        glVertex2f(760,440);
+        glVertex2f(740,500);
+
+        glVertex2f(820, 300);
+        glVertex2f(820, 430);
+        glVertex2f(600, 360);
+        glVertex2f(620, 280);
+
+        glVertex2f(800, 0);
+        glVertex2f(820, 0);
+        glVertex2f(820, 280);
+        glVertex2f(800, 280);
+
+        glVertex2f(600, 0);
+        glVertex2f(800, 0);
+        glVertex2f(800, 300);
+        glVertex2f(600, 280);
+
+        glVertex2f(150,0);
+        glVertex2f(600, 0);
+        glVertex2f(800, 360);
+        glVertex2f(450, 350);
+
+        glVertex2f(800, 280);
+        glVertex2f(820, 280);
+        glVertex2f(820, 290);
+        glVertex2f(800, 290);
+    glEnd();
+
+    // Draw animated waves OUTSIDE glBegin/glEnd
+    s3_drawWave(900,150);
+    s3_drawWave(580,230);
+    s3_drawWave(600,250);
+    s3_drawWave(700,350);
+    s3_drawWave(460,320);
+    s3_drawWave(1000,310);
+}
+
+void s3_updateWave(int value)
+{
+    s3_waveMove += 2.0f;
+
+    if(s3_waveMove > 1200)
+        s3_waveMove = -100;
+
+    glutPostRedisplay();
+    glutTimerFunc(16, s3_updateWave, 0);
+}
+
+void s3_boat27() //F15 //AF15
+{
+    glPushMatrix();
+    // Place boat in river below bridge. boatPosition2 = left edge of boat on screen.
+    // Boat local coords: x 0-278, y 0-120. Translate to river area (y=350-470).
+    glTranslatef(s3_boatPosition2, 490, 0.0f); // Original y position - in river below bridge
+
+    /////body - hull bottom stripe
+    glBegin(GL_QUADS);
+    glColor3f(0.8f, 0.0f, 0.0f);
+    glVertex2f(15,0);
+    glVertex2f(265,0);
+    glVertex2f(262,5);
+    glVertex2f(25,5);
+    glEnd();
+
+    // Hull main body
+    glBegin(GL_QUADS);
+    glColor3f(0.38f, 0.38f, 0.38f);
+    glVertex2f(25,5);
+    glVertex2f(262,5);
+    glVertex2f(275,25);
+    glVertex2f(5,25);
+    glEnd();
+
+    // Containers row 1
+    glBegin(GL_QUADS);
+    glColor3f(0.8f, 0.0f, 0.0f);
+    glVertex2f(35,25);
+    glVertex2f(75,25);
+    glVertex2f(75,45);
+    glVertex2f(35,45);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3f(0.0f, 0.4f, 0.8f);
+    glVertex2f(75,25);
+    glVertex2f(115,25);
+    glVertex2f(115,45);
+    glVertex2f(75,45);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3f(1.0f, 0.6f, 0.2f);
+    glVertex2f(115,25);
+    glVertex2f(155,25);
+    glVertex2f(155,45);
+    glVertex2f(115,45);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3f(0.8f, 0.0f, 0.0f);
+    glVertex2f(155,25);
+    glVertex2f(195,25);
+    glVertex2f(195,45);
+    glVertex2f(155,45);
+    glEnd();
+
+    // Containers row 2
+    glBegin(GL_QUADS);
+    glColor3f(0.0f, 0.4f, 0.8f);
+    glVertex2f(50,45);
+    glVertex2f(90,45);
+    glVertex2f(90,65);
+    glVertex2f(50,65);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3f(1.0f, 0.6f, 0.2f);
+    glVertex2f(95,45);
+    glVertex2f(135,45);
+    glVertex2f(135,65);
+    glVertex2f(95,65);
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3f(0.8f, 0.0f, 0.0f);
+    glVertex2f(140,45);
+    glVertex2f(180,45);
+    glVertex2f(180,65);
+    glVertex2f(140,65);
+    glEnd();
+
+    // Left chimney
+    glLineWidth(3);
+    glBegin(GL_LINES);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex2f(25,25);
+    glVertex2f(25,85);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex2f(19,75);
+    glVertex2f(30,75);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex2f(15,65);
+    glVertex2f(35,65);
+    glEnd();
+
+    // Left funnel base
+    glBegin(GL_QUADS);
+    glColor3f(0.38f, 0.38f, 0.38f);
+    glVertex2f(5,25);
+    glVertex2f(75,25);
+    glVertex2f(70,35);
+    glVertex2f(0,35);
+    glEnd();
+
+    glLineWidth(2);
+    for (int i = 1; i <= 70; i+=10) {
+        glBegin(GL_LINES);
+        glColor3f(0.38f, 0.38f, 0.38f);
+        glVertex2f(i,35);
+        glVertex2f(i,40);
+        glEnd();
+    }
+    glBegin(GL_LINES);
+    glColor3f(0.38f, 0.38f, 0.38f);
+    glVertex2f(0,40);
+    glVertex2f(70,40);
+    glEnd();
+
+    // Wheelhouse (white cabin)
+    glBegin(GL_QUADS);
+    glColor3f(1.0f, 1.0f, 1.0f);
+    glVertex2f(205,25);
+    glVertex2f(265,25);
+    glVertex2f(260,80);
+    glVertex2f(210,80);
+    glEnd();
+
+    // Wheelhouse windows
+    for (int i = 215; i <= 250; i+=5) {
+        glBegin(GL_QUADS);
+        glColor3f(0.0f, 0.0f, 0.0f);
+        glVertex2f(i,65);
+        glVertex2f(i+4,65);
+        glVertex2f(i+4,70);
+        glVertex2f(i,70);
+        glEnd();
+    }
+    for (int i = 215; i <= 250; i+=5) {
+        glBegin(GL_QUADS);
+        glColor3f(0.0f, 0.0f, 0.0f);
+        glVertex2f(i,55);
+        glVertex2f(i+4,55);
+        glVertex2f(i+4,60);
+        glVertex2f(i,60);
+        glEnd();
+    }
+    for (int i = 215; i <= 250; i+=5) {
+        glBegin(GL_QUADS);
+        glColor3f(0.0f, 0.0f, 0.0f);
+        glVertex2f(i,45);
+        glVertex2f(i+4,45);
+        glVertex2f(i+4,50);
+        glVertex2f(i,50);
+        glEnd();
+    }
+
+    // Wheelhouse top
+    glBegin(GL_QUADS);
+    glColor3f(1.0f, 1.0f, 1.0f);
+    glVertex2f(225,80);
+    glVertex2f(245,80);
+    glVertex2f(242,90);
+    glVertex2f(228,90);
+    glEnd();
+
+    // Right chimney
+    glLineWidth(3);
+    glBegin(GL_LINES);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex2f(235,90);
+    glVertex2f(235,120);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex2f(229,115);
+    glVertex2f(240,115);
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex2f(225,105);
+    glVertex2f(245,105);
+    glEnd();
+
+    // Right funnel base
+    glBegin(GL_QUADS);
+    glColor3f(0.38f, 0.38f, 0.38f);
+    glVertex2f(215,25);
+    glVertex2f(275,25);
+    glVertex2f(278,35);
+    glVertex2f(218,35);
+    glEnd();
+
+    glLineWidth(2);
+    for (int i = 218; i <= 278; i+=10) {
+        glBegin(GL_LINES);
+        glColor3f(0.38f, 0.38f, 0.38f);
+        glVertex2f(i,35);
+        glVertex2f(i,40);
+        glEnd();
+    }
+    glBegin(GL_LINES);
+    glColor3f(0.38f, 0.38f, 0.38f);
+    glVertex2f(218,40);
+    glVertex2f(278,40);
+    glEnd();
+
+    // Deck line
+    glBegin(GL_LINES);
+    glColor3f(0.0f, 0.0f, 0.0f);
+    glVertex2f(71,32);
+    glVertex2f(218,32);
+    glEnd();
+
+    glPopMatrix();
+}
+
+void s3_updateboat2(int value)
+{
+    s3_boatPosition2 += s3_boatSpeed2;
+
+    if (s3_boatPosition2 > 1900.0f) {
+        s3_boatPosition2 = -278.0f;
+    }
+
+    glutPostRedisplay();
+    glutTimerFunc(80, s3_updateboat2, 0);
+}
+
+//s3_Cloud1
+void s3_Cloud1(float x,float y , float z) //F4.1 //AF4.1
+{
+    if(!s3_fogOn)
+    {
+
+    glPushMatrix();
+    glTranslatef(x,y,z);
+
+    glColor3ub(213, 229, 243);
+    glBegin(GL_POLYGON);
+	for(int i=0;i<200;i++)
+    {
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=19.54;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+780,y+920);
+    }
+
+    for(int i=0;i<200;i++)
+    {
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=21.87;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+760.13,y+932.23);
+    }
+
+    for(int i=0;i<200;i++)
+    {
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=20.46;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+760,y+920);
+    }
+
+    for(int i=0;i<200;i++)
+    {
+
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=20;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+740,y+920);
+    }
+
+    for(int i=0;i<200;i++)
+    {
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=15;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+715,y+920);
+    }
+
+    for(int i=0;i<200;i++)
+    {
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=12.71;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+802,y+920);
+    }
+    glEnd();
+    glPopMatrix();
+    }
+
+}
+
+//s3_Cloud2
+void s3_Cloud2(float x, float y, float z) //F4.2 //AF4.2
+{
+    glPushMatrix();
+    glTranslatef(x, y, z);
+    glScalef(0.8f, 0.8f, 1.0f); // Smaller cloud
+    s3_Cloud1(0, 0, 0); // Reuse existing cloud shape
+    glPopMatrix();
+
+}
+
+//Cloud_Timer
+void s3_updateCloud(int value) //F4.3  //AF4.3
+{
+    s3_cloud1 += 0.4f;
+    if (s3_cloud1 > 1900)
+        s3_cloud1 = -1900;
+
+    s3_cloud2 += 0.6f;
+    if (s3_cloud2 > 1500)
+        s3_cloud2 = -1500;
+
+    glutPostRedisplay();
+    glutTimerFunc(5, s3_updateCloud, 0);
+}
+
+void s3_Flower(float x, float y, float z)
+{
+    glPushMatrix();
+    glTranslatef(x,y,z);
+
+    //glColor3ub(180, 0, 0);
+    glBegin(GL_POLYGON);
+	for(int i=0;i<200;i++)
+    {
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=5.0;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+200,y+298);
+    }
+
+    for(int i=0;i<200;i++)
+    {
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=5.0;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+210,y+292);
+    }
+
+    for(int i=0;i<200;i++)
+    {
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=5.0;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+205,y+286);
+    }
+
+    for(int i=0;i<200;i++)
+    {
+
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=5.0;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+195,y+286);
+    }
+
+    for(int i=0;i<200;i++)
+    {
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=5.0;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+190,y+292);
+    }
+
+    glEnd();
+    glPopMatrix();
+
+}
+
+void s3_BackFlower(float x, float y, float z)
+{
+    if(!s3_fogOn)
+    {
+
+    glPushMatrix();
+    glTranslatef(x, y, z);
+    glScalef(0.6f, 0.6f, 1.0f); // Smaller flower
+    glColor3ub(100, 0, 200);
+    s3_Flower(0, 0, 0); // Reuse existing flower shape
+    glPopMatrix();
+    }
+
+}
+
+void s3_RightFlower(float x, float y, float z)
+{
+    glPushMatrix();
+    glTranslatef(x, y, z);
+    glScalef(0.9f, 0.9f, 1.0f); // Smaller flower
+    glColor3ub(220, 220, 0);
+    s3_Flower(0, 0, 0); // Reuse existing flower shape
+    glPopMatrix();
+
+}
+
+void s3_drawBird(float x, float y)
+{
+    glColor3ub(5, 5, 5);
+
+    glBegin(GL_TRIANGLES);
+
+    glVertex2f(x, y);
+    glVertex2f(x - 15, y + 8);
+    glVertex2f(x - 15, y - 8);
+
+    glEnd();
+}
+
+void s3_updateBird(int value)
+{
+    for(int i = 0; i < 4; i++)
+    {
+        s3_birdX[i] += 2.0f;   // move right
+    }
+
+    // reset when they go off screen
+    for(int i = 0; i < 4; i++)
+    {
+        if(s3_birdX[i] > 2000)
+            s3_birdX[i] = -100;
+    }
+
+    glutPostRedisplay();
+    glutTimerFunc(16, s3_updateBird, 0);
+}
+
+
+void s3_Trees(float x, float y, float z) //F21
+{
+    //LEFT 6 SMALL TREES
+    glPushMatrix();
+    glTranslatef(x,y,z);
+
+    glColor3ub(58, 176, 89);
+    glBegin(GL_TRIANGLES);
+        glVertex2f(280,380);
+        glVertex2f(300,460);
+        glVertex2f(320,380);
+
+        glVertex2f(315,400);
+        glVertex2f(326,462);
+        glVertex2f(340,400);
+
+        glVertex2f(340,380);
+        glVertex2f(360,460);
+        glVertex2f(380,380);
+
+        glVertex2f(380,400);
+        glVertex2f(400,460);
+        glVertex2f(420,400);
+
+        glVertex2f(368,440);
+        glVertex2f(380,480);
+        glVertex2f(392,440);
+    glEnd();
+
+    glPopMatrix();
+}
+
+void s3_tree2(float a, float b, float c,float sx, float sy, float sz) //F22
+{
+    glPushMatrix();
+    glTranslatef(a,b,c);
+    glScalef(sx, sy, sz);
+
+    glBegin(GL_POLYGON);
+	for(int i=0;i<200;i++)
+    {
+            glColor3ub(58, 176, 89);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=35;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+45.02,y+640.33);
+    }
+    glEnd();
+
+    glBegin(GL_POLYGON);// Draw a Red 1x1 Square centered at origin
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(58, 176, 89);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=35;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+98.65498528917,y+640.5215088246986);
+        }
+    glEnd();
+
+    glBegin(GL_POLYGON);// Draw a Red 1x1 Square centered at origin
+        for(int i=0;i<200;i++)
+            {
+                glColor3ub(58, 176, 89);
+                float local_pi=3.1416;
+                float A=(i*2*local_pi)/200;
+                float r=35;
+                float x = r * cos(A);
+                float y = r * sin(A);
+                glVertex2f(x+70.7470193767515,y+689.3604491714192);
+            }
+    glEnd();
+
+    glBegin(GL_QUADS);
+    glColor3ub(41, 159, 76);
+        glVertex2f(66, 620);
+        glVertex2f(70, 620);
+        glVertex2f(70, 704);
+        glVertex2f(66, 694);
+
+        glVertex2f(70, 632);
+        glVertex2f(96, 658);
+        glVertex2f(88, 653);
+        glVertex2f(70, 635);
+
+        glVertex2f(66, 644);
+        glVertex2f(44, 666);
+        glVertex2f(48, 658);
+        glVertex2f(66, 640);
+    glEnd();
+
+    glPopMatrix();
+}
+
+void s3_tree3(float p,float r,float t) //F23.1
+{
+    glColor3ub(7, 100, 87);
+    glPushMatrix();
+    glTranslatef(p,r,t);
+
+    glBegin(GL_TRIANGLES);
+        glVertex2f(700,650);
+        glVertex2f(715,677);
+        glVertex2f(726,650);
+
+        glVertex2f(725,655);
+        glVertex2f(735,690);
+        glVertex2f(745,655);
+
+        glVertex2f(745,650);
+        glVertex2f(755,685);
+        glVertex2f(765,650);
+    glEnd();
+
+    glPopMatrix();
+}
+
+void s3_tree3detailing(float p,float r,float t) //F23.2
+{
+    glColor3ub(61, 67, 60);
+    glPushMatrix();
+    glTranslatef(p,r,t);
+    glBegin(GL_QUADS);
+
+    glVertex2f(715, 645);
+    glVertex2f(715, 643);
+    glVertex2f(765, 643);
+    glVertex2f(765, 645);
+
+    glEnd();
+
+    glPopMatrix();
+}
+
+//Mountains
+void s3_Mountain() //F5.1
+{   //1ST s3_Mountain
+    glColor3ub(93, 199, 101);
+    glBegin(GL_POLYGON);
+        glVertex2f(0,700);
+        glVertex2f(31.4,746.8);
+        glVertex2f(46.3,778.8);
+        glVertex2f(77.5,843.2);
+        glVertex2f(103.9,874.1);
+        glVertex2f(137.3,900.9);
+        glVertex2f(170.5,923.3);
+        glVertex2f(199.7,941.7);
+        glVertex2f(231.6,947.8);
+        glVertex2f(256.8,949.1);
+        glVertex2f(305.6,943);
+        glVertex2f(354.5,924.7);
+        glVertex2f(378.2,877.1);
+        glVertex2f(400,837.2);
+        glVertex2f(437.3,769);
+        glVertex2f(469.6,673.9);
+        glVertex2f(494.2,638.5);
+        glVertex2f(509.3,598.9);
+        glVertex2f(533.4,563.00);
+        glVertex2f(559.9,530.4);
+        glVertex2f(600,480);
+        glVertex2f(614.2,462.2);
+        glVertex2f(650.8,400);
+        glVertex2f(0,400);
+
+    //2nd s3_Mountain
+    glColor3ub(81, 172, 56);
+        glVertex2f(650.8,400);
+        glVertex2f(614.2,462.2);
+        glVertex2f(600,480);
+        glVertex2f(559.9,530.4);
+        glVertex2f(533.4,563.00);
+        glVertex2f(509.3,598.9);
+        glVertex2f(494.2,638.5);
+        glVertex2f(469.6,673.9);
+        glVertex2f(437.3,769);
+        glVertex2f(400,837.2);
+        glVertex2f(440,882.4);
+        glVertex2f(483.6,893.9);
+        glVertex2f(527.2,880.04);
+        glVertex2f(576.9,846.9);
+        glVertex2f(600,800);
+        glVertex2f(614.3,768.1);
+        glVertex2f(638.7,724.5);
+        glVertex2f(653.3,694.2);
+        glVertex2f(668.6,662.7);
+        glVertex2f(714.9,609.1);
+        glVertex2f(740.1,529.8);
+        glVertex2f(805.4,442.4);
+        glVertex2f(790.8,437.6);
+        glVertex2f(762.9,429.7);
+        glVertex2f(722.7,427.8);
+        glVertex2f(680,420);
+        glVertex2f(643.2,414);
+        glVertex2f(614.2,462.2);
+        glVertex2f(600,480);
+        glVertex2f(559.9,530.4);
+        glVertex2f(533.4,563.00);
+        glVertex2f(509.3,598.9);
+        glVertex2f(494.2,638.5);
+        glVertex2f(469.6,673.9);
+        glVertex2f(437.3,769);
+        glVertex2f(400,837.2);
+    glEnd();
+}
+
+void s3_backgroundmountain() //F5.2
+{
+    glColor3ub(67, 128, 153);
+    glBegin(GL_TRIANGLES);
+        glVertex2f(300,750);
+        glVertex2f(400,950);
+        glVertex2f(500,750);
+
+        glVertex2f(80,800);
+        glVertex2f(150,950);
+        glVertex2f(250,800);
+
+        glVertex2f(20,700);
+        glVertex2f(110,970);
+        glVertex2f(250,700);
+
+    glColor3ub(70, 116, 135);
+        glVertex2f(900,650);
+        glVertex2f(1040,770);
+        glVertex2f(1180,650);
+
+        glVertex2f(1250,650);
+        glVertex2f(1400,750);
+        glVertex2f(1550,650);
+
+        glVertex2f(1180,650);
+        glVertex2f(1180,650);
+        glVertex2f(1180,650);
+
+        glVertex2f(600,650);
+        glVertex2f(700,750);
+        glVertex2f(800,650);
+
+        glVertex2f(650,650);
+        glVertex2f(750,750);
+        glVertex2f(850,650);
+
+        glVertex2f(1600,650);
+        glVertex2f(1697,697);
+        glVertex2f(1770,650);
+    glEnd();
+
+    //round mountain
+    glBegin(GL_POLYGON);
+        for(int i=0;i<200;i++)
+            {
+                glColor3ub(70, 116, 135);
+                float local_pi=3.1416;
+                float A=(i*2*local_pi)/200;
+                float r=15.044;
+                float x = r * cos(A);
+                float y = r * sin(A);
+                glVertex2f(x+1740,y+667);
+            }
+
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(70, 116, 135);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=22.74;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+1660,y+675);
+        }
+
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(70, 116, 135);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=44;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+1470.14,y+695.67);
+        }
+
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(70, 116, 135);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=46;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+1330,y+700);
+        }
+
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(70, 116, 135);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=51.68;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+1112.07,y+704.65);
+        }
+
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(70, 116, 135);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=50.14;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+977.37,y+709.95);
+        }
+    glEnd();
+
+    glColor3ub(67, 128, 153);
+    glBegin(GL_TRIANGLES);
+        glColor3ub(67, 128, 153);
+        glVertex2f(682.189,646.974);
+        glVertex2f(860,820);
+        glVertex2f(1050,650);
+
+        glVertex2f(1050,650);
+        glVertex2f(1210,800);
+        glVertex2f(1400,650);
+
+        glVertex2f(1400,650);
+        glVertex2f(1550,760);
+        glVertex2f(1700,650);
+
+        glVertex2f(1700,650);
+        glVertex2f(1800,700);
+        glVertex2f(1900,650);
+    glEnd();
+}
+
+void s3_sky() //F06
+{
+    glColor3ub(135,200,245);
+    glBegin(GL_QUADS);
+        glVertex2f(1900,650);
+        glVertex2f(1900,1000);
+        glVertex2f(0, 1000);
+        glVertex2f(0, 650);
+    glEnd();
+}
+
+void s3_sun() //F07
+{
+    if (s3_fogOn) {
+        // Fog on: s3_sun is hidden behind haze — draw a large soft glow instead
+        // Outer diffuse glow (very faint)
+        float glowAlpha = s3_fogDensity * 0.35f;
+        glColor4f(0.95f, 0.95f, 0.80f, glowAlpha);
+        glBegin(GL_POLYGON);
+        for(int i=0;i<200;i++)
+        {
+            float local_pi=3.1416f;
+            float A=(i*2*local_pi)/200;
+            float r=90;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+620,y+900);
+        }
+        glEnd();
+
+        // Inner glow (slightly brighter but still faded)
+        float innerAlpha = s3_fogDensity * 0.25f;
+        glColor4f(0.98f, 0.97f, 0.75f, innerAlpha);
+        glBegin(GL_POLYGON);
+        for(int i=0;i<200;i++)
+        {
+            float local_pi=3.1416f;
+            float A=(i*2*local_pi)/200;
+            float r=50;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+620,y+900);
+        }
+        glEnd();
+    } else {
+        // Normal bright s3_sun
+        glBegin(GL_POLYGON);
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(232, 232, 71);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=40;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+620,y+900);
+        }
+        glEnd();
+    }
+}
+
+//Right-side-s3_Land
+void s3_Land2() //F08
+{
+    glBegin(GL_POLYGON);
+    glColor3ub(103, 201, 93);
+        glVertex2f(1143.90,0);
+        glVertex2f(1152.7237927948174, 27.0344574388035);
+        glVertex2f(1208.474897889481, 60.1723777565807);
+        glVertex2f(1289.2284229293941, 117.4813310107123);
+        glVertex2f(1400, 200);
+        glVertex2f(1508.0444262633519, 211.2596181538367);
+        glVertex2f(1600, 200);
+        glVertex2f(1685.1811908670318, 255.5438093047565);
+        glVertex2f(1697.4814499427823, 286.3387025047113);
+        glVertex2f(1719.106888060049, 303.4758421448046);
+        glVertex2f(1747.2607603259241, 349.9909354536293);
+        glVertex2f(1758.6855200859895, 387.1214046738315);
+        glVertex2f(1840, 420);
+        glVertex2f(1860, 420);
+        glVertex2f(1873.6455573721416, 428.2477037326754);
+        glVertex2f(1900,446.55555);
+        glVertex2f(1900,0);
+        glVertex2f(1143.90,0);
+    glEnd();
+}
+
+void s3_Bridge() //F9.1
+{
+    //Bridge_Road
+    glBegin(GL_QUADS);
+    glColor3ub(87, 111, 126);
+        glVertex2f(1900,500);
+        glVertex2f(1900,530);
+        glVertex2f(0,530);
+        glVertex2f(0,500);
+
+    //s3_Bridge Pillar
+    glColor3ub(87, 111, 126);
+        glVertex2f(1780,500);
+        glVertex2f(1820,500);
+        glVertex2f(1820,300);
+        glVertex2f(1780,300);
+
+        glVertex2f(1460,500);
+        glVertex2f(1500,500);
+        glVertex2f(1500,300);
+        glVertex2f(1460,300);
+
+        glVertex2f(1140,500);
+        glVertex2f(1180,500);
+        glVertex2f(1180,300);
+        glVertex2f(1140,300);
+
+        glVertex2f(820,500);
+        glVertex2f(860,500);
+        glVertex2f(860,300);
+        glVertex2f(820,300);
+
+        glVertex2f(500,500);
+        glVertex2f(540,500);
+        glVertex2f(540,300);
+        glVertex2f(500,300);
+
+        glVertex2f(180,500);
+        glVertex2f(220,500);
+        glVertex2f(220,300);
+        glVertex2f(180,300);
+
+        //pillar_design
+        glVertex2f(1760, 300);
+        glVertex2f(1760, 280);
+        glVertex2f(1840,280);
+        glVertex2f(1840, 300);
+
+        glVertex2f(1820,460);
+        glVertex2f(1860,500);
+        glVertex2f(1880,500);
+        glVertex2f(1820,440);
+
+        glVertex2f(1740,500);
+        glVertex2f(1780,460);
+        glVertex2f(1780,440);
+        glVertex2f(1720,500);
+
+         //pillar_2_design
+        glVertex2f(1440,300);
+        glVertex2f(1520,300);
+        glVertex2f(1520,290);
+        glVertex2f(1440,290);
+
+        glVertex2f(1500,460);
+        glVertex2f(1540,500);
+        glVertex2f(1560,500);
+        glVertex2f(1500,440);
+
+        glVertex2f(1420,500);
+        glVertex2f(1460,460);
+        glVertex2f(1460,440);
+        glVertex2f(1400,500);
+
+        glVertex2f(1120,300);
+        glVertex2f(1200,300);
+        glVertex2f(1200,290);
+        glVertex2f(1120,290);
+
+        glVertex2f(1180,460);
+        glVertex2f(1220,500);
+        glVertex2f(1240,500);
+        glVertex2f(1180,440);
+
+        glVertex2f(1100,500);
+        glVertex2f(1140,460);
+        glVertex2f(1140,440);
+        glVertex2f(1080,500);
+
+        glVertex2f(800,300);
+        glVertex2f(880,300);
+        glVertex2f(880,290);
+        glVertex2f(800,290);
+
+        glVertex2f(860,460);
+        glVertex2f(900,500);
+        glVertex2f(920,500);
+        glVertex2f(860,440);
+
+        glVertex2f(780,500);
+        glVertex2f(820,460);
+        glVertex2f(820,440);
+        glVertex2f(760,500);
+
+        glVertex2f(480,300);
+        glVertex2f(560,300);
+        glVertex2f(560,290);
+        glVertex2f(480,290);
+
+        glVertex2f(540,460);
+        glVertex2f(580,500);
+        glVertex2f(600,500);
+        glVertex2f(540,440);
+
+        glVertex2f(460,500);
+        glVertex2f(500,460);
+        glVertex2f(500,440);
+        glVertex2f(440,500);
+
+        glVertex2f(160, 300);
+        glVertex2f(160, 280);
+        glVertex2f(240, 280);
+        glVertex2f(240, 300);
+
+        glVertex2f(180, 440);
+        glVertex2f(120, 500);
+        glVertex2f(140, 500);
+        glVertex2f(180, 460);
+
+        glVertex2f(220, 440);
+        glVertex2f(280, 500);
+        glVertex2f(260, 500);
+        glVertex2f(220, 460);
+
+    //s3_Bridge Road line design
+    glColor3ub(169, 66, 40);
+        glVertex2f(1900,520);
+        glVertex2f(1900,530);
+        glVertex2f(0,530);
+        glVertex2f(0,520);
+
+    glColor3ub(114, 44, 26);
+        glVertex2f(0,520);
+        glVertex2f(1900,520);
+        glVertex2f(1900,524);
+        glVertex2f(0,524);
+    glEnd();
+}
+
+//s3_bridge_structure
+void s3_bridge_structure(float a, float b, float c) //F9.2
+{
+    glPushMatrix();
+    glTranslatef(a,b,c);
+
+    glBegin(GL_QUADS);
+    glColor3ub(169, 66, 40);
+        glVertex2f(120, 530);
+        glVertex2f(140,530);
+        glVertex2f(240, 620);
+        glVertex2f(240, 640);
+
+    glColor3ub(169, 66, 40);
+        glVertex2f(600, 530);
+        glVertex2f(580,530);
+        glVertex2f(480, 620);
+        glVertex2f(480, 640);
+
+        glVertex2f(240, 625);
+        glVertex2f(480, 625);
+        glVertex2f(480, 640);
+        glVertex2f(240, 640);
+
+        glVertex2f(380, 530);
+        glVertex2f(486, 624);
+        glVertex2f(475, 630);
+        glVertex2f(360,530);
+
+        glVertex2f(230, 620);
+        glVertex2f(240, 630);
+        glVertex2f(360, 530);
+        glVertex2f(340,530);
+
+        glVertex2f(354, 530);
+        glVertex2f(366, 530);
+        glVertex2f(366, 640);
+        glVertex2f(354,640);
+
+        glVertex2f(235, 530);
+        glVertex2f(245, 530);
+        glVertex2f(245, 635);
+        glVertex2f(235, 635);
+
+        glVertex2f(475, 530);
+        glVertex2f(488, 530);
+        glVertex2f(488, 635);
+        glVertex2f(475, 635);
+    glEnd();
+
+    s3_bridge_blinkinglight();
+    s3_bridge_blinkinglight2();
+
+    glPopMatrix();
+}
+
+void s3_pilar_Shadow() //F9.3
+{
+    if(!s3_fogOn)
+    {
+    glBegin(GL_QUADS);
+
+        glColor3ub(54, 138, 161);
+
+        glVertex2f(560, 100);
+        glVertex2f(600, 100);
+        glVertex2f(540, 290);
+        glVertex2f(500, 290);
+
+        glVertex2f(900, 100);
+        glVertex2f(940, 100);
+        glVertex2f(860, 290);
+        glVertex2f(820, 290);
+
+        glVertex2f(1220, 100);
+        glVertex2f(1260, 100);
+        glVertex2f(1180, 290);
+        glVertex2f(1140, 290);
+
+        glVertex2f(1540, 100);
+        glVertex2f(1580, 100);
+        glVertex2f(1500, 290);
+        glVertex2f(1460, 290);
+
+    glEnd();
+    }
+}
+
+float bridgeLightOn;
+
+void s3_updateBridgeLight(int value) //F10.1 //AF10.1
+{
+    bridgeLightOn = !bridgeLightOn;  // Toggle the light
+    glutPostRedisplay();
+    glutTimerFunc(100, s3_updateBridgeLight, 0); // Blink every 500ms
+}
+
+//bridge_lights
+void s3_bridge_blinkinglight() //F10.2
+{
+    glBegin(GL_QUADS);
+    glColor3ub(99, 99, 89);
+        glVertex2f(240,640);
+        glVertex2f(255,640);
+        glVertex2f(255,645);
+        glVertex2f(240,645);
+
+        if (s3_train_speed == 0)
+        {
+            glColor3ub(0, 255, 0);
+        }
+        else if (bridgeLightOn)
+        {
+            glColor3ub(237, 42, 14);
+        }
+        else
+        {
+            glColor3ub(72, 68, 67);
+        }
+
+        glVertex2f(242, 645);
+        glVertex2f(253, 645);
+        glVertex2f(253, 654);
+        glVertex2f(242, 654);
+    glEnd();
+}
+
+void s3_bridge_blinkinglight2() //F10.3
+{
+    glBegin(GL_QUADS);
+    glColor3ub(99, 99, 89);
+        glVertex2f(480, 640);
+        glVertex2f(480, 645);
+        glVertex2f(465, 645);
+        glVertex2f(465, 640);
+
+        if (s3_train_speed == 0)
+        {
+            glColor3ub(0, 255, 0);
+        }
+        else if (bridgeLightOn)
+        {
+            glColor3ub(237, 42, 14);
+        }
+        else
+        {
+            glColor3ub(72, 68, 67);
+        }
+
+        glVertex2f(467, 645);
+        glVertex2f(478, 645);
+        glVertex2f(478, 654);
+        glVertex2f(467, 654);
+    glEnd();
+}
+//---------------------------oK-----------------------
+//Highway s3_road
+void s3_road() //F11
+{
+    glBegin(GL_QUADS);            // These vertices form a closed polygon
+
+	glColor3ub(111,111,111);
+	glVertex2f(0,180);
+    glVertex2f(0,0);
+    glVertex2f(1900,0);
+	glVertex2f(1900,180);
+
+	glColor3ub(255,255,255);
+	glVertex2f(0,92);
+    glVertex2f(0,88);
+    glVertex2f(1900,88);
+	glVertex2f(1900,92);
+
+	glColor3ub(11, 11, 11 );
+	glVertex2f(0,188);
+	glVertex2f(1900,188);
+	glVertex2f(1900,200);
+	glVertex2f(0,200);
+
+	glEnd();
+}
+
+void s3_road_piller(float a, float b, float c) //F12.1 //AF12.1
+{
+    glPushMatrix();
+    glTranslatef(a,b,c);
+
+    glColor3ub(232, 229, 44);
+    glBegin(GL_QUADS);
+    glVertex2f(4, 188);
+    glVertex2f(16, 188);
+    glVertex2f(28, 200);
+    glVertex2f(16, 200);
+
+    glEnd();
+
+    glPopMatrix();
+}
+
+void s3_road_piller2(float a, float b, float c) //F12.2 //AF12.2
+{
+
+    glPushMatrix();
+    glTranslatef(a,b,c);
+
+    glColor3ub(0,0,0);
+    glBegin(GL_QUADS);
+    glVertex2f(8, 180);
+    glVertex2f(16, 180);
+    glVertex2f(16, 188);
+    glVertex2f(8, 188);
+    glEnd();
+
+    glPopMatrix();
+}
+
+void s3_Left_tree(float x, float y, float z)
+{
+    glPushMatrix();
+    glTranslatef(x,y,z);
+
+    const float local_pi = 3.1416f;
+
+    // Leaves cluster
+    for (int k = 0; k < 4; k++)
+    {
+        glBegin(GL_POLYGON);
+        for(int i=0;i<200;i++)
+        {
+            glColor3ub(83, 148, 40);
+            float A=(i*2*local_pi)/200;
+            float r=50 + k*2;
+            float cx = r * cos(A);
+            float cy = r * sin(A);
+            glVertex2f(cx + 1700 + k*30, cy + 250 + k*10);
+        }
+        glEnd();
+    }
+
+    // Trunk
+    glBegin(GL_QUADS);
+    glColor3ub(43, 83, 16);
+        glVertex2f(1745, 180);
+        glVertex2f(1750, 180);
+        glVertex2f(1750, 335);
+        glVertex2f(1745, 330);
+    glEnd();
+
+    glPopMatrix();
+}
+
+void s3_left_tree2(float a, float b, float c) //F25
+{
+    //s3_road behind trees
+    glPushMatrix();
+    glTranslatef(a, b, c);
+
+    const float local_pi = 3.1416f;
+
+    // === Left Leaf Cluster 1 ===
+    glColor3ub(83, 148, 40);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 200; i++) {
+        float A = (i * 2 * local_pi) / 200;
+        float r = 21.346;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x + 1280, y + 280);
+    }
+    glEnd();
+
+    // === Middle Leaf Cluster 2 ===
+    glColor3ub(83, 148, 40);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 200; i++) {
+        float A = (i * 2 * local_pi) / 200;
+        float r = 21.346;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x + 1310, y + 280);
+    }
+    glEnd();
+
+    glColor3ub(83, 148, 40);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 200; i++) {
+        float A = (i * 2 * local_pi) / 200;
+        float r = 21.346;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x + 1340, y + 280);
+    }
+    glEnd();
+
+    glColor3ub(83, 148, 40);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 200; i++) {
+        float A = (i * 2 * local_pi) / 200;
+        float r = 21.346;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x + 1370, y + 280);
+    }
+    glEnd();
+
+    glColor3ub(83, 148, 40);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 200; i++) {
+        float A = (i * 2 * local_pi) / 200;
+        float r = 21.5;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x + 1309.1705724952164, y + 94.1404763441744);
+    }
+    glEnd();
+
+    glColor3ub(83, 148, 40);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 200; i++) {
+        float A = (i * 2 * local_pi) / 200;
+        float r = 21.5;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x + 1340.272465162276, y +294.2203932665632);
+    }
+    glEnd();
+    glPopMatrix();
+}
+
+float busPosition3= 0.0;
+float busSpeed3 = -5;
+void s3_updateBus(int value) //F16.1 //AF16.1
+{
+    busPosition3 +=busSpeed3;
+    if (busPosition3 < -1900.0f) {
+        busPosition3 = 1900.0f; // Reset boat position when it exits the screen
+    }
+    glutPostRedisplay();
+    glutTimerFunc(16, s3_updateBus, 0); // Match the  boat's speed
+}
+
+void s3_bus7() //F16.2 /AF16.2
+{
+    if(!s3_fogOn)
+    {
+
+    glPushMatrix();
+    glTranslatef(busPosition3,0, 0.0f);
+
+    glColor3ub(184, 184, 155);
+    glBegin(GL_POLYGON);
+    glVertex2f(293.2196882808259, 245.9414998523724);
+    glVertex2f(290.1360700549508, 244.1785483912489);
+    glVertex2f(287.9150887013691, 242.5074109985556);
+    glVertex2f(286.4627446426588, 241.2259309467524);
+    glVertex2f(285.6084246081234, 239.2609948673208);
+    glVertex2f(284.9541551042008, 237.2180912428628);
+    glVertex2f(284.5705456704102, 235.9123580061443);
+    glVertex2f(284.3269445563203, 233.0244586152117);
+    glVertex2f(284.1250713856748, 222.8801505117827);
+    glVertex2f(283.6810938087068, 207.7048513645968);
+    glVertex2f(282.4489127153978, 191.5136314738558);
+    glVertex2f(280.8507844378561, 181.924861808605);
+    glVertex2f(279.8519542643925, 172.1363261086616);
+    //E_1
+    glVertex2f(279.1918997751287, 163.6784872875481);
+    glVertex2f(278.8197647781487, 157.3521923388886);
+    glVertex2f(278.2225562124638, 146.1372694103335);
+    glVertex2f(278.7402379486613, 140.2702097334286);
+
+    glVertex2f(279.6567386855583, 137.3444270459453);
+    glVertex2f(280.9113149475691, 135.3729500627852);
+    glVertex2f(282.3451163898671, 133.8495360303434);
+    glVertex2f(284.0477556025961, 132.3261219979015);
+    glVertex2f(285.9296199956123, 131.0715457358905);
+    glVertex2f(288.2595473393466, 130.1754198344541);
+    glVertex2f(290.8583124535119, 129.6377442935923);
+
+    glVertex2f(294.737546725494, 129.4049774265173);
+    glVertex2f(317.9610923664113, 129.2922443196746);
+    glVertex2f(270.75327551,129.24241026);
+    glVertex2f(527.3220793121917, 128.9339672041073);
+    glVertex2f(596.783473233727, 129.0780637917456);
+    glVertex2f(624.4234475826452, 129.4942318943237);
+    glVertex2f(631.3954995646527, 130.4843634026661);
+    glVertex2f(635.5858322650652, 131.1459948816786);
+    glVertex2f(640.2172526181528, 131.5870825343536);
+    glVertex2f(644.052855245998, 132.3167532597233);
+    glVertex2f(648.2753890982393, 133.1563855923162);
+    //L_2
+    glVertex2f(648.7334642506796, 182.2973830057418);
+    glVertex2f(648.5362318042933, 238.4897020954715);
+    glVertex2f(648.3511004426362, 240.0941738964999);
+    glVertex2f(647.8574168115505, 241.328382974214);
+    glVertex2f(646.9317600032649, 242.5008815980424);
+    glVertex2f(645.9443927410937, 243.3648279524423);
+    glVertex2f(644.8336045711511, 244.1053533990707);
+    glVertex2f(643.5272004334358, 245.1202805499473);
+    glVertex2f(641.8495600899967, 245.6500617110334);
+    glVertex2f(638.8510193300478, 245.8736097977383);
+    glVertex2f(293.2196882808259, 245.9414998523724);
+
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(68, 131, 168);
+    glVertex2f(280.8507844378561, 181.924861808605);
+    glVertex2f(279.8519542643925, 172.1363261086616);
+    glVertex2f(279.1918997751287, 163.6784872875481);
+
+    glVertex2f(280.5931734315271, 163.0558412054765);
+    glVertex2f(281.6889709498011, 162.3209836698938);
+    glVertex2f(283.1149910317125, 161.7949324053838);
+
+    glVertex2f(284.4497134729927, 161.5029858852443);
+    glVertex2f(287.0832961028051, 161.3274137099234);
+    glVertex2f(289.5998306157368, 161.6200340021248);
+    glVertex2f(292.2334132455491, 161.9711783527665);
+    glVertex2f(295.1010921091225, 162.4393708202887);
+    glVertex2f(297.4420544467334, 162.7319911124901);
+    glVertex2f(299.6659686674638, 163.2001835800124);
+    glVertex2f(301.421690420672, 163.6098519890943);
+    glVertex2f(303.1774121738802, 164.0780444566165);
+    glVertex2f(305.0501820439689, 164.3121406903777);
+    glVertex2f(307.1570481478187, 164.6047609825791);
+    glVertex2f(308.6786736672658, 164.8973812747805);
+    glVertex2f(310, 165);
+    glVertex2f(311.4878284723989, 165.2485256254221);
+    glVertex2f(313.009453991846, 165.424097800743);
+    glVertex2f(314.8048058712338, 165.6789302284238);
+    glVertex2f(316.7024534405552, 166.0715469669042);
+    glVertex2f(318.8945635637367, 166.4314456438445);
+    glVertex2f(321.2829820561584, 166.6931901361647);
+    glVertex2f(323.4750921793399, 166.8567804438648);
+    glVertex2f(326.7872165378002, 167.1217503925414);
+    glVertex2f(331.5566756139833, 167.6516902898952);
+    glVertex2f(336.8107917710806, 167.6662091211863);
+    glVertex2f(342.817898432749, 168.1816301872489);
+    glVertex2f(348.1027656201716, 168.2747586100595);
+    glVertex2f(352.971161531157, 168.2747586100595);
+    glVertex2f(357.8395574421423, 168.4776084396839);
+    glVertex2f(362.9784197926269, 168.4099918298091);
+    glVertex2f(367.8468157036123, 168.6128416594335);
+    glVertex2f(374.3803635580623, 168.1934187367058);
+    glVertex2f(412.8090528767715, 169.4602986043557);
+    glVertex2f(476.3051144170423, 170.3572035801235);
+    glVertex2f(496.4593743341977, 171.0864482165499);
+    glVertex2f(505.1534982216732, 171.9015223310008);
+    glVertex2f(509.7722515368943, 172.7165964454515);
+    glVertex2f(513.0284780399352, 173.3497515988207);
+    glVertex2f(517.3701133773232, 174.0733574883854);
+    glVertex2f(521.6212979785154, 174.4351604331678);
+    glVertex2f(525.6906536832734, 174.6941362948168);
+    glVertex2f(529.9405059104903, 175.2464683114943);
+    glVertex2f(536.9768326068195, 176.1642500544938);
+    glVertex2f(582.4416481159291, 177.6807536620541);
+    glVertex2f(593.1281276731935, 177.951297448314);
+    glVertex2f(602.1913445128988, 178.6276569139637);
+    glVertex2f(612.0661927113836, 179.0334725933536);
+    glVertex2f(632.0061350464532, 180.4082148949601);
+    glVertex2f(648.7334642506796, 182.2973830057418);
+    //////
+    glVertex2f(648.2753890982393, 133.1563855923162);
+    glVertex2f(644.052855245998, 132.3167532597233);
+    glVertex2f(640.2172526181528, 131.5870825343536);
+    glVertex2f(635.5858322650652, 131.1459948816786);
+    glVertex2f(631.3954995646527, 130.4843634026661);
+    glVertex2f(624.4234475826452, 129.4942318943237);
+    glVertex2f(596.783473233727, 129.0780637917456);
+    glVertex2f(527.3220793121917, 128.9339672041073);
+    glVertex2f(270.75327551,129.24241026);
+    glVertex2f(317.9610923664113, 129.2922443196746);
+    glVertex2f(294.737546725494, 129.4049774265173);
+    glVertex2f(290.8583124535119, 129.6377442935923);
+    glVertex2f(288.2595473393466, 130.1754198344541);
+    glVertex2f(285.9296199956123, 131.0715457358905);
+    glVertex2f(284.0477556025961, 132.3261219979015);
+    glVertex2f(282.3451163898671, 133.8495360303434);
+    glVertex2f(280.9113149475691, 135.3729500627852);
+    glVertex2f(279.6567386855583, 137.3444270459453);
+    glVertex2f(278.7402379486613, 140.2702097334286);
+    glVertex2f(278.2225562124638, 146.1372694103335);
+    glVertex2f(278.8197647781487, 157.3521923388886);
+    glVertex2f(279.1918997751287, 163.6784872875481);
+    glVertex2f(279.8519542643925, 172.1363261086616);
+    glVertex2f(280.8507844378561, 181.924861808605);
+    glEnd();
+
+    //Bus light
+    glBegin(GL_POLYGON);
+    glColor3ub(242, 238, 13);
+    glVertex2f(279.3880021579443, 161.7574683416311);
+    glVertex2f(280.7024248649635, 161.4401938951092);
+    glVertex2f(281.6089232835974, 161.0775945276556);
+    glVertex2f(282.560746623163, 160.7603200811337);
+    glVertex2f(283.4219201208652, 160.4430456346118);
+    glVertex2f(284, 160);
+    glVertex2f(284.3737434604308, 159.355247532251);
+    glVertex2f(284.3737434604308, 158.3580992717536);
+    glVertex2f(284.4643933022942, 157.542250694983);
+    glVertex2f(284.2377686976357, 156.635752276349);
+    glVertex2f(283.8298444092505, 155.729253857715);
+    glVertex2f(283.4219201208652, 154.7321055972176);
+    glVertex2f(282.8326961487531, 153.8709320995153);
+    glVertex2f(282.3341220185045, 152.9191087599496);
+    glVertex2f(281.7448980463925, 151.9219604994522);
+    glVertex2f(281.1103491533488, 151.0154620808182);
+    glVertex2f(280.3851504184416, 149.7916892156623);
+    glVertex2f(279.433327078876, 148.5679163505064);
+    glVertex2f(279.3880021579443, 161.7574683416311);
+
+
+    glEnd();
+
+
+    //bus window
+    glBegin(GL_QUADS);
+    glColor3ub(37, 36, 28);
+    glVertex2f(292, 186);
+    glVertex2f(640, 186);
+    glVertex2f(640, 230);
+    glVertex2f(292, 230);
+
+    glVertex2f(292, 170);
+    glVertex2f(334, 170);
+    glVertex2f(334, 186);
+    glVertex2f(292, 186);
+
+    glColor3ub(75, 74, 59);
+    glVertex2f(296, 190);
+    glVertex2f(636, 190);
+    glVertex2f(636, 226);
+    glVertex2f(296, 226);
+
+    glVertex2f(295, 172);
+    glVertex2f(332, 172);
+    glVertex2f(332, 186);
+    glVertex2f(295, 186);
+    glEnd();
+
+//Tier_1
+
+    glColor3ub(0,0,0);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 180; i++) {
+        float local_pi = 3.1416f;
+        float A = (i  * local_pi)/180;
+        float r = 30.59467;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+344.4811931299393, y+128.3698554974698);
+    }
+    glEnd();
+
+      glColor3ub(71, 71, 61);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 24.5619;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+344.4811931299393, y+128.3698554974698);
+    }
+    glEnd();
+
+      glColor3ub(255,255,255);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 13.6464;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+344.4811931299393, y+128.3698554974698);
+    }
+    glEnd();
+
+
+
+      glColor3ub(0,0,0);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 2.898989;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+344.4811931299393, y+128.3698554974698);
+    }
+    glEnd();
+
+//tier_2
+
+  glColor3ub(0,0,0);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 180; i++) {
+        float local_pi = 3.1416f;
+        float A = (i  * local_pi)/180;
+        float r = 30.59467;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+554.1837922334446, y+128.3698554974698);
+    }
+    glEnd();
+
+      glColor3ub(71, 71, 61);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 24.5619;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+554.1837922334446, y+128.3698554974698);
+    }
+    glEnd();
+
+      glColor3ub(255,255,255);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 13.6464;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+554.1837922334446, y+128.3698554974698);
+    }
+    glEnd();
+
+      glColor3ub(0,0,0);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 2.898989;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+554.1837922334446, y+128.3698554974698);
+    }
+    glEnd();
+
+  s3_windowline(0,0,0);
+  s3_windowline(10,0,0);
+  s3_windowline(90,0,0);
+  s3_windowline(170,0,0);
+  s3_windowline(250,0,0);
+
+    glPopMatrix();
+    }
 }
 
 
