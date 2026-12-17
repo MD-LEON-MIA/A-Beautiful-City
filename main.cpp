@@ -3659,6 +3659,46 @@ glPopMatrix();
 }
 
 
+// rain er jonno
+void addDrop() {
+    static int index = 0;
+    dropX[index] = rand() % 700;
+    dropY[index] = 800;
+    index = (index + 1) % totalDrops;
+}
+
+void updateRain(int value) {
+    for (int i = 0; i < totalDrops; i++) {
+        dropY[i] -= 15;
+
+        if (dropY[i] < 0) {
+            dropY[i] = 800;
+            dropX[i] = rand() % 700;
+        }
+    }
+
+    for (int i = 0; i < 10; i++) { addDrop(); }
+
+    glutPostRedisplay();
+    glutTimerFunc(16, updateRain, 0);
+}
+
+//ob30
+void drawRainfall() {
+    glColor3f(0.6f, 0.7f, 1.0f);
+    glBegin(GL_LINES);
+    for (int i = 0; i < totalDrops; i++) {
+        glVertex2f(dropX[i], dropY[i]);
+        glVertex2f(dropX[i], dropY[i] - 20);
+    }
+    glEnd();
+}
+
+
+
+
+
+
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
     background1();
@@ -3683,6 +3723,7 @@ void display() {
     bus();
     bus2();
     tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
+    drawRainfall();
     glFlush();
 }
 
@@ -3719,6 +3760,7 @@ int main(int argc, char** argv) {
     myInit();                 // tomar code er init (glOrtho 0-700 x 0-800)
     glutDisplayFunc(display);
     glutTimerFunc(0, update, 0);
+    glutTimerFunc(0, updateRain, 0);
     glutMainLoop();
     return 0;
 }
