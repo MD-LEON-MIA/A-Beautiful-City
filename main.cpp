@@ -3784,6 +3784,7 @@ void updateTime(int value) {
 
 
 
+
 void display() {
     glClear(GL_COLOR_BUFFER_BIT);
     background1();
