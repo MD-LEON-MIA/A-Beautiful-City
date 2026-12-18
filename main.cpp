@@ -8231,8 +8231,512 @@ void s3_bus7() //F16.2 /AF16.2
     }
 }
 
+//Cargo
+void s3_cargo_Truck(float a, float b, float c) //F18.1 //AF18.1
+{
+   glPushMatrix();
+    glTranslatef(a,b,c);
 
-// s3_bus7 e use hoy, ager file e define chhilo na (link error dito)
+    glColor3ub(184, 184, 155);
+    glBegin(GL_POLYGON);
+
+    glVertex2f(1416.3478318479406, 211.2074167866959);
+    glVertex2f(1418.103832166352, 213.7536172483928);
+    glVertex2f(1419.1267453713285, 215.2751710252012);
+    glVertex2f(1419.8598324847637, 216.2998177100898);
+    glVertex2f(1421.3476490837627, 217.4153146026379);
+    glVertex2f(1422.4060329464605, 218.4070180921839);
+    glVertex2f(1423.689692998693, 219.3131777750817);
+    glVertex2f(1425, 220);
+    glVertex2f(1426.3547774536141, 220.1207791250578);
+    glVertex2f(1427.4854193435806, 220.2419193275542);
+    glVertex2f(1428.8987217060387, 220.3630595300506);
+    glVertex2f(1431.337748335297, 220.562264503412);
+    glVertex2f(1435.9278007875755, 220.4788090042797);
+    glVertex2f(1496.6194991389016, 220.7225507647267);
+    glVertex2f(1498.4729914019088, 220.4107722880759);
+    glVertex2f(1499.939596315875, 219.6831529442048);
+    glVertex2f(1501.1681530437002, 218.9743702166134);
+    glVertex2f(1501.829683589452, 218.3128396708613);
+    glVertex2f(1502.491214135204, 217.6985613069487);
+    glVertex2f(1503.1527446809562, 216.8007698519995);
+    glVertex2f(1504, 216);
+    glVertex2f(1504.695215332897, 215.0904746211566);
+    glVertex2f(1505.164969785406, 213.9341559688266);
+    glVertex2f(1505.6012395071966, 212.4446931960381);
+    glVertex2f(1505.8454340299916, 207.9677936114649);
+    glVertex2f(1505.8746452187925, 128.0308219831911);//G12
+    glVertex2f(1505.662111340404, 98.9667428780445);
+    glVertex2f(1437.641251025874, 99.0271087850153);
+    glVertex2f(1437.5687932247324, 95.7665077336737);
+    glVertex2f(1397.5382342898386, 95.397337088145);
+    glVertex2f(1396.590481314157, 95.8408725246947);
+    glVertex2f(1395.8121229877909, 96.3597780756054);
+    glVertex2f(1395.3144293434655, 96.7158263205975);
+    glVertex2f(1394.817436565195, 97.0981284577285);
+    glVertex2f(1394.2439833594988, 97.6333514497119);
+    glVertex2f(1393.7469905812284, 98.1685744416952);
+    glVertex2f(1393.135307161819, 98.8184880748179);
+    glVertex2f(1392.7630403162984, 99.600301403512);
+    glVertex2f(1392.3974584448029, 100.6450971692826);
+    glVertex2f(1392.1993611514547, 101.6851079593554);
+    glVertex2f(1391.9593883368395, 147.8285282229797);
+    glVertex2f(1392.4002836340808, 149.2089534820164);
+    glVertex2f(1392.8294008193286, 150.3675698821862);
+    glVertex2f(1393.3014297231016, 151.5690980008807);
+    glVertex2f(1393.8163703453993, 152.7277144010504);
+    glVertex2f(1394.3742226862216, 154.0579776753193);
+    glVertex2f(1394.974986745569, 155.3882409495883);
+    glVertex2f(1395.5328390863913, 156.761415942382);
+    glVertex2f(1397.245933718825, 160.1598689365257);
+    glVertex2f(1416.3478318479406, 211.2074167866959);
+
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(85, 85, 76);
+    glVertex2f(1505.8746452187925, 128.0308219831911);
+    glVertex2f(1505.662111340404, 98.9667428780445);
+    glVertex2f(1437.641251025874, 99.0271087850153);
+    glVertex2f(1437.5408807531264, 101.874890439603);
+    glVertex2f(1437.3488501781844, 105.1874178573535);
+    glVertex2f(1437.5408807531264, 107.4437771129227);
+    glVertex2f(1437.876934259275, 109.5561134372853);
+    glVertex2f(1438.3090030528947, 110.9963427493508);
+    glVertex2f(1438.7612701964479, 112.0929076113974);
+    glVertex2f(1439.2552878433467, 113.2527751302032);
+    glVertex2f(1439.6204313214891, 114.3052475083788);
+    glVertex2f(1440.0070538277578, 115.1429296052941);
+    glVertex2f(1440.6299456434128, 116.2598390678479);
+    glVertex2f(1441.240580889169, 117.1745426721021);
+    glVertex2f(1442.057344039589, 118.2978974342417);
+    glVertex2f(1442.7326892351048, 119.1733449099102);
+    glVertex2f(1443.3580088605822, 119.9237284604833);
+    glVertex2f(1444.1334051961742, 120.6991247960754);
+    glVertex2f(1444.9088015317664, 121.3994827766102);
+    glVertex2f(1445.809261792454, 122.2749302522788);
+    glVertex2f(1447.048566413197, 123.2066855996915);
+    glVertex2f(1447.6298324045626, 123.5699768442951);
+    glVertex2f(1448.3927440182301, 124.1149137112004);
+    glVertex2f(1449.7369216232632, 125.0231418227093);
+    glVertex2f(1451.0810992282964, 125.8223825608372);
+    glVertex2f(1452.1346438376468, 126.2946611788218);
+    glVertex2f(1453.3335049448383, 126.8032689212668);
+    glVertex2f(1455.2226194167768, 127.3118766637118);
+    glVertex2f(1456.9664173908739, 127.747826157236);
+    glVertex2f(1458.528569742669, 127.8931426550775);
+    glVertex2f(1505.8746452187925, 128.0308219831911);
+
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(62, 74, 76);
+
+    glVertex2f(1506.6954956079746, 105.2986022513748);
+    glVertex2f(1506.5517116398253, 124.9970058878235);
+    glVertex2f(1867.4551461201995, 125.0912066079358);
+    glVertex2f(1867.4551461201995, 106.7161401194707);
+    glVertex2f(1506.6954956079746, 105.2986022513748);
+
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(68, 131, 168);
+
+    glVertex2f(1867.4551461201995, 125.0912066079358);
+    glVertex2f(1867.4551461201995, 245.6329081355784);
+    glVertex2f(1517.0097818190761, 247.7297237078259);
+    glVertex2f(1517.3687072631194, 125.6858649571181);
+    glVertex2f(1867.4551461201995, 125.0912066079358);
+
+    glEnd();
+
+      glColor3ub(77, 78, 57);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 180; i++)
+    {
+        float local_pi = 3.1416f;
+        float A = (i  * local_pi)/180;
+        float r = 27;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1471.6119970872421, y+100.4636886787952);
+    }
+    glEnd();
+
+     glColor3ub(45, 45, 34);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 25.787;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1471.6119970872421, y+100.4636886787952);
+    }
+    glEnd();
+
+     glColor3ub(122, 123, 100);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 16;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1471.6119970872421, y+100.4636886787952);
+    }
+    glEnd();
+
+    glColor3ub(45, 45, 34);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 7;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1471.6119970872421, y+100.4636886787952);
+    }
+    glEnd();
+
+    //2nd
+    glColor3ub(45, 45, 34);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 25.787;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1614.9954282917631, y+100.4636886787952);
+    }
+    glEnd();
+
+    glColor3ub(122, 123, 100);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 16;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1614.9954282917631, y+100.4636886787952);
+    }
+    glEnd();
+
+
+    glColor3ub(45, 45, 34);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 7;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1614.9954282917631, y+100.4636886787952);
+    }
+    glEnd();
+
+    //3rd
+    glColor3ub(45, 45, 34);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 25.787;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1670, y+100.4636886787952);
+    }
+    glEnd();
+
+    glColor3ub(122, 123, 100);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 16;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1670, y+100.4636886787952);
+    }
+    glEnd();
+
+    glColor3ub(45, 45, 34);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 7;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1670, y+100.4636886787952);
+    }
+    glEnd();
+
+//4th
+ glColor3ub(45, 45, 34);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 25.787;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1820, y+100.4636886787952);
+    }
+    glEnd();
+
+    glColor3ub(122, 123, 100);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 16;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1820, y+100.4636886787952);
+    }
+    glEnd();
+
+    glColor3ub(45, 45, 34);
+    glBegin(GL_POLYGON);
+    for (int i = 0; i < 360; i++) {
+        float local_pi = 3.1416f;
+        float A = (i *2 * local_pi)/180;
+        float r = 7;
+        float x = r * cos(A);
+        float y = r * sin(A);
+        glVertex2f(x+1820, y+100.4636886787952);
+    }
+    glEnd();
+
+   glBegin(GL_POLYGON);
+    glColor3ub(57, 79, 78);
+
+    glVertex2f(1427.7236020448165, 201.4632575200066);
+    glVertex2f(1428.220789392821, 202.6878670558897);
+    glVertex2f(1428.8940484192724, 203.715472938368);
+    glVertex2f(1429.6027421313265, 204.7076441352437);
+    glVertex2f(1430.5594786425995, 205.6998153321193);
+     glVertex2f(1431.693388581886, 206.5502477865841);
+    glVertex2f(1432.7918638355698, 207.2589414986382);
+    glVertex2f(1472.1366699261596, 206.7418199666927);
+    glVertex2f(1473.5385500165112, 206.4379457842937);
+    glVertex2f(1474.6598656432618, 205.8942776016267);
+     glVertex2f(1475.3734301330123, 205.4185679417931);
+    glVertex2f(1475.849139792846, 204.9428582819595);
+    glVertex2f(1476.290870191263, 204.3312315764591);
+    glVertex2f(1476.7665798510966, 203.8555219166255);
+    glVertex2f(1477.1063724652636, 203.3458329953752);
+     glVertex2f(1477.4121858180138, 202.7681855512916);
+    glVertex2f(1477.6160613865138, 202.0886003229578);
+    glVertex2f(1477.7859576935973, 201.4090150946241);
+    glVertex2f(1477.833851641767, 162.7471230055758);
+    glVertex2f(1477.27353493353, 161.8137039142078);
+    glVertex2f(1476.8252815669402, 160.9732288518516);
+     glVertex2f(1476.3770282003502, 160.1887854603193);
+    glVertex2f(1475.7046481504651, 159.5724370812581);
+    glVertex2f(1474.9274567746775, 158.8146352461552);
+    glVertex2f(1474, 158);
+    glVertex2f(1473.316617939604, 157.5755284499449);
+    glVertex2f(1472.4905467421304, 157.1624928512082);
+     glVertex2f(1471.9536004637725, 156.8320643722188);
+    glVertex2f(1471.375350625541, 156.5842430129767);
+    glVertex2f(1470.4253687484463, 156.3364216537347);
+    glVertex2f(1468.4427978745098, 156.2538145339873);
+    glVertex2f(1426.7225327050603, 154.4973028486219);
+    glVertex2f(1425.9202206643076, 154.4973028486219);
+     glVertex2f(1425.342555994966, 154.4652103669918);
+    glVertex2f(1424.7969838072543, 154.529395330252);
+    glVertex2f(1424.30139231451, 154.8267502258964);
+    glVertex2f(1423.880421877956, 155.6686910990034);
+    glVertex2f(1423.760144610369, 157.7735432817724);
+     glVertex2f(1423.6985403717197, 159.6792839611967);
+    glVertex2f(1427.7236020448165, 201.4632575200066);
+
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(57, 79, 78);
+
+    glVertex2f(1415.1768705551851, 206.6410986769221);
+    glVertex2f(1416.6683085910524, 206.8896716828999);
+    glVertex2f(1417.9111736209416, 206.942905676951);
+    glVertex2f(1418.867265038707, 206.7741836620513);
+    glVertex2f(1419.710875113206, 206.3242582889853);
+    glVertex2f(1420.385763172805, 205.7618515726528);
+    glVertex2f(1421.0044105607708, 205.0869635130538);
+    glVertex2f(1421.4543359338368, 204.3558347818216);
+    glVertex2f(1421.6230579487367, 203.0060586626236);
+    glVertex2f(1421.285613918937, 201.4875605285259);
+    glVertex2f(1405.7821663116506, 159.9340316041417);
+    glVertex2f(1405.0018629750657, 159.1762195201007);
+    glVertex2f(1404.0756890255827, 159.0787275254183);
+    glVertex2f(1403.247007070782, 159.0787275254183);
+    glVertex2f(1402.1745951292755, 159.2249655174419);
+
+    glVertex2f(1400.8097072037215, 159.4686955041479);
+    glVertex2f(1399.2010892914616, 159.8099174855364);
+    glVertex2f(1397.245933718825, 160.1598689365257);
+    glVertex2f(1415.1768705551851, 206.6410986769221);
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(241, 234, 28);
+
+    glVertex2f(1392.6193914373703, 126.581021808021);
+    glVertex2f(1401.8745869730228, 126.8183345140634);
+    glVertex2f(1403.4162543294024, 125.6818820783787);
+    glVertex2f(1403.7546544573945, 124.5990016688041);
+    glVertex2f(1403.4162543294024, 123.583801284828);
+    glVertex2f(1402.6040940222215, 122.5009208752535);
+    glVertex2f(1401.3181735358517, 122.2302007728599);
+    glVertex2f(1392.5810823478832, 122.2507601602716);
+    glVertex2f(1392.6193914373703, 126.581021808021);
+
+    glEnd();
+
+    glBegin(GL_LINES);
+    glColor3ub(0,0,0);
+
+    glVertex2f(1486.6525348548382, 129.2086633522481);
+    glVertex2f(1486.8252786284745, 206.4251301676146);
+
+    glVertex2f(1486.8252786284745, 206.4251301676146);
+    glVertex2f(1505.7159706419352, 205.7897166163279);
+
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(52, 52, 50);
+
+    glVertex2f(1523.1124745323111, 112.5624418865387);
+    glVertex2f(1523.3937115355948, 113.4998985641507);
+    glVertex2f(1523.6749485388784, 114.2029910723597);
+    glVertex2f(1524.0968040438038, 114.9060835805687);
+    glVertex2f(1524.5655323826097, 115.6560489226583);
+    glVertex2f(1525.1748792230576, 116.2185229292255);
+    glVertex2f(1525.690480395744, 116.7809969357927);
+    glVertex2f(1526.3125810068966, 117.2040086210724);
+    glVertex2f(1577.7003378133325, 117.293115461337);
+    glVertex2f(1578.9625221473716, 117.0082839328178);
+    glVertex2f(1580.1336180720618, 116.6442407256758);
+     glVertex2f(1581.3502582014266, 115.7520379641416);
+    glVertex2f(1582.1613516210032, 114.7787258606498);
+    glVertex2f(1582.2424609629609, 113.562085731285);
+    glVertex2f(1582.2424609629609, 112.183226918005);
+    glVertex2f(1582.6723150302164, 103.758152020036);
+    glVertex2f(1582.4583585669695, 102.5599958258528);
+    glVertex2f(1581.6025327139814, 101.404630924319);
+    glVertex2f(1580.9606633242406, 100.5060137786816);
+    glVertex2f(1580, 100);
+     glVertex2f(1579.3246753557291, 99.5975297073834);
+    glVertex2f(1578.8244222817736, 99.4132259432946);
+    glVertex2f(1578.1661945528847, 99.3079095066723);
+    glVertex2f(1527.0954797599147, 99.3930619899087);
+
+     glVertex2f(1525, 100);
+    glVertex2f(1524.1283577396132, 100.9707668474999);
+    glVertex2f(1523.574828734149, 101.9671190573353);
+    glVertex2f(1523.1320055297776, 102.742059664985);
+
+     glVertex2f(1522.7998881264994, 103.959823477006);
+    glVertex2f(1522.63382942486, 105.3436459906663);
+    glVertex2f(1523.1124745323111, 112.5624418865387);
+
+    glEnd();
+
+     glBegin(GL_LINES);
+    glColor3ub(115, 115, 109);
+
+    glVertex2f(1534.4897018972124, 99.1432773227808);
+    glVertex2f(1534.1443402051266, 117.5337874263493);
+
+    glVertex2f(1552.0168077705698, 99.4886390148666);
+    glVertex2f(1551.5851056554625, 117.7928086954136);
+
+     glVertex2f(1569.338480351273, 99.7081349053607);
+    glVertex2f(1569.4619634772212, 117.3662219159706);
+
+    glEnd();
+
+     glBegin(GL_POLYGON);
+    glColor3ub(0,0,0);
+
+    glVertex2f(1468.5303467639903, 148.1948863767132);
+    glVertex2f(1481.9959230097734, 148.1948863767132);
+    glVertex2f(1481.6368409765525, 153.2220348418047);
+    glVertex2f(1468.1712647307693, 152.6834117919735);
+    glVertex2f(1468.5303467639903, 148.1948863767132);
+
+    glEnd();
+
+    s3_cargo_design(0,0,0);
+    s3_cargo_design(17,0,0);
+    s3_cargo_design(34,0,0);
+    s3_cargo_design(51,0,0);
+    s3_cargo_design(68,0,0);
+    s3_cargo_design(85,0,0);
+    s3_cargo_design(102,0,0);
+    s3_cargo_design(119, 0, 0);
+    s3_cargo_design(136, 0, 0);
+    s3_cargo_design(153, 0, 0);
+    s3_cargo_design(170, 0, 0);
+    s3_cargo_design(187, 0, 0);
+    s3_cargo_design(204, 0, 0);
+    s3_cargo_design(221, 0, 0);
+    s3_cargo_design(238, 0, 0);
+    s3_cargo_design(255, 0, 0);
+    s3_cargo_design(272, 0, 0);
+    s3_cargo_design(289, 0, 0);
+    s3_cargo_design(306, 0, 0);
+    s3_cargo_design(323, 0, 0);
+
+    glPopMatrix();
+}
+
+void s3_updatecargo(int value) //F18.2 //AF18.2
+{
+    s3_cargoPosition3 += s3_cargoSpeed3;
+    if ( s3_cargoPosition3 < -1900.0f) {
+         s3_cargoPosition3 = 1900.0f; // Reset boat position when it exits the screen
+    }
+    glutPostRedisplay();
+    glutTimerFunc(16, s3_updatecargo, 0);
+
+}
+
+void s3_cargo_design(float a, float b, float c) //F18.3 //AF18.3
+{
+    glPushMatrix();
+    glTranslatef(a,b,c);
+
+    glBegin(GL_POLYGON);
+    glColor3ub(84, 124, 144);
+    glVertex2f(1526.1819928254556, 132.465352720328);
+    glVertex2f(1539.5511814570696, 132.3318714310318);
+    glVertex2f(1539.5511814570696, 239.5467277508209);
+    glVertex2f(1526.210253846322, 239.630458631985);
+    glVertex2f(1526.1819928254556, 132.465352720328);
+
+    glEnd();
+
+    glBegin(GL_POLYGON);
+    glColor3ub(29, 111, 150);
+    glVertex2f(1530, 135);
+    glVertex2f(1536.2796369555647, 134.9557017994453);
+    glVertex2f(1536.3954588235447, 235.5194732375784);
+    glVertex2f(1529.8612879839807, 235.5194732375784);
+    glVertex2f(1530, 135);
+
+    glEnd();
+
+    glPopMatrix();
+
+}
+
 void s3_windowline(float a,float b,float c)//F17.2 //AF17.2
 {
     glPushMatrix();
@@ -8243,9 +8747,735 @@ void s3_windowline(float a,float b,float c)//F17.2 //AF17.2
     glVertex2f(334, 186);
     glVertex2f(334, 230);
     glVertex2f(330, 230);
+
+
     glEnd();
     glPopMatrix();
+
 }
+
+void s3_car1wheels(float x,float y,float z) //19.3 //AF19.3
+{
+glPushMatrix();
+glTranslatef(x,y,z);
+
+glBegin(GL_POLYGON);      //PICKUPWHEELS
+	for(int i=0;i<200;i++)
+        {
+            glColor3ub(56, 59, 61);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=32.35;
+            float cx = r * cos(A);
+            float cy = r * sin(A);
+            glVertex2f(cx + 1478.6931, cy + 80.2590);
+            glVertex2f(x+1478.6931354112655,y+80.2590875832457);
+        }
+
+glEnd();
+
+glBegin(GL_POLYGON);      //PICKUPWHEELS
+	for(int i=0;i<200;i++)
+        {
+            glColor3ub(215,223,193);
+            float local_pi=3.1416;
+            float A=(i*2*local_pi)/200;
+            float r=21.43;
+            float x = r * cos(A);
+            float y = r * sin(A);
+            glVertex2f(x+1478.6931354112655,y+80.2590875832457);
+        }
+
+glEnd();
+
+glPopMatrix();
+}
+
+//Car
+void s3_car7777777() //F17.3 //AF17.3
+{
+    if(!s3_fogOn)
+    {
+
+    glPushMatrix();
+    glScalef(0.7f, 0.7f, 1.0f);
+    glTranslatef(s3_car2_move,-50,0);
+
+    glTranslatef(0, 55, 0);
+    glTranslatef(1000, 0, 0);
+    glScalef(-1, 1, 1);
+    glTranslatef(-500, 0, 0);
+
+    glBegin(GL_POLYGON);     //carbody
+    glColor3ub(62, 74, 76);
+        glVertex2f(1445.3914501733782, 68.2694392845542);
+        glVertex2f(1417.8347698810774, 68.6233942201061);
+        glVertex2f(1412.5848265311313, 68.9172722026063);
+        glVertex2f(1407.5287533023597, 70.7476562692573);
+
+        glVertex2f(1404, 74);
+        glVertex2f(1401.4815281513606, 77.1782374353524);
+        glVertex2f(1399.0765104056989, 80.3284719472784);
+        glVertex2f(1397.135542428811, 83.2077912637028);
+        glVertex2f(1395.4248936800652, 86.9401158064242);
+        glVertex2f(1394.57284243499, 89.1202643590344);
+        glVertex2f(1394.3063251723167, 91.7528308634571);
+        glVertex2f(1394.1753733798755, 95.5993247188406);
+
+        glVertex2f(1394.3605267467328, 99.8505046212322);
+        glVertex2f(1395.3894466352883, 103.8975895162202);
+        glVertex2f(1397.4909277367262, 108.6098400246408);
+        glVertex2f(1399.544320048372, 113.4489827551592);
+        glVertex2f(1403.0627876823619, 119.8216498046152);
+        glVertex2f(1407.8025325521214, 126.1026792285339);
+        glVertex2f(1412.7273184863648, 131.3792355866571);
+
+        glVertex2f(1420.231754195688, 135.4832238651974);
+        glVertex2f(1429.846812448258, 138.531900872113);
+        glVertex2f(1439.968795646134, 141.291273842492);
+        glVertex2f(1449.9807616397675, 143.218293283439);
+        glVertex2f(1459.4897344309513, 144.2988583733473);
+        glVertex2f(1471.8773448160798, 146.0344145199286);
+        glVertex2f(1486.3958051696413, 146.5680450621549);
+
+        glVertex2f(1498.8773107433544, 147.2870340296344);
+        glVertex2f(1502.883304948859, 148.6145071443052);
+        glVertex2f(1532.318165735683, 163.7917417584851);
+        glVertex2f(1559.4790431030087, 177.070362371119);
+        glVertex2f(1564.0732027144431, 180.8724254978272);
+        glVertex2f(1568.3505237319857, 182.9318763581275);
+        glVertex2f(1574.5771546949857, 185.3093168880597);
+
+        glVertex2f(1582.9689798153718, 186.8585769102864);
+        glVertex2f(1661.0775059358884, 187.1167869139908);
+        glVertex2f(1675.5525210180344, 184.8647460558638);
+        glVertex2f(1690, 180);
+        glVertex2f(1697.2701263961007, 173.57674175902);
+        glVertex2f(1749.2432643645523, 147.6555269619759);
+        glVertex2f(1755.8351739670582, 152.1211742596365);
+
+        glVertex2f(1782.5729083578212, 152.2029942764171);
+        glVertex2f(1788.51523598853, 149.3968951174685);
+        glVertex2f(1792.146658429519, 146.2606666457024);
+        glVertex2f(1794.4575636192392, 141.9689855790752);
+        glVertex2f(1793.7973049936047, 136.6869165739955);
+        glVertex2f(1794.127434306422, 132.560300163777);
+        glVertex2f(1792.8069170551532, 116.3839638357204);
+
+        glVertex2f(1795.3251842333177, 111.5987988449264);
+        glVertex2f(1797.2898412806421, 105.5537002377684);
+        glVertex2f(1798.4988610020725, 98.6018368395367);
+        glVertex2f(1798.196606071715, 91.6499734413049);
+        glVertex2f(1797.3714042762872, 84.1274081644645);
+        glVertex2f(1793.1215589523954, 77.044332624638);
+
+        glVertex2f(1787.7384215421325, 74.6360869410969);
+        glVertex2f(1777.3507011244442, 71.2476085707634);
+        glVertex2f(1765.7553343992636, 69.0598035282744);
+        glVertex2f(1750.2219185976066, 68.2694392845542);
+        glVertex2f(1445.3914501733782, 68.2694392845542);
+        glEnd();
+
+
+        glBegin(GL_POLYGON);     //car1window
+        glColor3ub(1,1,1);
+            glVertex2f(1498.8773107433544, 147.2870340296344);
+            glVertex2f(1499.6518848551293, 144.1870506571307);
+            glVertex2f(1502.5451355171451, 142.0314249301202);
+            glVertex2f(1511.089669110188, 140.322557292427);
+            glVertex2f(1520, 140);
+            glVertex2f(1574.466435014054, 173.3993479651365);
+            glVertex2f(1567.8791907763243, 176.0862502200024);
+            glVertex2f(1559.4790431030087, 177.070362371119);
+            glVertex2f(1532.318165735683, 163.7917417584851);
+            glVertex2f(1502.883304948859, 148.6145071443052);
+        glEnd();
+
+
+        glBegin(GL_POLYGON);     //car1window
+        glColor3ub(71, 79, 83);
+            glVertex2f(1502.883304948859, 148.6145071443052);
+            glVertex2f(1501.5288554246495, 147.4286306316465);
+            glVertex2f(1500.5011668760699, 146.0155654949025);
+            glVertex2f(1502.6060801592628, 144.568437612706);
+            glVertex2f(1506.3554569449502, 143.1870882706093);
+            glVertex2f(1510.1371093465286, 142.552056656911);
+            glVertex2f(1516.6209930098469, 142.2214253229734);
+            glVertex2f(1520.2620272609333, 142.0133662229111);
+            glVertex2f(1570.2352295596447, 173.1837594400908);
+            glVertex2f(1556.0078707457812, 175.0145864297436);
+            glVertex2f(1532.318165735683, 163.7917417584851);
+        glEnd();
+
+
+        glBegin(GL_POLYGON);     //car1window
+        glColor3ub(1,1,1);
+            glVertex2f(1524.1483347907554, 133.994360190737);
+            glVertex2f(1535.4110606622778, 143.2772036416665);
+            glVertex2f(1547.689697981596, 150.9513519662475);
+            glVertex2f(1560, 160);
+
+            glVertex2f(1569.2791803415869, 164.3031251611475);
+            glVertex2f(1581.8339033668685, 169.6388824468972);
+            glVertex2f(1595.6440986946784, 173.2483653166691);
+            glVertex2f(1602.7978916125548, 174.3440730354614);
+            glVertex2f(1656.9707398075304, 174.5248232454774);
+            glVertex2f(1669.4081774477581, 172.1557875044794);
+            glVertex2f(1682.4378740232348, 167.6151356675665);
+
+            glVertex2f(1693.4933741478817, 162.4822248954042);
+            glVertex2f(1704.5488742725286, 155.7699569625765);
+            glVertex2f(1708.1595958205676, 151.0768028803541);
+            glVertex2f(1702.5592961417688, 133.994360190737);
+        glEnd();
+
+
+        glBegin(GL_POLYGON);     //car1window
+        glColor3ub(71, 79, 83);
+            glVertex2f(1529.118748398073, 136.2659465428214);
+            glVertex2f(1536.1150746958594, 141.7566021428575);
+            glVertex2f(1548.6417152247784, 149.8192961769936);
+            glVertex2f(1561.4319036445743, 157.9414627780736);
+
+            glVertex2f(1570.1899305015477, 162.738660496958);
+            glVertex2f(1582.8322230975498, 167.0752625710467);
+            glVertex2f(1588.9156372093396, 168.5791526531986);
+            glVertex2f(1617.1455110206016, 168.5811748936898);
+            glVertex2f(1617.1455110206016, 136.2659465428214);
+        glEnd();
+
+        glBegin(GL_POLYGON);     //car1window
+        glColor3ub(71, 79, 83);
+            glVertex2f(1623.5754616901531, 136.2659465428214);
+            glVertex2f(1623.5754616901531, 168.5791526531986);
+            glVertex2f(1665.1643591615732, 168.5791526531986);
+            glVertex2f(1665.1643591615732, 136.2659465428214);
+        glEnd();
+
+        glBegin(GL_POLYGON);     //car1window
+        glColor3ub(71, 79, 83);
+            glVertex2f(1671.1860706412433, 168.5791526531986);
+            glVertex2f(1680.1631308221351, 164.3727953642939);
+            glVertex2f(1688.9166527416528, 159.6977028434082);
+            glVertex2f(1696.0796547827226, 155.4957621912506);
+
+            glVertex2f(1702.7011529347023, 150.7553714688049);
+            glVertex2f(1700.1151217748984, 136.2659465428214);
+            glVertex2f(1671.1860706412433, 136.2659465428214);
+        glEnd();
+
+        glBegin(GL_POLYGON);     //car1window
+        glColor3ub(71, 79, 83);
+            glVertex2f(1690, 180);
+            glVertex2f(1710.7855424140707, 172.1947626717054);
+            glVertex2f(1755.8351739670582, 152.1211742596365);
+            glVertex2f(1749.2432643645523, 147.6555269619759);
+            glVertex2f(1697.2701263961007, 173.57674175902);
+            glVertex2f(1690, 180);
+        glEnd();
+
+        glBegin(GL_POLYGON);    //lights
+        glColor3ub(246, 241, 233);
+            glVertex2f(1397.4909277367262, 108.6098400246408);
+            glVertex2f(1399.544320048372, 113.4489827551592);
+            glVertex2f(1403.0627876823619, 119.8216498046152);
+            glVertex2f(1409.0700478732963, 119.3096427225466);
+
+            glVertex2f(1408.042232157768, 111.7551972134043);
+            glVertex2f(1403.57123379522, 106.2049923495446);
+            glVertex2f(1399.716924861989, 106.7702909930859);
+        glEnd();
+
+        glBegin(GL_POLYGON);    //lights
+        glColor3ub(246, 241, 233);
+            glVertex2f(1409.0700478732963, 119.3096427225466);
+            glVertex2f(1415.3855076255454, 121.4067857224794);
+            glVertex2f(1425.5962390394982, 122.4070792806691);
+            glVertex2f(1447.5622578880725, 123.0784816663039);
+
+            glVertex2f(1448.6530649384088, 119.6969798102579);
+            glVertex2f(1447.2350157729718, 115.9882358391107);
+
+            glVertex2f(1443.4171910967955, 113.6975410334022);
+            glVertex2f(1437.6359137300144, 111.6250076377611);
+            glVertex2f(1431.8889935900922, 111.0033055295769);
+            glVertex2f(1408.042232157768, 111.7551972134043);
+        glEnd();
+
+        glBegin(GL_POLYGON);    //lights
+        glColor3ub(246, 33, 4);
+            glVertex2f(1769.9933727601763, 130.6568686206931);
+            glVertex2f(1776.7801484960298, 116.0168238190482);
+            glVertex2f(1792.983752010349, 115.636075046198);
+            glVertex2f(1794.127434306422, 132.560300163777);
+        glEnd();
+
+        glBegin(GL_POLYGON);
+        glColor3ub(0,0,0);
+            glVertex2f(1592.4750086040583, 125.0013707315354);
+            glVertex2f(1606.6307709094756, 125.0013707315354);
+            glVertex2f(1609.3675516218561, 123.3026792548834);
+            glVertex2f(1608.5182058835312,118.9615788145503);
+
+            glVertex2f(1593.135610844978, 118.9615788145503);
+            glVertex2f(1591.2481758709223, 122.0758465217458);
+        glEnd();
+
+        glBegin(GL_POLYGON);
+        glColor3ub(0,0,0);
+            glVertex2f(1676.1522173517546, 118.9615788145503);
+            glVertex2f(1691.732813267159, 118.9615788145503);
+            glVertex2f(1694.167281378941, 124.0776407984034);
+            glVertex2f(1691.61108986157, 125.0013707315354);
+
+            glVertex2f(1676.5173875685218, 125.0013707315354);
+            glVertex2f(1674.204642862329, 124.0776407984034);
+            glVertex2f(1676.1522173517546, 118.9615788145503);
+        glEnd();
+
+        glLineWidth(1);
+
+        glBegin(GL_LINES);
+        glColor3ub(147,171,139);
+            glVertex2f(1524.803558586959, 131.5142331552398);
+            glVertex2f(1525.4458107735977, 73.6250267323157);
+
+            glVertex2f(1525.4458107735977, 73.6250267323157);
+            glVertex2f(1667.24603273276, 73.6250267323157);
+
+            glVertex2f(1667.24603273276, 73.6250267323157);
+            glVertex2f(1707.582886131696, 131.5142331552398);
+
+            glVertex2f(1615.1843923056524, 131.5142331552398);
+            glVertex2f(1615.1843923056524, 73.6250267323157);
+        glEnd();
+
+        s3_car1wheels(0,0,0);
+        s3_car1wheels(237.14,0,0);
+
+        glPopMatrix();
+    }
+
+}
+
+void s3_updateCar777(int value) //17.1
+{
+    s3_car2_move += s3_car2_speed;
+
+    // Reset position if car moves out of screen (adjust limit based on your scene width)
+    if (s3_car2_move > 3000) {
+        s3_car2_move = -500; // Reset from left side
+    }
+
+    glutPostRedisplay(); // Request redraw
+    glutTimerFunc(16, s3_updateCar777, 0); // ~60 FPS (1000ms / 60 = ~16ms)
+}
+
+void s3_drawFog()
+{
+    if (!s3_fogOn) return;
+
+    glColor4f(0.90f, 0.92f, 0.95f, s3_fogDensity * 0.75f);
+    glBegin(GL_QUADS);
+        glVertex2f(0,0);
+        glVertex2f(1900,0);
+        glVertex2f(1900,1000);
+        glVertex2f(0,1000);
+    glEnd();
+
+    float gndAlpha = s3_fogDensity * 0.15f;
+    glColor4f(0.93f, 0.94f, 0.97f, gndAlpha);
+    glBegin(GL_QUADS);
+        glVertex2f(0,0);
+        glVertex2f(1900,0);
+        glVertex2f(1900,280);
+        glVertex2f(0,280);
+    glEnd();
+
+    float riverAlpha = s3_fogDensity * 0.73f;
+    glColor4f(0.88f, 0.90f, 0.94f, riverAlpha);
+    glBegin(GL_QUADS);
+        glVertex2f(0,280);
+        glVertex2f(1900,280);
+        glVertex2f(1900,650);
+        glVertex2f(0,650);
+    glEnd();
+
+    float skyAlpha = s3_fogDensity * 1.25f;
+    glColor4f(0.88f, 0.90f, 0.94f, skyAlpha);
+    glBegin(GL_QUADS);
+        glVertex2f(0,650);
+        glVertex2f(1900,650);
+        glVertex2f(1900,1000);
+        glVertex2f(0,1000);
+    glEnd();
+}
+
+// ============================================================
+// SCENARIO 3 DISPLAY FUNCTION
+// ============================================================
+void displayScenario3()
+{
+    glClearColor(0.5f, 0.8f, 1.0f, 1.0f);  // Sky blue background (same as original s3_init)
+    glClear(GL_COLOR_BUFFER_BIT);
+    glViewport(0, 0, winWidth, winHeight);
+
+    // Enable alpha blending for fog overlay
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0, 1900, 0, 1000);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    // SKY (top layer background)
+    s3_sky();
+
+    s3_Cloud2(s3_cloud2, 40, 0);
+
+    // BACK MOUNTAINS
+    s3_backgroundmountain();
+
+    // Birds
+    for(int i = 0; i < 4; i++)
+    {
+        s3_drawBird(s3_birdX[i], s3_birdY[i]);
+    }
+
+    // Boat
+    s3_boat27();
+
+    // FRONT MOUNTAINS
+    s3_Mountain();
+
+    s3_sun();
+
+    // CLOUDS (animated)
+    s3_Cloud1(s3_cloud1, 0, 0);
+
+    // LAND + RIVER
+    s3_Land();
+    s3_Land2();
+
+    // BRIDGE + STRUCTURE
+    s3_Bridge();
+    s3_bridge_structure(0,0,0);
+    s3_pilar_Shadow();
+
+    // TREES
+    s3_tree3(0,0,0);
+    s3_tree3(-30,0,0);
+    s3_tree3(60,0,0);
+    s3_tree3(60,25,0);
+    s3_tree3(120,0,0);
+    s3_tree3(120,30,0);
+    s3_tree3(180,0,0);
+    s3_tree3(180,20,0);
+    s3_tree3(240,0,0);
+    s3_tree3(300,0,0);
+    s3_tree3(360,0,0);
+    s3_tree3(420,0,0);
+    s3_tree3(480,0,0);
+    s3_tree3(540,0,0);
+    s3_tree3(600,0,0);
+    s3_tree3(660,0,0);
+    s3_tree3(720,0,0);
+    s3_tree3(780,0,0);
+    s3_tree3(840,0,0);
+    s3_tree3(900,0,0);
+    s3_tree3(960,0,0);
+    s3_tree3(1020,0,0);
+    s3_tree3(1080,0,0);
+    s3_tree3(1120,0,0);
+
+    s3_tree3detailing(0,0,0);
+    s3_tree3detailing(3,-3,0);
+    s3_tree3detailing(6,-6,0);
+    s3_tree3detailing(50,0,0);
+    s3_tree3detailing(50,-3,0);
+    s3_tree3detailing(50,-6,0);
+    s3_tree3detailing(50,-9,0);
+    s3_tree3detailing(50,-12,0);
+    s3_tree3detailing(100,0,0);
+    s3_tree3detailing(100,-3,0);
+    s3_tree3detailing(100,-6,0);
+    s3_tree3detailing(150,0,0);
+    s3_tree3detailing(150,-3,0);
+    s3_tree3detailing(200,0,0);
+    s3_tree3detailing(200,-3,0);
+    s3_tree3detailing(200,-6,0);
+    s3_tree3detailing(250,0,0);
+    s3_tree3detailing(250,-3,0);
+    s3_tree3detailing(250,-6,0);
+    s3_tree3detailing(250,-9,0);
+    s3_tree3detailing(300,0,0);
+    s3_tree3detailing(300,-3,0);
+    s3_tree3detailing(300,-6,0);
+    s3_tree3detailing(350,0,0);
+    s3_tree3detailing(350,-3,0);
+    s3_tree3detailing(350,-6,0);
+    s3_tree3detailing(400,0,0);
+    s3_tree3detailing(400,-3,0);
+    s3_tree3detailing(400,-6,0);
+    s3_tree3detailing(400,-9,0);
+    s3_tree3detailing(400,3,0);
+    s3_tree3detailing(450,0,0);
+    s3_tree3detailing(450,-3,0);
+    s3_tree3detailing(450,-6,0);
+    s3_tree3detailing(500,0,0);
+    s3_tree3detailing(500,-3,0);
+    s3_tree3detailing(500,-6,0);
+    s3_tree3detailing(500,-9,0);
+    s3_tree3detailing(500,-12,0);
+    s3_tree3detailing(550,0,0);
+    s3_tree3detailing(550,3,0);
+    s3_tree3detailing(550,-3,0);
+    s3_tree3detailing(550,-6,0);
+    s3_tree3detailing(550,-9,0);
+    s3_tree3detailing(550,-12,0);
+    s3_tree3detailing(550,-15,0);
+    s3_tree3detailing(600,0,0);
+    s3_tree3detailing(600,-3,0);
+    s3_tree3detailing(600,-6,0);
+    s3_tree3detailing(650,0,0);
+    s3_tree3detailing(650,-3,0);
+    s3_tree3detailing(650,-6,0);
+    s3_tree3detailing(700,0,0);
+    s3_tree3detailing(700,-3,0);
+    s3_tree3detailing(700,-9,0);
+    s3_tree3detailing(750,0,0);
+    s3_tree3detailing(750,-3,0);
+    s3_tree3detailing(750,-6,0);
+    s3_tree3detailing(800,0,0);
+    s3_tree3detailing(800,-3,0);
+    s3_tree3detailing(800,-6,0);
+    s3_tree3detailing(800,-9,0);
+    s3_tree3detailing(850,0,0);
+    s3_tree3detailing(850,-3,0);
+    s3_tree3detailing(850,-6,0);
+    s3_tree3detailing(850,-9,0);
+    s3_tree3detailing(850,-12,0);
+    s3_tree3detailing(900,0,0);
+    s3_tree3detailing(900,-3,0);
+    s3_tree3detailing(900,-6,0);
+    s3_tree3detailing(900,-9,0);
+    s3_tree3detailing(950,0,0);
+    s3_tree3detailing(950,-3,0);
+    s3_tree3detailing(950,-6,0);
+    s3_tree3detailing(1000,0,0);
+    s3_tree3detailing(1000,-3,0);
+    s3_tree3detailing(1000,-6,0);
+    s3_tree3detailing(1000,-9,0);
+    s3_tree3detailing(1050,0,0);
+    s3_tree3detailing(1050,-3,0);
+    s3_tree3detailing(1050,-6,0);
+    s3_tree3detailing(1050,-9,0);
+    s3_tree3detailing(1050,-12,0);
+    s3_tree3detailing(1100,0,0);
+    s3_tree3detailing(1100,-3,0);
+    s3_tree3detailing(1100,-6,0);
+    s3_tree3detailing(1150,0,0);
+    s3_tree3detailing(1150,3,0);
+    s3_tree3detailing(1150,-3,0);
+    s3_tree3detailing(1200,0,0);
+    s3_tree3detailing(1250,0,0);
+
+    s3_Trees(0,0,0);
+    s3_Trees(50,0,0);
+    s3_Trees(-50,0,0);
+    s3_Trees(-100,0,0);
+    s3_Trees(-200,0,0);
+    s3_Trees(-200,-100,0);
+    s3_Trees(200,20,0);
+    s3_Trees(-300,0,0);
+    s3_Trees(-300,100,0);
+    s3_Trees(-300,150,0);
+    s3_Trees(-150,150,0);
+    s3_Trees(-150,180,0);
+    s3_Trees(-150,210,0);
+    s3_Trees(-150,260,0);
+    s3_Trees(-300,300,0);
+    s3_Trees(-250,370,0);
+
+    s3_tree2(0,0,0,1,1,1);
+    s3_tree2(30,-240,0,1,1,1);
+    s3_tree2(200,-200,0,1,1,1);
+    s3_tree2(350,-200,0,1,1,1);
+    s3_tree2(320,-100,0,1,1,1);
+    s3_tree2(150,300,0,0.7,0.7,1);
+    s3_tree2(200,300,0,0.7,0.7,1);
+    s3_tree2(250,400,0,0.6,0.6,1);
+    s3_tree2(300,500,0,0.5,0.5,1);
+    s3_tree2(250,250,0,0.7,0.7,1);
+    s3_tree2(320,250,0,0.7,0.7,1);
+    s3_tree2(250,200,0,0.7,0.7,1);
+    s3_tree2(350,200,0,0.7,0.7,1);
+
+    s3_pilar_Shadow();
+    s3_river();
+
+    s3_Land2();
+
+    // LEFT TREES
+    s3_Left_tree(0,100,0);
+    s3_Left_tree(100,120,0);
+    s3_Left_tree(100,200,0);
+    s3_Left_tree(100,280,0);
+    s3_Left_tree(-1700,30,0);
+
+    s3_Bridge();
+    s3_bridge_structure(0,0,0);
+    s3_bridge_structure(640,0,0);
+    s3_bridge_structure(1280,0,0);
+
+    s3_BackFlower(0,400,0);
+    s3_BackFlower(100,500,0);
+    s3_BackFlower(-70,480,0);
+    s3_BackFlower(250,280,0);
+    s3_BackFlower(280,290,0);
+    s3_BackFlower(20,250,0);
+    s3_BackFlower(210,600,0);
+
+    s3_Train();
+
+    s3_left_tree2(-1100,-110,0);
+    s3_left_tree2(-1300,-100,0);
+    s3_left_tree2(-1200,-105,0);
+    s3_left_tree2(150,-90,0);
+    s3_left_tree2(200,-90,0);
+    s3_left_tree2(300,-100,0);
+    s3_left_tree2(400,-110,0);
+    s3_left_tree2(480,-110,0);
+    s3_left_tree2(50,-105,0);
+
+    s3_road();
+    s3_road_piller(0,0,0);
+    s3_road_piller(25,0,0);
+    s3_road_piller(50,0,0);
+    s3_road_piller(75,0,0);
+    s3_road_piller(100,0,0);
+    s3_road_piller(125,0,0);
+    s3_road_piller(150,0,0);
+    s3_road_piller(175,0,0);
+    s3_road_piller(200,0,0);
+    s3_road_piller(225,0,0);
+    s3_road_piller(250,0,0);
+    s3_road_piller(275,0,0);
+    s3_road_piller(300,0,0);
+    s3_road_piller(325,0,0);
+    s3_road_piller(350,0,0);
+    s3_road_piller(375,0,0);
+    s3_road_piller(400,0,0);
+    s3_road_piller(425,0,0);
+    s3_road_piller(450,0,0);
+    s3_road_piller(475,0,0);
+    s3_road_piller(500,0,0);
+    s3_road_piller(525,0,0);
+    s3_road_piller(550,0,0);
+    s3_road_piller(575,0,0);
+    s3_road_piller(600,0,0);
+    s3_road_piller(625,0,0);
+    s3_road_piller(650,0,0);
+    s3_road_piller(675,0,0);
+    s3_road_piller(700,0,0);
+    s3_road_piller(725,0,0);
+    s3_road_piller(750,0,0);
+    s3_road_piller(775,0,0);
+    s3_road_piller(800,0,0);
+    s3_road_piller(825,0,0);
+    s3_road_piller(850,0,0);
+    s3_road_piller(875,0,0);
+    s3_road_piller(900,0,0);
+    s3_road_piller(925,0,0);
+    s3_road_piller(950,0,0);
+    s3_road_piller(975,0,0);
+    s3_road_piller(1000,0,0);
+    s3_road_piller(1025,0,0);
+    s3_road_piller(1050,0,0);
+    s3_road_piller(1075,0,0);
+    s3_road_piller(1100,0,0);
+    s3_road_piller(1125,0,0);
+    s3_road_piller(1150,0,0);
+    s3_road_piller(1175,0,0);
+    s3_road_piller(1200,0,0);
+    s3_road_piller(1225,0,0);
+    s3_road_piller(1250,0,0);
+    s3_road_piller(1275,0,0);
+    s3_road_piller(1300,0,0);
+    s3_road_piller(1325,0,0);
+    s3_road_piller(1350,0,0);
+    s3_road_piller(1375,0,0);
+    s3_road_piller(1400,0,0);
+    s3_road_piller(1425,0,0);
+    s3_road_piller(1450,0,0);
+    s3_road_piller(1475,0,0);
+    s3_road_piller(1500,0,0);
+    s3_road_piller(1525,0,0);
+    s3_road_piller(1550,0,0);
+    s3_road_piller(1575,0,0);
+    s3_road_piller(1600,0,0);
+    s3_road_piller(1625,0,0);
+    s3_road_piller(1650,0,0);
+    s3_road_piller(1675,0,0);
+    s3_road_piller(1700,0,0);
+    s3_road_piller(1725,0,0);
+    s3_road_piller(1750,0,0);
+    s3_road_piller(1775,0,0);
+    s3_road_piller(1800,0,0);
+    s3_road_piller(1825,0,0);
+    s3_road_piller(1850,0,0);
+    s3_road_piller(1875,0,0);
+    s3_road_piller(1900,0,0);
+
+    s3_road_piller2(0,0,0);
+    s3_road_piller2(100,0,0);
+    s3_road_piller2(200,0,0);
+    s3_road_piller2(300,0,0);
+    s3_road_piller2(400,0,0);
+    s3_road_piller2(500,0,0);
+    s3_road_piller2(600,0,0);
+    s3_road_piller2(700,0,0);
+    s3_road_piller2(800,0,0);
+    s3_road_piller2(900,0,0);
+    s3_road_piller2(1000,0,0);
+    s3_road_piller2(1100,0,0);
+    s3_road_piller2(1200,0,0);
+    s3_road_piller2(1300,0,0);
+    s3_road_piller2(1400,0,0);
+    s3_road_piller2(1500,0,0);
+    s3_road_piller2(1600,0,0);
+    s3_road_piller2(1700,0,0);
+    s3_road_piller2(1800,0,0);
+    s3_road_piller2(1880,0,0);
+
+    s3_Left_tree(-1600,0,0);
+    s3_Left_tree(0,0,0);
+
+    glColor3ub(180, 0, 0);
+    s3_Flower(0,0,0);
+    s3_Flower(-70,-20,0);
+    s3_Flower(-130,10,0);
+
+    s3_RightFlower(1700,110,0);
+    s3_RightFlower(1600,80,0);
+    s3_RightFlower(1570,75,0);
+    s3_RightFlower(1585,60,0);
+    s3_RightFlower(1530,15,0);
+
+    s3_bus7();
+    s3_cargo_Truck(s3_cargoPosition3, 20, 0);
+    s3_car7777777();
+
+    // FOG OVERLAY (drawn last so it covers everything)
+    s3_drawFog();
+
+    glutSwapBuffers();
+    glFlush();
+}
+
+
 
 
 
