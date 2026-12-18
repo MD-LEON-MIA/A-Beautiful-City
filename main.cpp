@@ -2,16 +2,25 @@
 #include <stdio.h>
 #include <math.h>
 #include <cstdlib>
-#include <windows.h>
-#include <GL/glut.h>
+#define GL_SILENCE_DEPRECATION
+
+#ifdef __APPLE__
+  #include <GLUT/glut.h>
+#else
+  #ifdef _WIN32
+    #include <windows.h>
+  #endif
+  #include <GL/glut.h>
+#endif
 
 using namespace std;
 
+
 const int totalDrops =1000;
 float busPosition = -100.0;
-float speed =0.8;
+float speed =2.6;
 float busPosition2=-200;
-float speed2 = 0.90;        // Scenario 1: bus2 (blue) individual speed
+float speed2 = 2.1;        // Scenario 1: bus2 (blue) individual speed
 bool  bus1On = true;        // Scenario 1: red bus on/off
 bool  bus2On = true;        // Scenario 1: blue bus on/off
 float sunPosX = 400.0f;
@@ -19,7 +28,7 @@ float sunPosY = 400.0f;
 float speedY = 0.8f;
 float cloudposition = -300;
 float cloudpositiony = 0;
-float cloudSpeed =1.2;
+float cloudSpeed =1.0;
 static float angle =0.0f;
 float dropX[totalDrops], dropY[totalDrops];
 
@@ -30,7 +39,7 @@ float dropX[totalDrops], dropY[totalDrops];
 // Flock A: 5 ti kore birds jabe
 float sc1_AX[5]  = { -300, -330, -310, -355, -340 };
 float sc1_AY[5]  = {  680,  695,  668,  685,  702  };
-float sc1_ASpd   = 1.55f;
+float sc1_ASpd   = 2.55f;
 float sc1_AWing[5] = {0, 0.8f, 1.6f, 2.4f, 3.2f};
 bool  sc1_AWait  = false;
 int   sc1_ATimer = 0;
@@ -3776,8 +3785,6 @@ void updateTime(int value) {
 
 
 
-<<<<<<< HEAD
-=======
 // ============================================================
 //     SCENARIO 2: RIVER CITY SCENE
 // ============================================================
@@ -8225,72 +8232,204 @@ void s3_bus7() //F16.2 /AF16.2
 }
 
 
+// s3_bus7 e use hoy, ager file e define chhilo na (link error dito)
+void s3_windowline(float a,float b,float c)//F17.2 //AF17.2
+{
+    glPushMatrix();
+    glTranslatef(a,b,c);
+    glColor3ub(37, 36, 28);
+    glBegin(GL_QUADS);
+    glVertex2f(330, 186);
+    glVertex2f(334, 186);
+    glVertex2f(334, 230);
+    glVertex2f(330, 230);
+    glEnd();
+    glPopMatrix();
+}
 
->>>>>>> pr-1
 
-void display() {
-    glClear(GL_COLOR_BUFFER_BIT);
-    background1();
-    sun();
-    cloud();
-    cloud2();
-    road();
-   // drawBezierBridge();
-    firstBuilding();
-    secondBuilding();
-    thirdBuilding();
-    forthBuilding();
-    tower(angle);
-    foodCourt();
-    triangleTree();
-    triangleTree1();
-    triangleTree2();
-    triangleTree3();
-    triangleTree4();
-    triangleTree5();
-    triangleTree6();
-    sunCoverCloud();
-    bus();
-    bus2();
-    tree1(); tree2(); tree3(); tree4(); tree5(); tree6(); tree7();
-    drawRainfall();
-    glFlush();
+
+// ============================================================
+// UNIFIED DISPLAY  (final er moto; ekhane Scenario 1, 1-Rain, 2 ache)
+// ============================================================
+void displayMain()
+{
+    if (currentScenario == 1)
+        displayScenario1();
+    else if (currentScenario == 12)
+        displayScenario1Rain();
+    else if (currentScenario == 2)
+        displayScenario2();
 }
 
 
 
 
-void update(int value) {
-    busPosition += speed * 2;
-    if (busPosition > 720) busPosition = -110;   // dan e shesh hole abar bam theke
+// ============================================================
+// KEYBOARD HANDLER  
+// ============================================================
+void handleKeypress(unsigned char key, int x, int y)
+{
+    // --- Scenario Switch Keys ---
+    if (key == '0') { currentScenario = 1; glutPostRedisplay(); return; }
+    if (key == '9') { currentScenario = 2; glutPostRedisplay(); return; }
 
-    cloudposition += 0.3f;
-    if (cloudposition > 320) cloudposition = -470;
+    // --- Scenario 1 Keys ---
+    if (currentScenario == 1 || currentScenario == 12)
+    {
+        switch (key)
+        {
+        // Red bus (bus1)
+        case 'q': bus1On = !bus1On; break;                       // ON/OFF
+        case 'w': speed += 0.3f; break;                          // speed up
+        case 'e': speed -= 0.3f; if (speed < 0) speed = 0; break; // speed down
 
-    angle += 3.0f;                                // tower er pakha ghorbe
-    if (angle > 360) angle -= 360;
+        // Blue bus (bus2)
+        case 'a': bus2On = !bus2On; break;                       // ON/OFF
+        case 's': speed2 += 0.3f; break;                         // speed up
+        case 'd': speed2 -= 0.3f; if (speed2 < 0) speed2 = 0; break; // speed down
+
+        case 't': currentScenario = 1;  break;                   // day
+        case 'r': currentScenario = 12; break;                   // rain
+        }
+    }
+    // --- Scenario 2 Keys ---
+    else if (currentScenario == 2)
+    {
+        switch (key)
+        {
+        case 'r': hlCar1 = !hlCar1; break;
+        case 'a':
+            if (dirCar1 == -1) speedCar1 += accel;
+            else { speedCar1 -= accel; if (speedCar1 <= 0) { speedCar1 = 0; dirCar1 = -1; } }
+            break;
+        case 'q':
+            if (dirCar1 == 1) speedCar1 += accel;
+            else { speedCar1 -= accel; if (speedCar1 <= 0) { speedCar1 = 0; dirCar1 = 1; } }
+            break;
+        case 'z': speedCar1 = 0; wheelSpeed1 = 0; break;
+        case 'f': hlCar2 = !hlCar2; break;
+        case 'w':
+            if (dirCar2 == 1) speedCar2 += accel;
+            else { speedCar2 -= accel; if (speedCar2 <= 0) { speedCar2 = 0; dirCar2 = 1; } }
+            break;
+        case 's':
+            if (dirCar2 == -1) speedCar2 += accel;
+            else { speedCar2 -= accel; if (speedCar2 <= 0) { speedCar2 = 0; dirCar2 = -1; } }
+            break;
+        case 'x': speedCar2 = 0; wheelSpeed2 = 0; break;
+        case 'e': callStars = -1 * callStars; break;
+        case 'd': callMoon = -1 * callMoon; break;
+        case 'c': moveLeaf = -1 * moveLeaf; break;
+        case 'v': nlRoad = -1 * nlRoad; break;
+        case '1': nlBuilding1 *= -1; break;
+        case '2': nlBuilding2 *= -1; break;
+        case '3': nlBuilding3 *= -1; break;
+        case '4': nlBuilding4 *= -1; break;
+        case '5': nlBuilding5 *= -1; break;
+        case '6': nlBuilding6 *= -1; break;
+        case 'y': nlBackBuilding1 *= -1; break;
+        case 'h': nlBackBuilding2 *= -1; break;
+        case 'n': nlBackBuilding3 *= -1; break;
+        case 'u': nlBackBuilding4 *= -1; break;
+        case 't': moveBoat = moveBoat * -1; break;
+        case 'g': nlBoat = nlBoat * -1; break;
+        case 'b':
+            nightSky = nightSky * -1;
+            if (nightSky == -1) {
+                nlRoad = -1; nlBuilding2 = -1; nlBuilding3 = -1; nlBuilding6 = -1;
+                nlBackBuilding3 = -1; hlCar1 = -1; hlCar2 = -1; nlBoat = -1; ntWindow = -1;
+            } else {
+                nlRoad = 1; callStars = 1;
+                nlBuilding1 = 1; nlBuilding2 = 1; nlBuilding3 = 1;
+                nlBuilding4 = 1; nlBuilding5 = 1; nlBuilding6 = 1; nlBuilding7 = 1;
+                nlBackBuilding1 = 1; nlBackBuilding2 = 1;
+                nlBackBuilding3 = 1; nlBackBuilding4 = 1;
+                hlCar1 = 1; hlCar2 = 1; nlBoat = 1; ntWindow = 1;
+            }
+            break;
+        }
+        if (speedCar1 > maxSpeed) speedCar1 = maxSpeed;
+        if (speedCar2 > maxSpeed) speedCar2 = maxSpeed;
+    }
 
     glutPostRedisplay();
-    glutTimerFunc(16, update, 0);
-
-    busPosition += speed * 2;
-    if (busPosition > 720) busPosition = -110;
-
-    busPosition2 += speed2 * 2;
-    if (busPosition2 > 720) busPosition2 = -110;
-
 }
 
 
-int main(int argc, char** argv) {
+
+// ============================================================
+// MOUSE HANDLER  (final er moto)
+// ============================================================
+void handleMouse(int button, int state, int x, int y)
+{
+    if (currentScenario == 1 || currentScenario == 12)
+    {
+        // click e press + release duibar ashe, tai shudhu press (GLUT_DOWN) e kaj hobe
+        if (state == GLUT_DOWN)
+        {
+            if (button == GLUT_LEFT_BUTTON)  cloudSpeed += 1.1;
+            if (button == GLUT_RIGHT_BUTTON) cloudSpeed -= 1.1;
+            if (cloudSpeed < 0.1) cloudSpeed = 0.1;
+            if (cloudSpeed > 10.0) cloudSpeed = 10.0;
+        }
+    }
+    else if (currentScenario == 2)
+    {
+        if (state == GLUT_DOWN) {
+            if (button == GLUT_LEFT_BUTTON)       moveClouds = 1;
+            else if (button == GLUT_RIGHT_BUTTON) { moveClouds = -1; speedCloud = 0.0f; }
+            else if (button == 3)                 { moveClouds = 1; speedCloud += 0.2f; }
+            else if (button == 4)                   speedCloud -= 0.2f;
+        }
+        if (speedCloud > 5)  speedCloud = 5;
+        if (speedCloud < -5) speedCloud = -5;
+    }
+    glutPostRedisplay();
+}
+
+
+// ============================================================
+// MAIN  (final er moto; 0 = City, 9 = River City)
+// ============================================================
+int main(int argc, char** argv)
+{
     glutInit(&argc, argv);
-    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
-    glutInitWindowSize(700, 800);
-    glutCreateWindow("Test");
-    myInit();                 // tomar code er init (glOrtho 0-700 x 0-800)
-    glutDisplayFunc(display);
-    glutTimerFunc(0, update, 0);
-    glutTimerFunc(0, updateRain, 0);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);   // display function gulo glutSwapBuffers() use kore
+      glutInitWindowSize(winWidth, 780);
+    glutInitWindowPosition(0, 0);
+    glutCreateWindow("A BEAUTIFUL CITY  |  0=City  9=River City");
+
+    myInit();                                        // clear color + glOrtho(0,700,0,800)
+
+    glEnable(GL_BLEND);                              // car headlight er alpha er jonno
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
+    // Rain drops shuru te screen er bhitore chhoriye dewa (na hole shob (0,0) te thake)
+    for (int i = 0; i < totalDrops; i++) {
+        dropX[i] = rand() % 700;
+        dropY[i] = rand() % 800;
+    }
+
+    glutDisplayFunc(displayMain);
+    glutReshapeFunc(reshape);
+    glutMouseFunc(handleMouse);
+    glutKeyboardFunc(handleKeypress);
+
+    // Scenario 1 timers
+    glutTimerFunc(16, updateTime, 0);
+    glutTimerFunc(16, sc1_updateBird, 0);
+    glutTimerFunc(16, updateRain, 0);
+
+    // Scenario 2 timers
+    glutTimerFunc(30, timer, 0);
+    glutTimerFunc(20, updateWheelRotation, 0);
+    glutTimerFunc(20, moveSunMoonLocation, 0);
+    glutTimerFunc(20, moveCloud, 0);
+    glutTimerFunc(20, moveRiver, 0);
+    glutTimerFunc(20, moveCar, 0);
+    glutTimerFunc(20, BoatMovement, 0);
+
     glutMainLoop();
     return 0;
 }
