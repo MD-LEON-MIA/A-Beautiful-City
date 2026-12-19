@@ -9479,6 +9479,184 @@ void displayScenario3()
 
 
 
+// SCENARIO 4 GLOBALS (Smart City - Fog/Beach Scene)
+
+
+#ifndef PI
+#define PI 3.14159265358979323846
+#endif
+
+int s4_triangleAmount = 1000;
+GLfloat s4_twicePi = 2.0f * PI;
+
+float s4_vehicleSpeed = .003f;
+bool  s4_night    = false;
+bool  s4_on       = false;
+bool  s4_vehicleStop = false;
+bool  s4_rain     = false;
+bool  s4_waveUp   = true;
+
+float s4_crashB2 = 0.0f;
+float s4_crashB1 = 0.0f;
+
+float s4_rain1x=0,s4_rain2x=0,s4_rain3x=0,s4_rain4x=0,s4_rain5x=0;
+float s4_rain6x=0,s4_rain7x=0,s4_rain8x=0,s4_rain9x=0,s4_rain10x=0,s4_rain11x=0;
+
+float s4_rain1y=0,s4_rain2y=0,s4_rain3y=0,s4_rain4y=0,s4_rain5y=0;
+float s4_rain6y=0,s4_rain7y=0,s4_rain8y=0,s4_rain9y=0,s4_rain10y=0;
+float s4_rain11y=0,s4_rain12y=0,s4_rain13y=0,s4_rain14y=0,s4_rain15y=0;
+
+int s4_i = 0;
+
+float s4_run1=0,s4_run2=0,s4_run3=0,s4_run4=0,s4_run5=0;
+float s4_run6=0,s4_run7=0,s4_run8=0,s4_run9=0,s4_run10=0,s4_run11=0;
+
+float s4_c1=0,s4_c2=0,s4_c3=0,s4_c4=0,s4_c5=0,s4_c6=0,s4_c7=0;
+float s4_c8=0,s4_c9=0,s4_c10=0,s4_c11=0,s4_c12=0,s4_c13=0;
+float s4_c14=0,s4_c15=0,s4_c16=0,s4_c17=0;
+
+
+    void s4_resetRain()//raindrops back to their initial state
+    {
+        s4_rain1y = 0.0;
+        s4_rain2y = 0.0;
+        s4_rain3y = 0.0;
+        s4_rain4y = 0.0;
+        s4_rain5y = 0.0;
+        s4_rain6y = 0.0;
+        s4_rain7y = 0.0;
+        s4_rain8y = 0.0;
+        s4_rain9y = 0.0;
+        s4_rain10y = 0.0;
+
+        s4_i = 0;
+    }
+
+    void s4_clearColor(float r, float g, float b,float bb)//set the background color of the screen
+    {
+        glClearColor(r,g,b,bb);
+    }
+
+    void s4_renderBitmapString(float x, float y, float z, void *font, const char *string) //rendering refers to the process of generating an image or a scene from a 3D model
+    {
+        const char *c;
+        glRasterPos3f(x, y,z); //sets the position in 3D space
+        for (c=string; *c != '\0'; c++)//
+        {
+            glutBitmapCharacter(font, *c);//renders a single character from the string at the current raster position.
+        }
+    }
+        void s4_hill1(){
+        //Hill-N015
+            glPushMatrix(); //// Save the current transformation matrix
+            glTranslatef(0.3f,0.0f,0.0f);//// Apply a translation transformation
+
+            glBegin(GL_POLYGON);//// Start defining a polygon
+            glColor3f(0.0f,0.2f,0.0f);// Set the color for the polygon (dark green)
+            glVertex2f(-1.0f, 0.5f);
+            glVertex2f(-1.0f, 0.65f);
+
+
+            glVertex2f(-1.0f, 0.65f);
+            glVertex2f(-0.97f, 0.68f);
+
+            glVertex2f(-0.97f, 0.68f);
+            glVertex2f(-0.95f, 0.66f);
+
+            glVertex2f(-0.95f, 0.66f);
+            glVertex2f(-0.9f, 0.77f);
+
+            glVertex2f(-0.9f, 0.77f);
+            glVertex2f(-0.87f, 0.73f);
+
+            glVertex2f(-0.87f, 0.73f);
+            glVertex2f(-0.84f, 0.66f);
+
+            glVertex2f(-0.84f, 0.66f);
+            glVertex2f(-0.8f, 0.7f);
+
+            glVertex2f(-0.8f, 0.7f);
+            glVertex2f(-0.78f, 0.68f);
+
+            glVertex2f(-0.78f, 0.68f);
+            glVertex2f(-0.73f, 0.73f);
+
+            glVertex2f(-0.73f, 0.73f);
+            glVertex2f(-0.68f, 0.64f);
+
+            glVertex2f(-0.68f, 0.64f);
+            glVertex2f(-0.65f, 0.67f);
+
+            glVertex2f(-0.65f, 0.67f);
+            glVertex2f(-0.58f, 0.58f);
+
+            glVertex2f(-0.58f, 0.58f);
+            glVertex2f(-0.55f, 0.6f);
+
+            glVertex2f(-0.55f, 0.6f);
+            glVertex2f(-0.5f, 0.5f);
+            glEnd();
+            glPopMatrix();} //// Restore the previous transformation matrix
+        void s4_hill2(){
+            //hill-N015
+            glBegin(GL_POLYGON);
+            glColor3f(0.0f,0.4f,0.0f);
+            if(s4_night) //// If 's4_night' is true, change the color to a darker green
+            {
+                glColor3f(0.09, 0.20, 0.09);
+            }
+            glVertex2f(-1.0f, 0.5f);
+            glVertex2f(-1.0f, 0.65f);
+
+
+            glVertex2f(-1.0f, 0.65f);
+            glVertex2f(-0.97f, 0.68f);
+
+            glVertex2f(-0.97f, 0.68f);
+            glVertex2f(-0.95f, 0.66f);
+
+            glVertex2f(-0.95f, 0.66f);
+            glVertex2f(-0.9f, 0.75f);
+
+            glVertex2f(-0.9f, 0.75f);
+            glVertex2f(-0.87f, 0.73f);
+
+            glVertex2f(-0.87f, 0.73f);
+            glVertex2f(-0.84f, 0.66f);
+
+            glVertex2f(-0.84f, 0.66f);
+            glVertex2f(-0.8f, 0.7f);
+
+            glVertex2f(-0.8f, 0.7f);
+            glVertex2f(-0.78f, 0.68f);
+
+            glVertex2f(-0.78f, 0.68f);
+            glVertex2f(-0.73f, 0.73f);
+
+            glVertex2f(-0.73f, 0.73f);
+            glVertex2f(-0.68f, 0.64f);
+
+            glVertex2f(-0.68f, 0.64f);
+            glVertex2f(-0.65f, 0.67f);
+
+            glVertex2f(-0.65f, 0.67f);
+            glVertex2f(-0.58f, 0.58f);
+
+            glVertex2f(-0.58f, 0.58f);
+            glVertex2f(-0.55f, 0.6f);
+
+            glVertex2f(-0.55f, 0.6f);
+            glVertex2f(-0.5f, 0.5f);
+
+
+
+            glEnd();
+
+
+        }
+
+
+
 // ============================================================
 // UNIFIED DISPLAY  (final er moto; ekhane Scenario 1, 1-Rain, 2 ache)
 // ============================================================
