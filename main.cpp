@@ -16138,21 +16138,16 @@ void handleKeypress(unsigned char key, int x, int y)
 
 
 
-// ============================================================
-// MOUSE HANDLER  (final er moto)
-// ============================================================
+// UNIFIED MOUSE HANDLER kaj hoise(all 4 scenarios)
+
 void handleMouse(int button, int state, int x, int y)
 {
     if (currentScenario == 1 || currentScenario == 12)
     {
-        // click e press + release duibar ashe, tai shudhu press (GLUT_DOWN) e kaj hobe
-        if (state == GLUT_DOWN)
-        {
-            if (button == GLUT_LEFT_BUTTON)  cloudSpeed += 1.1;
-            if (button == GLUT_RIGHT_BUTTON) cloudSpeed -= 1.1;
-            if (cloudSpeed < 0.1) cloudSpeed = 0.1;
-            if (cloudSpeed > 10.0) cloudSpeed = 10.0;
-        }
+        if (button == GLUT_LEFT_BUTTON)  cloudSpeed += 1.1;
+        if (button == GLUT_RIGHT_BUTTON) cloudSpeed -= 1.1;
+        if (cloudSpeed < 0.1) cloudSpeed = 0.1;
+        if (cloudSpeed > 10.0) cloudSpeed = 10.0;
     }
     else if (currentScenario == 2)
     {
@@ -16165,16 +16160,14 @@ void handleMouse(int button, int state, int x, int y)
         if (speedCloud > 5)  speedCloud = 5;
         if (speedCloud < -5) speedCloud = -5;
     }
-        else if (currentScenario == 3)
+    else if (currentScenario == 3)
     {
-        if (button == GLUT_LEFT_BUTTON)
-            s3_boatSpeed2 += 0.1f;
-
-        if (button == GLUT_RIGHT_BUTTON)
-            s3_boatSpeed2 -= 0.1f;
+        if (button == GLUT_LEFT_BUTTON)  s3_boatSpeed2 += 0.1f;
+        if (button == GLUT_RIGHT_BUTTON) s3_boatSpeed2 -= 0.1f;
     }
     glutPostRedisplay();
 }
+
 
 
 
@@ -16231,6 +16224,9 @@ int main(int argc, char** argv)
     glutTimerFunc(16, s3_updateCar777, 0);
     glutTimerFunc(16, s3_updateWave, 0);
     glutTimerFunc(16, s3_updateBird, 0);
+
+    // Scenario 4 timer
+    glutTimerFunc(25, s4_update, 0);
 
     glutMainLoop();
     return 0;
