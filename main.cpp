@@ -9490,6 +9490,8 @@ void displayMain()
         displayScenario1Rain();
     else if (currentScenario == 2)
         displayScenario2();
+    else if (currentScenario == 3)
+        displayScenario3();
 }
 
 
@@ -9503,6 +9505,7 @@ void handleKeypress(unsigned char key, int x, int y)
     // --- Scenario Switch Keys ---
     if (key == '0') { currentScenario = 1; glutPostRedisplay(); return; }
     if (key == '9') { currentScenario = 2; glutPostRedisplay(); return; }
+    if (key == '8') { currentScenario = 3; glutPostRedisplay(); return; }
 
     // --- Scenario 1 Keys ---
     if (currentScenario == 1 || currentScenario == 12)
@@ -9582,7 +9585,25 @@ void handleKeypress(unsigned char key, int x, int y)
         if (speedCar1 > maxSpeed) speedCar1 = maxSpeed;
         if (speedCar2 > maxSpeed) speedCar2 = maxSpeed;
     }
+    // --- Scenario 3 Keys ---
+    if (currentScenario == 3)
+    {
+        if (key == 'f' || key == 'F') { s3_fogOn = !s3_fogOn; }
+        if (key == '+' && s3_fogDensity < 0.9f) s3_fogDensity += 0.05f;
+        if (key == '-' && s3_fogDensity > 0.1f) s3_fogDensity -= 0.05f;
 
+        switch (key)
+        {
+        case 't': s3_train_speed += 1.0f; break;
+        case 'g': s3_train_speed -= 1.0f; break;
+        case 's': s3_train_speed = 0.0f; break;
+        case 'r': s3_train_speed = 7.0f; break;
+        case 'c': s3_car2_speed += 1.0f; break;
+        case 'v': s3_car2_speed -= 1.0f; break;
+        case 'b': s3_car2_speed = 0.0f; break;
+        case 'a': s3_car2_speed = 6.0f; break;
+        }
+    }
     glutPostRedisplay();
 }
 
@@ -9615,6 +9636,14 @@ void handleMouse(int button, int state, int x, int y)
         if (speedCloud > 5)  speedCloud = 5;
         if (speedCloud < -5) speedCloud = -5;
     }
+        else if (currentScenario == 3)
+    {
+        if (button == GLUT_LEFT_BUTTON)
+            s3_boatSpeed2 += 0.1f;
+
+        if (button == GLUT_RIGHT_BUTTON)
+            s3_boatSpeed2 -= 0.1f;
+    }
     glutPostRedisplay();
 }
 
@@ -9629,7 +9658,7 @@ int main(int argc, char** argv)
 {
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);   // display function gulo glutSwapBuffers() use kore
-      glutInitWindowSize(winWidth, 780);
+    glutInitWindowSize(winWidth, 780);
     glutInitWindowPosition(0, 0);
     glutCreateWindow("A BEAUTIFUL CITY  |  0=City  9=River City");
 
@@ -9662,6 +9691,17 @@ int main(int argc, char** argv)
     glutTimerFunc(20, moveRiver, 0);
     glutTimerFunc(20, moveCar, 0);
     glutTimerFunc(20, BoatMovement, 0);
+
+    // Scenario 3 timers
+    glutTimerFunc(16, s3_train_update, 0);
+    glutTimerFunc(80, s3_updateboat2, 0);
+    glutTimerFunc(5,  s3_updateCloud, 0);
+    glutTimerFunc(16, s3_updateBridgeLight, 0);
+    glutTimerFunc(16, s3_updateBus, 0);
+    glutTimerFunc(16, s3_updatecargo, 0);
+    glutTimerFunc(16, s3_updateCar777, 0);
+    glutTimerFunc(16, s3_updateWave, 0);
+    glutTimerFunc(16, s3_updateBird, 0);
 
     glutMainLoop();
     return 0;
