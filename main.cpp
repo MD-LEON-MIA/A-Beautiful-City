@@ -15602,6 +15602,365 @@ void s4_rightTree(){//tree-N017
                 glFlush();  // Render now
         }
 
+         void s4_update(int value)  // Update function to animate the objects and handle the animation states
+        {
+            // Update vehicle positions
+            {
+                s4_run11 += .003f;// Update horizontal movement
+
+                if (s4_run11 > 1.25)
+            {
+                s4_run11 = -1;  // Reset the position of the object when it moves too far
+            }
+
+            }
+
+
+            if(s4_on) // If the animation is on
+            {
+                if(!s4_vehicleStop)
+                {
+                    s4_run7 -= s4_vehicleSpeed;// Move the vehicle
+                    if(!s4_vehicleStop)
+                    {
+                        s4_run4 += s4_vehicleSpeed;
+                    }
+                    s4_run5 += (s4_vehicleSpeed+.001);
+                    s4_run6 -= (s4_vehicleSpeed+.001);
+                    s4_run3 -= (s4_vehicleSpeed+.002);
+                }
+                 // Update other elements (like moving clouds, buildings, etc.)
+                s4_run1 += .0003f;
+                s4_run2 -= .0002f;
+                s4_run10 += .0009f;
+
+               // Handle s4_rain animation by moving raindrops downward
+               if(s4_rain)  //s4_rain animation
+                {
+                    s4_rain1y -= .05;
+                    s4_rain2y -= .05;
+                    s4_rain3y -= .05;
+                    s4_rain4y -= .05;
+                    s4_rain5y -= .05;
+                    s4_rain6y -= .05;
+                    s4_rain7y -= .05;
+                    s4_rain8y -= .05;
+                    s4_rain9y -= .05;
+                    s4_rain10y -= .05;
+
+                    s4_i += 1;
+                    s4_rain1x -= .0055;
+                    s4_rain2x -= .0055;
+                    s4_rain3x -= .0055;
+                    s4_rain4x -= .0055;
+                    s4_rain5x -= .0055;
+                    s4_rain6x -= .0055;
+                    s4_rain7x -= .0055;
+                    s4_rain8x -= .0055;
+                    s4_rain9x -= .0055;
+                    s4_rain10x -= .0055;
+                }
+
+                // If it's neither s4_night nor raining, animate the movement of objects
+                if(!s4_night && !s4_rain)
+                {
+                    s4_run8 -= .0005f;// Move the object represented by 's4_run8' to the left
+                    s4_run9 += .0005f;// Move the object represented by 's4_run9' to the right
+
+                }
+            }
+            if(s4_waveUp)  // Additional updates for wave movement
+            {
+                s4_c1 += .00042;
+                s4_c2 += .00042;
+                s4_c3 += .00042;
+                s4_c4 += .00042;
+                s4_c5 += .00042;
+                s4_c6 += .00042;
+                s4_c7 += .00042;
+                s4_c8 += .00042;
+                s4_c9 += .00042;
+                s4_c10 += .00042;
+                s4_c11 += .00042;
+                s4_c12 += .00042;
+                s4_c13 += .00042;
+                s4_c14 += .00042;
+                s4_c15 += .00042;
+                s4_c16 += .00042;
+                s4_c17 += .00042;
+            }
+            else
+            {
+                s4_c1 -= .00032;
+                s4_c2 -= .00032;
+                s4_c3 -= .00032;
+                s4_c4 -= .00032;
+                s4_c5 -= .00032;
+                s4_c6 -= .00032;
+                s4_c7 -= .00032;
+                s4_c8 -= .00032;
+                s4_c9 -= .00032;
+                s4_c10 -= .00032;
+                s4_c11 -= .00032;
+                s4_c12 -= .00032;
+                s4_c13 -= .00032;
+                s4_c14 -= .00032;
+                s4_c15 -= .00032;
+                s4_c16 -= .00032;
+                s4_c17 -= .00032;
+            }
+
+
+            if(!s4_night && !s4_rain)
+            {
+                s4_run8 -= .0005f;
+                s4_run9 += .0005f;
+
+            }
+
+
+            // Reset position of the object if it moves too far left
+            if (s4_run7 < -1.7)
+            {
+                s4_run7 = .5; // Reset to starting position on the right
+            }
+            if (s4_run5 > 1)
+            {
+                s4_run5 = -1.2;
+            }
+            if (s4_run6 < -1)
+            {
+                s4_run6 = 1.2;
+            }
+            if (s4_run4 > 1.7)
+            {
+                s4_run4 = -.6;
+            }
+            if (s4_run3 < -1.7)
+            {
+                s4_run3 = 1.3;
+            }
+            if (s4_run1 > 1.7)
+            {
+                s4_run1= -.6;
+            }
+            if (s4_run2 < -1.9)
+            {
+                s4_run2= .35;
+            }
+            if (s4_run8 < -.8)
+            {
+                s4_run8= 1.5;
+            }
+            if (s4_run9 > .8)
+            {
+                s4_run9= -1.5;
+            }
+            if (s4_run10 > .9)
+            {
+                s4_run10= -1.5;
+            }
+
+            // Rain animation reset checks
+            if(s4_rain1y < -1.9)
+            {
+                s4_rain1y = .1;// Reset s4_rain position to start from the top
+                s4_rain1x = 0;
+            }
+            if(s4_rain2y < -1.7)
+            {
+                s4_rain2y = .3;
+                s4_rain2x = 0;
+            }
+            if(s4_rain3y < -1.5)
+            {
+                s4_rain3y = .5;
+                s4_rain3x = 0;
+            }
+            if(s4_rain4y < -1.3)
+            {
+                s4_rain4y = .7;
+                s4_rain4x = 0;
+            }
+            if(s4_rain5y < -1.1)
+            {
+                s4_rain5y = 0.9;
+                s4_rain5x = 0;
+            }
+            if(s4_rain6y < -.9)
+            {
+                s4_rain6y = 1.1;
+                s4_rain6x = 0;
+            }
+            if(s4_rain7y < -.7)
+            {
+                s4_rain7y = 1.3;
+                s4_rain7x = 0;
+            }
+            if(s4_rain8y < -.5)
+            {
+                s4_rain8y = 1.5;
+                s4_rain8x = 0;
+            }
+            if(s4_rain9y < -.3)
+            {
+                s4_rain9y = 1.7;
+                s4_rain9x = 0;
+            }
+            if(s4_rain10y < -.1)
+            {
+                s4_rain10y = 1.9;
+                s4_rain10x = 0;
+            }
+
+            if(s4_i == 120)
+            {
+                s4_resetRain();
+            }
+
+            // Prevent the wave from exceeding a certain height
+            if (s4_c1 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c1 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c2 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c2 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c3 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c3 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c4 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c4 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c5 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c5 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+
+        if (s4_c6 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c6 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c7 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c7 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c8 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c8 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c9 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c9 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c10 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c10 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+
+        if (s4_c11 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c11 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c12 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c12 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c13 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c13 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c14 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c14 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c15 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c15 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c16 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c16 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+        if (s4_c17 >= .08)
+        {
+            s4_waveUp = false;
+        }
+        if (s4_c17 < 0.0)
+        {
+            s4_waveUp = true;
+        }
+
+            glutPostRedisplay();  // Post a redisplay for the next update
+            glutTimerFunc(25, s4_update, 0);// Calls update function every 25 ms
+        }
 
 
 
