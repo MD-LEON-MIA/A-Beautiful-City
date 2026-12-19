@@ -11491,6 +11491,474 @@ float s4_c14=0,s4_c15=0,s4_c16=0,s4_c17=0;
         }
 
 
+         void s4_fourthBuilding()
+{
+    glPushMatrix();
+
+    // Main Building
+    glBegin(GL_QUADS);
+
+    // roof
+    glColor3f(1.0f, 0.89f, 0.8f);
+    glVertex2f(0.04f, 0.31f);
+    glVertex2f(0.04f, 0.3f);
+    glVertex2f(0.36f, 0.3f);
+    glVertex2f(0.36f, 0.31f);
+
+    // upper border
+    glColor3f(1.0f, 0.69f, 0.4f);
+    glVertex2f(0.04f, 0.29f);
+    glVertex2f(0.04f, 0.3f);
+    glVertex2f(0.36f, 0.3f);
+    glVertex2f(0.36f, 0.29f);
+
+    // body
+    glColor3f(0.69f, 0.4f, 1.0f);
+    glVertex2f(0.05f, 0.29f);
+    glVertex2f(0.05f, 0.19f);
+    glVertex2f(0.35f, 0.19f);
+    glVertex2f(0.35f, 0.29f);
+
+    // left window
+    glColor3f(1.0f,1.0f,1.0f);
+    glVertex2f(0.055f,0.285f);
+    glVertex2f(0.055f,0.195f);
+    glVertex2f(0.105f,0.195f);
+    glVertex2f(0.105f,0.285f);
+
+    if(s4_night)
+        glColor3f(0.9f,0.9f,0.0f);
+    else
+        glColor3f(0.6f,0.8f,1.0f);
+
+    glVertex2f(0.06f,0.28f);
+    glVertex2f(0.06f,0.2f);
+    glVertex2f(0.1f,0.2f);
+    glVertex2f(0.1f,0.28f);
+
+    // right window
+    glColor3f(1.0f,1.0f,1.0f);
+    glVertex2f(0.295f,0.285f);
+    glVertex2f(0.295f,0.195f);
+    glVertex2f(0.345f,0.195f);
+    glVertex2f(0.345f,0.285f);
+
+    if(s4_night)
+        glColor3f(0.9f,0.9f,0.0f);
+    else
+        glColor3f(0.6f,0.8f,1.0f);
+
+    glVertex2f(0.3f,0.28f);
+    glVertex2f(0.3f,0.2f);
+    glVertex2f(0.34f,0.2f);
+    glVertex2f(0.34f,0.28f);
+
+    glEnd();
+
+
+
+    // Upper Building
+    glBegin(GL_QUADS);
+
+    glColor3f(1.0f,0.89f,0.8f);
+    glVertex2f(0.1f,0.385f);
+    glVertex2f(0.1f,0.4f);
+    glVertex2f(0.3f,0.4f);
+    glVertex2f(0.3f,0.385f);
+
+    glColor3f(1.0f,0.69f,0.4f);
+    glVertex2f(0.1f,0.385f);
+    glVertex2f(0.1f,0.37f);
+    glVertex2f(0.3f,0.37f);
+    glVertex2f(0.3f,0.385f);
+
+    glColor3f(0.69f,0.4f,1.0f);
+    glVertex2f(0.11f,0.37f);
+    glVertex2f(0.11f,0.19f);
+    glVertex2f(0.29f,0.19f);
+    glVertex2f(0.29f,0.37f);
+
+    // middle line
+    glColor3f(1.0f,0.5f,0.0f);
+    glVertex2f(0.11f,0.278f);
+    glVertex2f(0.11f,0.29f);
+    glVertex2f(0.29f,0.29f);
+    glVertex2f(0.29f,0.278f);
+
+    // white line
+    glColor3f(1.0f,1.0f,1.0f);
+    glVertex2f(0.11f,0.282f);
+    glVertex2f(0.11f,0.286f);
+    glVertex2f(0.29f,0.286f);
+    glVertex2f(0.29f,0.282f);
+
+    // center window
+    glColor3f(1.0f,1.0f,1.0f);
+    glVertex2f(0.12f,0.36f);
+    glVertex2f(0.12f,0.3f);
+    glVertex2f(0.28f,0.3f);
+    glVertex2f(0.28f,0.36f);
+
+    if(s4_night)
+        glColor3f(0.9f,0.9f,0.0f);
+    else
+        glColor3f(0.6f,0.8f,1.0f);
+
+    glVertex2f(0.125f,0.355f);
+    glVertex2f(0.125f,0.305f);
+    glVertex2f(0.275f,0.305f);
+    glVertex2f(0.275f,0.355f);
+
+    // side pillars
+    glColor3f(1.0f,0.0f,0.0f);
+
+    glVertex2f(0.12f,0.278f);
+    glVertex2f(0.12f,0.19f);
+    glVertex2f(0.112f,0.19f);
+    glVertex2f(0.112f,0.278f);
+
+    glVertex2f(0.288f,0.278f);
+    glVertex2f(0.288f,0.19f);
+    glVertex2f(0.28f,0.19f);
+    glVertex2f(0.28f,0.278f);
+
+    // road shadow
+    glColor3f(0.8f,0.8f,0.8f);
+    glVertex2f(0.04f,0.15f);
+    glVertex2f(0.05f,0.19f);
+    glVertex2f(0.35f,0.19f);
+    glVertex2f(0.36f,0.15f);
+
+    glEnd();
+
+    glPopMatrix();
+}
+        void s4_fifthBuilding(){
+        //buldings-N018
+
+            glPushMatrix();
+            glTranslatef(0.25f, 0.04f, 0.0f);
+            glScalef(0.55f,0.85f,0.0f);
+
+            glBegin(GL_QUADS);
+            glColor3f(1.00, 1.00, 1.00);
+            glVertex2f(0.7f, 0.6f);
+            glVertex2f(0.7f, 0.17f);
+            glVertex2f(0.48f, 0.17f);
+            glVertex2f(0.48f, 0.6f);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(1.00, 1.00, 1.00);
+            glVertex2f(0.48f, 0.6f);
+            glVertex2f(0.48f, 0.52f);
+            glVertex2f(0.465f, 0.52f);
+            glVertex2f(0.465f, 0.6f);
+            glEnd();
+
+            glLineWidth(6); //This function sets the width (thickness) of the lines drawn in OpenGL.
+
+                            //The value 6 means that all subsequent lines will be drawn with a
+            glBegin(GL_LINES);
+            glColor3f(0.23, 0.71, 0.78);
+            glVertex2f(0.45f, 0.6f);
+            glVertex2f(0.715f, 0.6f);
+            glEnd();
+
+
+            glBegin(GL_QUADS);
+            glColor3f(0.45, 0.79, 0.89);
+            if (s4_night)
+            {
+                glColor3f(0.9f,0.9f,0.0f);
+            }
+            glVertex2f(0.58f, 0.52f);
+            glVertex2f(0.58f, 0.18f);
+            glVertex2f(0.7f, 0.18f);
+            glVertex2f(0.7f, 0.52f);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.45, 0.79, 0.89);
+            glVertex2f(0.535f, 0.52f);
+            glVertex2f(0.535f, 0.18f);
+            glVertex2f(0.48f, 0.18f);
+            glVertex2f(0.48f, 0.52f);
+            glEnd();
+
+            glLineWidth(2.4);
+            glBegin(GL_LINES);
+            glColor3f(1.00, 1.00, 1.00);
+            glVertex2f(0.62f, 0.52f);
+            glVertex2f(0.62f, 0.18f);
+
+            glVertex2f(0.66f, 0.52f);
+            glVertex2f(0.66f, 0.18f);
+
+            glVertex2f(0.58f, 0.248f);
+            glVertex2f(0.7f, 0.248);
+
+            glVertex2f(0.58f, 0.316f);
+            glVertex2f(0.7f, 0.316);
+
+            glVertex2f(0.58f, 0.384f);
+            glVertex2f(0.7f, 0.384);
+
+            glVertex2f(0.58f, 0.452f);
+            glVertex2f(0.7f, 0.452);
+            glEnd();
+
+            glLineWidth(2.4);
+            glBegin(GL_LINES);
+            glColor3f(0.17, 0.53, 0.55);
+            glVertex2f(0.535f, 0.248f);
+            glVertex2f(0.48f, 0.248);
+
+            glVertex2f(0.535f, 0.316f);
+            glVertex2f(0.48f, 0.316);
+
+            glVertex2f(0.535f, 0.384f);
+            glVertex2f(0.48f, 0.384);
+
+            glVertex2f(0.535f, 0.452f);
+            glVertex2f(0.48f, 0.452);
+
+            glVertex2f(0.535f, 0.452f);
+            glVertex2f(0.48f, 0.452);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.28, 0.68, 0.81);
+            if (s4_night)
+            {
+                glColor3f(0.9f,0.9f,0.0f);
+            }
+            glVertex2f(0.67f, 0.255f);
+            glVertex2f(0.67f, 0.17f);
+            glVertex2f(0.61f, 0.17f);
+            glVertex2f(0.61f, 0.255f);
+            glEnd();
+
+            glLineWidth(2);
+            glBegin(GL_LINES);
+            glColor3f(0.17, 0.53, 0.55);
+            glVertex2f(.64,.17);
+            glVertex2f(.64,.25);
+            glEnd();
+
+            glLineWidth(6);
+            glBegin(GL_LINES);
+            glColor3f(0.73, 0.89, 0.87);
+            glVertex2f(0.67f, 0.255f);
+            glVertex2f(0.67f, 0.17);
+
+            glVertex2f(0.61f, 0.255f);
+            glVertex2f(0.61f, 0.17);
+            glEnd();
+
+            glLineWidth(5);
+            glBegin(GL_LINES);
+            glColor3f(0.17, 0.53, 0.55);
+            glVertex2f(0.6f, 0.255f);
+            glVertex2f(0.68f, 0.255);
+            glEnd();
+
+            glLineWidth(8);
+            glBegin(GL_LINES);
+            glColor3f(0.93, 0.95, 0.96);
+            glVertex2f(0.7f, 0.29f);
+            glVertex2f(0.79f, 0.29);
+            glEnd();
+
+            glLineWidth(5);
+            glBegin(GL_LINES);
+            glColor3f(0.93, 0.95, 0.96);
+            glVertex2f(0.775f, 0.29f);
+            glVertex2f(0.775f, 0.17);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.93, 0.95, 0.96);
+            glVertex2f(0.48f, 0.4f);
+            glVertex2f(0.48f, 0.17f);
+            glVertex2f(0.33f, 0.17f);
+            glVertex2f(0.33f, 0.4f);
+            glEnd();
+
+            glLineWidth(12);
+            glBegin(GL_LINES);
+            glColor3f(0.25, 0.70, 0.77);
+            glVertex2f(0.315f, 0.41f);
+            glVertex2f(0.48f, 0.41);
+            glEnd();
+
+            glPushMatrix();
+            glTranslatef(0,-.02,0);
+            glPushMatrix();
+            glTranslatef(.025,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.14, 0.47, 0.54);
+            glVertex2f(0.319f, 0.381f);
+            glVertex2f(0.371f, 0.381f);
+            glVertex2f(0.371f, 0.317f);
+            glVertex2f(0.319f, 0.317);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.43, 0.77, 0.87);
+            if (s4_night)
+            {
+                glColor3f(0.9f,0.9f,0.0f);
+            }
+            glVertex2f(0.32f, 0.38f);
+            glVertex2f(0.37f, 0.38f);
+            glVertex2f(0.37f, 0.32f);
+            glVertex2f(0.32f, 0.32);
+            glEnd();
+
+            glLineWidth(1.2);
+            glBegin(GL_LINES);
+            glColor3f(0.14, 0.47, 0.54);
+            glVertex2f(0.345f, 0.38f);
+            glVertex2f(0.345f, 0.32);
+            glVertex2f(0.32f, 0.35f);
+            glVertex2f(0.37f, 0.35);
+            glEnd();
+            glLoadIdentity();
+            glPopMatrix();
+
+
+            glPushMatrix();
+            glTranslatef(.085,0,0);
+
+            glPushMatrix();
+            glTranslatef(.01,0,0);
+            /*glBegin(GL_QUADS);
+            glColor3f(0.14, 0.47, 0.54);
+            glVertex2f(0.319f, 0.381f);
+            glVertex2f(0.371f, 0.381f);
+            glVertex2f(0.371f, 0.317f);
+            glVertex2f(0.319f, 0.317);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.43, 0.77, 0.87);
+            glVertex2f(0.32f, 0.38f);
+            glVertex2f(0.37f, 0.38f);
+            glVertex2f(0.37f, 0.32f);
+            glVertex2f(0.32f, 0.32);
+            glEnd();
+
+            glLineWidth(1.2);
+            glBegin(GL_LINES);
+            glColor3f(0.14, 0.47, 0.54);
+            glVertex2f(0.345f, 0.38f);
+            glVertex2f(0.345f, 0.32);
+            glVertex2f(0.32f, 0.35f);
+            glVertex2f(0.37f, 0.35);
+            glEnd();*/
+            glLoadIdentity();//resets any previous transformations.
+            glPopMatrix();
+
+            glLoadIdentity();//resets any previous transformations.
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(.085,-.1,0);
+
+            glPushMatrix();
+            glTranslatef(.01,0,0);
+
+            glBegin(GL_QUADS);
+            glColor3f(0.14, 0.47, 0.54);
+            glVertex2f(0.319f, 0.383f);
+            glVertex2f(0.371f, 0.383f);
+            glVertex2f(0.371f, 0.317f);
+            glVertex2f(0.319f, 0.317);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.43, 0.77, 0.87);
+            if (s4_night)
+            {
+                glColor3f(0.9f,0.9f,0.0f);
+            }
+            glVertex2f(0.32f, 0.38f);
+            glVertex2f(0.37f, 0.38f);
+            glVertex2f(0.37f, 0.32f);
+            glVertex2f(0.32f, 0.32);
+            glEnd();
+
+            glLineWidth(1.2);
+            glBegin(GL_LINES);
+            glColor3f(0.14, 0.47, 0.54);
+            glVertex2f(0.345f, 0.38f);
+            glVertex2f(0.345f, 0.32);
+            glVertex2f(0.32f, 0.35f);
+            glVertex2f(0.37f, 0.35);
+            glEnd();
+            glLoadIdentity();//resets any previous transformations.
+            glPopMatrix();
+            glLoadIdentity();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(.0,-.1,0);
+
+            glPushMatrix();
+            glTranslatef(.025,0,0);
+
+            /*glBegin(GL_QUADS);
+            glColor3f(0.14, 0.47, 0.54);
+            glVertex2f(0.319f, 0.383f);
+            glVertex2f(0.371f, 0.383f);
+            glVertex2f(0.371f, 0.317f);
+            glVertex2f(0.319f, 0.317);
+            glEnd();*/
+
+            /*glBegin(GL_QUADS);
+            glColor3f(0.43, 0.77, 0.87);
+            glVertex2f(0.32f, 0.38f);
+            glVertex2f(0.37f, 0.38f);
+            glVertex2f(0.37f, 0.32f);
+            glVertex2f(0.32f, 0.32);
+            glEnd();*/
+
+            /*glLineWidth(1.2);
+            glBegin(GL_LINES);
+            glColor3f(0.14, 0.47, 0.54);
+            glVertex2f(0.345f, 0.38f);
+            glVertex2f(0.345f, 0.32);
+            glVertex2f(0.32f, 0.35f);
+            glVertex2f(0.37f, 0.35);
+            glEnd();*/
+
+            glLoadIdentity();
+            glPopMatrix();
+
+            glLoadIdentity();//
+            glPopMatrix();//restores the previous transformation matrix
+
+            glPopMatrix();
+            glLoadIdentity();
+
+
+            glLoadIdentity();
+            glPopMatrix();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.8f, 0.8f, 0.8f);
+            glVertex2f(0.575f, 0.15f);
+            glVertex2f(0.575f, 0.19f);
+            glVertex2f(0.685f, 0.19f);
+            glVertex2f(0.685f, 0.15f);
+            glEnd();
+
+
+
+        }
+
+
 
 // ============================================================
 // UNIFIED DISPLAY  (final er moto; ekhane Scenario 1, 1-Rain, 2 ache)
