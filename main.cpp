@@ -11955,9 +11955,155 @@ float s4_c14=0,s4_c15=0,s4_c16=0,s4_c17=0;
             glEnd();
 
 
-
         }
 
+
+void s4_rightTree(){//tree-N017
+
+            glPushMatrix();
+            glTranslatef(1.61f, -0.03f, 0.0f);
+            glBegin(GL_QUADS);
+            glColor3f(0.4f, 0.0f, 0.0f);
+            glVertex2f(-0.64f, 0.2f);
+            glVertex2f(-0.64f, 0.3f);
+            glVertex2f(-0.65f, 0.3f);
+            glVertex2f(-0.65f, 0.2f);
+            glEnd();
+
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+            glEnd();
+
+
+            glPushMatrix();
+            glTranslatef(-0.01f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+            glEnd();
+
+            glPopMatrix();
+
+        }
+        void s4_sky(){//SKY-N011
+
+            glBegin(GL_QUADS);
+
+            glColor3f(0.4f,0.69f,1.0f);// Set the color to a light blue (sky color)
+
+            if(s4_rain && !s4_night)  // Check if it's raining and not s4_night
+            {
+                glColor3f(0.18, 0.36, 0.56);// Set the color to a darker blue (cloudy or rainy sky)
+            }
+            glVertex2f(-1.0f, 0.5f);
+            glVertex2f(1.0f, 0.5f);
+            glVertex2f(1.0f, 1.0f);
+            glVertex2f(-1.0f, 1.0f);
+
+            if(s4_night)
+            {
+                glColor3f(0.2, 0.2, 0.40);// Set the color to dark blue (s4_night sky)
+                glVertex2f(-1.0f, 0.5f); // Bottom-left corner
+                glVertex2f(-1.0f, 1.0f);// Top-left corner
+                glColor3f(0.0, 0.01, 0.02); // Dark s4_night color
+                glVertex2f(1.0f, 1.0f);// Top-right corner
+                glVertex2f(1.0f, 0.5f);// Bottom-right corner
+
+            }
+            glEnd();
+
+        }
+        void s4_sun(){
+
+            // sun-N012
+            if(!s4_night)
+            {
+                GLfloat xs1=0.2f;// x-coordinate of the sun's center
+                GLfloat ys1=0.85f;// y-coordinate of the sun's center
+
+                GLfloat radiuss1 =0.05f;// Radius of the sun (size)
+                glColor3f(0.95f,0.95f,0.0); // Set the color to a yellow (sunny color)
+                glBegin(GL_TRIANGLE_FAN);// Start defining a circle using triangle fan
+                glVertex2f(xs1, ys1);// Define the center of the circle (the sun's center)
+
+
+                for(int i = 0; i <= s4_triangleAmount; i++)
+                {
+                    glVertex2f( xs1 + (radiuss1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                                ys1 + (radiuss1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+                }
+                glEnd();
+            }
+
+        }
+        void s4_moon(){
+        // moon-N013
+            if(s4_night)
+            {
+                GLfloat xsm1=0.78f;// x-coordinate of the moon's center
+                GLfloat ysm1=0.9f;// y-coordinate of the moon's center
+
+                GLfloat radiussm1 =0.05f; // Radius of the moon
+                glColor3f(1.0f,1.0f,1.0);// Set color to white (moon color)
+
+                glBegin(GL_TRIANGLE_FAN);
+                glVertex2f(xsm1, ysm1);// Define the center of the moon
+
+
+                // Loop to define the points on the shadow circle
+                for(int i = 0; i <= s4_triangleAmount; i++)
+                {
+                    glVertex2f( xsm1 + (radiussm1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                                ysm1 + (radiussm1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+                }
+                glEnd();
+
+
+                GLfloat xsm2=0.8f;
+                GLfloat ysm2=0.9f;
+                glColor3f(0.0, 0.01, 0.02);
+                glBegin(GL_TRIANGLE_FAN);
+                glVertex2f(xsm2, ysm2);
+                for(int i = 0; i <= s4_triangleAmount; i++)
+                {
+                    glVertex2f( xsm2 + (radiussm1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                                ysm2 + (radiussm1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+                }
+                glEnd();
+
+            }
+        }
 
 
 // ============================================================
