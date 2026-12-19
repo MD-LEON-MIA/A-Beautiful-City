@@ -15963,6 +15963,32 @@ void s4_rightTree(){//tree-N017
         }
 
 
+// ============================================================
+// SCENARIO 4: Smart City (Beach/Fog Scene)
+// ============================================================
+void displayScenario4()
+{
+    // Switch to normalized projection for Scenario 4
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(-1.0, 1.0, -1.0, 1.0, -10.0, 10.0);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    s4_displayScene();
+
+    glutSwapBuffers();
+
+    // Restore original projection
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    glOrtho(0, 700, 0, 800, -10.0, 10.0);
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+}
+
+
+
 
 // ============================================================
 // UNIFIED DISPLAY  (final er moto; ekhane Scenario 1, 1-Rain, 2 ache)
@@ -15977,6 +16003,8 @@ void displayMain()
         displayScenario2();
     else if (currentScenario == 3)
         displayScenario3();
+     else if (currentScenario == 4)
+        displayScenario4();
 }
 
 
@@ -15991,6 +16019,7 @@ void handleKeypress(unsigned char key, int x, int y)
     if (key == '0') { currentScenario = 1; glutPostRedisplay(); return; }
     if (key == '9') { currentScenario = 2; glutPostRedisplay(); return; }
     if (key == '8') { currentScenario = 3; glutPostRedisplay(); return; }
+    if (key == '7') { currentScenario = 4; glutPostRedisplay(); return; }
 
     // --- Scenario 1 Keys ---
     if (currentScenario == 1 || currentScenario == 12)
@@ -16087,6 +16116,21 @@ void handleKeypress(unsigned char key, int x, int y)
         case 'v': s3_car2_speed -= 1.0f; break;
         case 'b': s3_car2_speed = 0.0f; break;
         case 'a': s3_car2_speed = 6.0f; break;
+        }
+    }
+
+    // --- Scenario 4 Keys (original fog_fixed controls preserved) ---
+    if (currentScenario == 4)
+    {
+        switch (key)
+        {
+        case 'n': s4_night = true;  break;
+        case 'd': s4_night = false; break;
+        case '1': s4_on = true;     break;
+        case '2': s4_on = false;    break;
+        case 'r': s4_rain = true;   break;
+        case 'e': s4_rain = false;  break;
+        case 'x': exit(0);          break;
         }
     }
     glutPostRedisplay();
