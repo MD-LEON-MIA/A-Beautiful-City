@@ -12497,6 +12497,3113 @@ void s4_rightTree(){//tree-N017
     glPopMatrix();
 }
 
+ void s4_road(){//road-N025.....................
+            glBegin(GL_QUADS);
+
+            glColor3f(0.2f,0.2f,0.2f);
+            glVertex2f(-1.0f, -0.1f);
+            glVertex2f(1.0f, -0.1f);
+            glVertex2f(1.0f, 0.1f);
+            glVertex2f(-1.0f, 0.1f);
+
+            glColor3f(1.0f,1.0f,1.0f);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+
+            glPushMatrix();
+            glTranslatef(-0.2f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-0.4f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-0.6f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-0.8f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-1.0f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(0.2f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(0.4f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(0.6f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(0.8f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(1.0f,0.0f, 0.0f);
+            glColor3f(1.0f,1.0f,1.0f);
+            glBegin(GL_QUADS);
+            glVertex2f(-0.05f, 0.01f);
+            glVertex2f(0.05f, 0.01f);
+            glVertex2f(0.05f,-0.01f);
+            glVertex2f(-0.05f,-0.01f);
+            glEnd();
+            glPopMatrix();
+
+
+        }
+        void s4_bus(){
+            // bus-N023
+
+
+            glPushMatrix();
+            glTranslatef(s4_run4,0,0);// Move the bus horizontally based on s4_run4
+            GLfloat xb1=-0.455f;
+            GLfloat yb1=0.095f;
+            GLfloat radiusb1 =.01f;
+
+            glColor3f(1.0, 0.0, 0.0); // Set wheel color to red
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb1, yb1);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb1 + (radiusb1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb1 + (radiusb1 * sin(i * s4_twicePi / s4_triangleAmount)));
+            }
+            glEnd();
+
+            if(s4_night)
+            {
+                glBegin(GL_QUADS);
+                glColor3f(1.0f,0.6f,0.2f);// Light yellow color
+                glVertex2f(-0.445f, 0.097f);
+                glVertex2f(-0.455f, 0.095f);
+                glColor3f(1.0f,1.0f,0.79f);// Brighter yellow
+                glVertex2f(-0.435f, 0.06f);
+                glVertex2f(-0.39f, 0.06f);
+
+                glEnd();
+            }
+
+            glBegin(GL_QUADS);
+            glColor3f(1.0, 0.5, 0.0); // Orange color for the bus body
+            glVertex2f(-.45,.188);
+            glVertex2f(-.45,.06);
+            glColor3f(0.98, 0.88, 0.02); // Yellow for the lower part
+            glVertex2f(-.6,.06);
+            glVertex2f(-.6,.188);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.00, 0.00, 0.00);
+            glVertex2f(-.45,.077);
+            glVertex2f(-.45,.069);
+            glVertex2f(-.46,.069);
+            glVertex2f(-.46,.077);
+            glEnd();
+
+            glLineWidth(6);
+            glBegin(GL_LINES);
+            glColor3f(0.76, 0.77, 0.78);// Light gray color for the window borders
+            glVertex2f(-.455f,.17f);
+            glVertex2f(-.455f,.12f);
+            glEnd();
+
+            glLineWidth(2);
+            glBegin(GL_LINES);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.59f,.12f);
+            glVertex2f(-.47f,.12f);
+            glEnd();
+
+            glLineWidth(2);
+            glBegin(GL_LINES);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.59f,.1f);
+            glVertex2f(-.47f,.1f);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+
+            glPushMatrix();
+            glTranslatef(-.022,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-.044,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-.066,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-.088,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-.11,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+
+
+            GLfloat xb2=-0.49f;
+            GLfloat yb2=0.06f;
+            GLfloat radiusb2 =.02f;
+            glColor3f(0.10, 0.10, 0.10);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb2, yb2);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb2 + (radiusb2 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb2 + (radiusb2 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+            GLfloat xb3=-.49f;
+            GLfloat yb3=0.06f;
+            GLfloat radiusb3 =.014f;
+            glColor3f(0.47, 0.46, 0.46 );
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb3, yb3);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb3 + (radiusb3 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb3 + (radiusb3 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+
+            GLfloat xb4=-.57f;
+            GLfloat yb4=0.06f;
+            glColor3f(0.10, 0.10, 0.10 );
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb4, yb4);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb4 + (radiusb2 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb4 + (radiusb2 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+
+            GLfloat xb5=-.57f;
+            GLfloat yb5=0.06f;
+            glColor3f(0.47, 0.46, 0.46 );
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb5, yb5);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb5 + (radiusb3 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb5 + (radiusb3 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            glPopMatrix();
+
+
+        }
+        void s4_lamp2()
+{
+    // Lamp 1
+    glPushMatrix();
+    glTranslatef(0.1f,-0.22f,0.0f);
+
+    glBegin(GL_QUADS);
+
+    glColor3f(0.8f,0.9f,1.0f);
+
+    glVertex2f(-0.9025f, 0.21f);
+    glVertex2f(-0.8975f, 0.21f);
+    glVertex2f(-0.8975f, 0.11f);
+    glVertex2f(-0.9025f, 0.11f);
+
+    glVertex2f(-0.915f, 0.21f);
+    glVertex2f(-0.885f, 0.21f);
+    glVertex2f(-0.885f, 0.216f);
+    glVertex2f(-0.915f, 0.216f);
+
+    glEnd();
+
+    glPointSize(4);
+    glBegin(GL_POINTS);
+
+    if(s4_night)
+        glColor3f(0.9f,0.9f,0.0f);
+    else
+        glColor3f(0.0f,0.0f,0.0f);
+
+    glVertex2f(-0.915f, 0.213f);
+    glVertex2f(-0.885f, 0.213f);
+
+    glEnd();
+
+    glPopMatrix();
+
+
+
+    // Lamp 2
+    glPushMatrix();
+    glTranslatef(0.9f,-0.22f,0.0f);
+
+    glBegin(GL_QUADS);
+
+    glColor3f(0.8f,0.9f,1.0f);
+
+    glVertex2f(-0.9025f, 0.21f);
+    glVertex2f(-0.8975f, 0.21f);
+    glVertex2f(-0.8975f, 0.11f);
+    glVertex2f(-0.9025f, 0.11f);
+
+    glVertex2f(-0.915f, 0.21f);
+    glVertex2f(-0.885f, 0.21f);
+    glVertex2f(-0.885f, 0.216f);
+    glVertex2f(-0.915f, 0.216f);
+
+    glEnd();
+
+    glPointSize(4);
+    glBegin(GL_POINTS);
+
+    if(s4_night)
+        glColor3f(0.9f,0.9f,0.0f);
+    else
+        glColor3f(0.0f,0.0f,0.0f);
+
+    glVertex2f(-0.915f, 0.213f);
+    glVertex2f(-0.885f, 0.213f);
+
+    glEnd();
+
+    glPopMatrix();
+
+
+
+    // Lamp 3
+    glPushMatrix();
+    glTranslatef(1.7f,-0.22f,0.0f);
+
+    glBegin(GL_QUADS);
+
+    glColor3f(0.8f,0.9f,1.0f);
+
+    glVertex2f(-0.9025f, 0.21f);
+    glVertex2f(-0.8975f, 0.21f);
+    glVertex2f(-0.8975f, 0.11f);
+    glVertex2f(-0.9025f, 0.11f);
+
+    glVertex2f(-0.915f, 0.21f);
+    glVertex2f(-0.885f, 0.21f);
+    glVertex2f(-0.885f, 0.216f);
+    glVertex2f(-0.915f, 0.216f);
+
+    glEnd();
+
+    glPointSize(4);
+    glBegin(GL_POINTS);
+
+    if(s4_night)
+        glColor3f(0.9f,0.9f,0.0f);
+    else
+        glColor3f(0.0f,0.0f,0.0f);
+
+    glVertex2f(-0.915f, 0.213f);
+    glVertex2f(-0.885f, 0.213f);
+
+    glEnd();
+
+    glPopMatrix();
+}
+
+        void s4_bus2(){// bus-N023
+
+            glPushMatrix();
+
+            glTranslatef(s4_run7,0,0);// Apply translation to move the bus horizontally based on s4_run7
+
+            glPushMatrix();
+            glTranslatef(0.09f,-0.125f, 0.0f);
+            glRotatef(180,0,1,0);
+
+
+
+            GLfloat xb6=-0.455f;
+            GLfloat yb6=0.095f;
+            GLfloat radiusb6 =.01f;
+            glColor3f(1.0, 0.0, 0.0);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb6, yb6);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb6 + (radiusb6 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb6 + (radiusb6 * sin(i * s4_twicePi / s4_triangleAmount)));
+            }
+            glEnd();
+
+            if(s4_night)
+            {
+                glBegin(GL_QUADS);// Draw the light effect on the bus
+                glColor3f(1.0f,0.6f,0.2f); // Light yellow color
+                glVertex2f(-0.445f, 0.097f);
+                glVertex2f(-0.455f, 0.095f);
+                glColor3f(1.0f,1.0f,0.79f); // Brighter yellow
+                glVertex2f(-0.435f, 0.06f);
+                glVertex2f(-0.39f, 0.06f);
+
+                glEnd();
+            }
+
+            glBegin(GL_QUADS);
+            glColor3f(0.0, 0.4, 0.0); // Dark green for the upper body
+            glVertex2f(-.45,.188);
+            glVertex2f(-.45,.06);
+            glColor3f(1.0, 0.2, 0.2); // Red for the lower body
+            glVertex2f(-.6,.06);
+            glVertex2f(-.6,.188);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.00, 0.00, 0.00);
+            glVertex2f(-.45,.077);
+            glVertex2f(-.45,.069);
+            glVertex2f(-.46,.069);
+            glVertex2f(-.46,.077);
+            glEnd();
+
+            glLineWidth(6); // Set line width
+            glBegin(GL_LINES);
+            glColor3f(0.76, 0.77, 0.78);// Light gray color
+            glVertex2f(-.455f,.17f);
+            glVertex2f(-.455f,.12f);
+            glEnd();
+
+            glLineWidth(2);
+            glBegin(GL_LINES);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.59f,.12f);
+            glVertex2f(-.47f,.12f);
+            glEnd();
+
+            glLineWidth(2);
+            glBegin(GL_LINES);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.59f,.1f);
+            glVertex2f(-.47f,.1f);
+            glEnd();
+
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+
+            glPushMatrix();
+            glTranslatef(-.022,0,0);// Translate for the next window
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);// Light gray color for window grills
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-.044,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);// Black color for the headlight
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-.066,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-.088,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(-.11,0,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.76, 0.77, 0.78);
+            glVertex2f(-.465,.17);
+            glVertex2f(-.465,.14);
+            glVertex2f(-.48,.14);
+            glVertex2f(-.48,.17);
+            glEnd();
+            glPopMatrix();
+
+
+
+            GLfloat xb7=-0.49f;
+            GLfloat yb7=0.06f;
+            GLfloat radiusb7 =.02f;
+            glColor3f(0.10, 0.10, 0.10);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb7, yb7);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb7 + (radiusb7 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb7 + (radiusb7 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+            GLfloat xb8=-.49f;
+            GLfloat yb8=0.06f;
+            GLfloat radiusb8 =.014f;
+            glColor3f(0.47, 0.46, 0.46 );
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb8, yb8);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb8 + (radiusb8 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb8 + (radiusb8 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+
+            GLfloat xb9=-.57f;
+            GLfloat yb9=0.06f;
+            GLfloat radiusb9 =.02f;
+            glColor3f(0.10, 0.10, 0.10 );
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb9, yb9);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb9 + (radiusb9 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb9 + (radiusb9 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+
+            GLfloat xb10=-.57f;
+            GLfloat yb10=0.06f;
+            GLfloat radiusb10 =.014f;
+            glColor3f(0.47, 0.46, 0.46);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xb10, yb10);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xb10 + (radiusb10 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            yb10 + (radiusb10* sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            glLoadIdentity();// Reset the transformation matrix
+            glPopMatrix();// Restore the previous transformation matrix
+            glPopMatrix();
+        }
+        void s4_beach(){//N026
+
+
+     //sea............................................................................................
+
+        glPushMatrix();// Save the current matrix state to the stack.
+        glTranslatef(0,-.1,0);// Apply translation to the object.
+        glBegin(GL_QUADS);
+        glColor3f(0.0f,0.29f,0.6f);// Set the color for the quad (a shade of blue).
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);// Darker blue for s4_night-time effect
+        }
+
+        glVertex2f(-1.0f, -0.35f);
+        glVertex2f(1.0f, -0.35f);
+        glVertex2f(1.0f, -1.0f);
+        glVertex2f(-1.0f, -1.0f);
+        glEnd();
+
+       //c1..............................
+        glPushMatrix(); // Save the current transformation matrix.
+        glTranslatef(0,s4_c1,0); // Translate the object (move it along the y-axis by 'c1' units).
+        GLfloat xw1=-0.9f; // x-coordinate of the center of the first circle.
+        GLfloat yw1=-0.61f;// y-coordinate of the center of the first circle.
+        GLfloat radiusw1 =0.3f; // Radius of the circle.
+        glColor3f(0.0f,0.29f,0.6f); // Set color to a shade of blue.
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);// If it's s4_night, change the color to a darker blue.
+        }
+        glBegin(GL_TRIANGLE_FAN); // Start drawing a circle using GL_TRIANGLE_FAN.
+        glVertex2f(xw1, yw1); // Center of the circle.
+
+         // Loop to create vertices for the circle.
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw1 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw1 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();// End drawing the circle.
+        glPopMatrix();// Restore the previous matrix state.
+
+        //c2..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c2,0);
+        GLfloat xw2=0.3f;
+        GLfloat yw2=-0.61f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw2, yw2);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw2 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw2 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+
+        //c3..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c3,0);
+        GLfloat xw3=0.2f;
+        GLfloat yw3=-0.62f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw3, yw3);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw3 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw3 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c4..............................
+
+        glPushMatrix();
+        glTranslatef(0,s4_c4,0);
+        GLfloat xw4=0.1f;
+        GLfloat yw4=-0.63f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw4, yw4);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw4 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw4 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+
+        //c5..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c5,0);
+        GLfloat xw5=-0.2f;
+        GLfloat yw5=-0.62f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw5, yw5);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw5 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw5 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c6..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c6,0);
+        GLfloat xw6=-0.8f;
+        GLfloat yw6=-0.62f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw6, yw6);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw6 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw6 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c7..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c7,0);
+        GLfloat xw7=-0.7f;
+        GLfloat yw7=-0.63f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw7, yw7);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw7 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw7 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c8..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c8,0);
+        GLfloat xw8=-0.6f;
+        GLfloat yw8=-0.62f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw8, yw8);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw8 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw8 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c9..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c9,0);
+        GLfloat xw9=-0.5f;
+        GLfloat yw9=-0.61f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw9, yw9);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw9 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw9 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c10..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c10,0);
+        GLfloat xw10=-0.4f;
+        GLfloat yw10=-0.62f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw10, yw10);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw10 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw10 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c11..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c11,0);
+        GLfloat xw11=-0.05f;
+        GLfloat yw11=-0.63f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw11, yw11);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw11 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw11 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c12..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c12,0);
+        GLfloat xw12=0.4f;
+        GLfloat yw12=-0.61f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw12, yw12);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw12 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw12 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c13..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c13,0);
+        GLfloat xw13=0.5f;
+        GLfloat yw13=-0.62f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw13, yw13);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw13 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw13 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c14..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c14,0);
+        GLfloat xw14=0.6f;
+        GLfloat yw14=-0.63f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw14, yw14);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw14 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw14 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c15..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c15,0);
+        GLfloat xw15=0.7f;
+        GLfloat yw15=-0.61f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw15, yw15);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw15 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw15 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+
+        //c16..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c16,0);
+        GLfloat xw16=0.8f;
+        GLfloat yw16=-0.62f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw16, yw16);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw16 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw16 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        //c17..............................
+        glPushMatrix();
+        glTranslatef(0,s4_c17,0);
+        GLfloat xw17=0.9f;
+        GLfloat yw17=-0.63f;
+        glColor3f(0.0f,0.29f,0.6f);
+        if(s4_night)
+        {
+            glColor3f(0.0f, 0.09f, 0.4f);
+        }
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xw17, yw17);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xw17 + (radiusw1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yw17 + (radiusw1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+        glPopMatrix();
+
+        glPopMatrix();
+
+
+
+        // small.boat....................................................
+        glPushMatrix();// Save the current transformation matrix
+        glTranslatef(0,-.1,0);// Translate the boat downward by 0.1 units
+        if(!s4_night && ! s4_rain)
+        {
+            glPushMatrix();
+            glTranslatef(s4_run8,0,0); // Translate the boat horizontally by s4_run8 units (movement along x-axis)
+
+            glPushMatrix();
+            glTranslatef(0.01f, -0.2f, 0.0f);
+            glScalef(.5,.5,0); // Scale the boat to 50% of its original size in both x and y directions
+
+
+            glBegin(GL_POLYGON);
+
+            glColor3f(0.4f,0.0f,0.0f);// Set the color of the boat to dark red
+
+            // Define the vertices for the boat's hull (quadrilateral shape)
+            glVertex2f(-0.75f, -0.47f);
+            glVertex2f(-0.65f, -0.47f);
+            glVertex2f(-0.6f, -0.4f);
+            glVertex2f(-0.65f, -0.47f);
+            glVertex2f(-0.8f, -0.4f);
+            glVertex2f(-0.75f, -0.47f);
+            glVertex2f(-0.6f, -0.4f);
+            glVertex2f(-0.65f, -0.44f);
+            glVertex2f(-0.75f, -0.44f);
+            glVertex2f(-0.8f, -0.4f);
+            glVertex2f(-0.65f, -0.44f);
+            glVertex2f(-0.75f, -0.44f);
+            glEnd();
+
+            // Draw the boat's base (green rectangle)
+            glBegin(GL_QUADS);
+            glColor3f(0.0f,0.6f,0.0f); // Set the base color to green
+
+            glVertex2f(-0.72f, -0.39f);
+            glVertex2f(-0.67f, -0.39f);
+            glVertex2f(-0.65f, -0.435f);
+            glVertex2f(-0.7f, -0.435f);
+
+            glEnd(); // End the base drawing
+
+
+            // Draw the boat's mast (black triangle)
+            glBegin(GL_TRIANGLES);
+            glColor3f(0.0f,0.0f,0.0f); // Set the mast color to black
+
+            glVertex2f(-0.72f, -0.39f);
+            glVertex2f(-0.7f, -0.43f);
+            glVertex2f(-0.75f, -0.418f);
+            glEnd();
+
+            glLoadIdentity();// Reset the transformation to default
+            glPopMatrix(); // Restore previous transformation
+            glPopMatrix(); // Restore the boat's transformation
+        }
+        glPopMatrix();
+
+        //smallboat s4_night
+        if(s4_night || s4_rain)// Check if it's s4_night or raining
+        {
+            glPushMatrix();
+            glTranslatef(1.1,-.05,0); // Translate the boat horizontally
+
+            glPushMatrix();// Save transformation state for the next object
+            glTranslatef(0.01f, -0.2f, 0.0f);// Position the boat
+            glScalef(.5,.5,0);// Scale the boat size by 50%
+
+
+            // Draw the boat hull (polygon)
+            glBegin(GL_POLYGON);
+
+            glColor3f(0.4f,0.0f,0.0f);// Dark red color
+            glVertex2f(-0.75f, -0.47f);
+            glVertex2f(-0.65f, -0.47f);
+            glVertex2f(-0.6f, -0.4f);
+            glVertex2f(-0.65f, -0.47f);
+            glVertex2f(-0.8f, -0.4f);
+            glVertex2f(-0.75f, -0.47f);
+            glVertex2f(-0.6f, -0.4f);
+            glVertex2f(-0.65f, -0.44f);
+            glVertex2f(-0.75f, -0.44f);
+            glVertex2f(-0.8f, -0.4f);
+            glVertex2f(-0.65f, -0.44f);
+            glVertex2f(-0.75f, -0.44f);
+            glEnd();
+
+            glBegin(GL_QUADS); // Draw the boat's base (green rectangle)
+            glColor3f(0.0f,0.6f,0.0f); // Green color for the base
+
+            glVertex2f(-0.72f, -0.39f);
+            glVertex2f(-0.67f, -0.39f);
+            glVertex2f(-0.65f, -0.435f);
+            glVertex2f(-0.7f, -0.435f);
+            glEnd();
+
+            // Draw the boat's mast (black triangle)
+            glBegin(GL_TRIANGLES);
+            glColor3f(0.0f,0.0f,0.0f);// Black color for the mast
+
+            glVertex2f(-0.72f, -0.39f);
+            glVertex2f(-0.7f, -0.43f);
+            glVertex2f(-0.75f, -0.418f);
+            glEnd();
+
+            glLoadIdentity();// Reset transformations
+            glPopMatrix();// Restore previous transformation
+
+            glPopMatrix();// Restore the boat's transformation
+        }
+
+        //small boat copy...........................................................
+        glPushMatrix();
+        glTranslatef(0,-.1,0); // Save the current transformation state (matrix).
+        if(!s4_night && !s4_rain)// If it's neither s4_night nor s4_rain
+        {
+            glPushMatrix();
+            glTranslatef(s4_run9,0,0);// Translate the boat horizontally by s4_run9 units (for animation or movement).
+
+            glPushMatrix();
+            glTranslatef(0.09f,-0.3f, 0.0f);
+            glRotatef(180,0,1,0); // Rotate the boat by 180 degrees around the y-axis (flip horizontally).
+
+            glScalef(.5,.5,0);
+
+
+            glBegin(GL_POLYGON);
+
+            //// Define the vertices for the boat hull.
+            glColor3f(0.2f,0.1f,0.0f);// Set the color to a dark brown.
+            glVertex2f(-0.75f, -0.47f);
+            glVertex2f(-0.65f, -0.47f);
+            glVertex2f(-0.6f, -0.4f);
+            glVertex2f(-0.65f, -0.47f);
+            glVertex2f(-0.8f, -0.4f);
+            glVertex2f(-0.75f, -0.47f);
+            glVertex2f(-0.6f, -0.4f);
+            glVertex2f(-0.65f, -0.44f);
+            glVertex2f(-0.75f, -0.44f);
+            glVertex2f(-0.8f, -0.4f);
+            glVertex2f(-0.65f, -0.44f);
+            glVertex2f(-0.75f, -0.44f);
+
+            glEnd();
+
+            glBegin(GL_QUADS);
+
+            glColor3f(0.9f,0.5f,0.0f); // Set color to orange for the boat base.
+
+            // Define the vertices of the base rectangle.
+            glVertex2f(-0.72f, -0.39f);
+            glVertex2f(-0.67f, -0.39f);
+            glVertex2f(-0.65f, -0.435f);
+            glVertex2f(-0.7f, -0.435f);
+
+            glEnd();
+
+            glBegin(GL_TRIANGLES);
+            glColor3f(0.0f,0.0f,0.0f);// Draw the mast (black triangle)
+
+            glVertex2f(-0.72f, -0.39f);
+            glVertex2f(-0.7f, -0.43f);
+            glVertex2f(-0.75f, -0.418f);
+
+            glEnd();
+            glLoadIdentity();
+            glPopMatrix();
+
+            glPopMatrix();
+
+        }
+        glPopMatrix();
+
+        //s4_night
+            if(s4_night || s4_rain)
+            {
+                glPushMatrix();
+                glTranslatef(.17,.05,0);
+
+                glPushMatrix();
+                glTranslatef(0.09f,-0.3f, 0.0f);
+                glRotatef(180,0,1,0);
+
+                glScalef(.5,.5,0);
+
+
+                glBegin(GL_POLYGON);
+
+                glColor3f(0.2f,0.1f,0.0f);// Set color to dark brown
+
+            glVertex2f(-0.75f, -0.47f);  // Bottom left point
+            glVertex2f(-0.65f, -0.47f);  // Bottom right point
+            glVertex2f(-0.6f, -0.4f);   // Upper right point
+            glVertex2f(-0.65f, -0.47f);  // Closing the bottom right side of the hull
+            glVertex2f(-0.8f, -0.4f);    // Upper left point
+            glVertex2f(-0.75f, -0.47f);  // Closing the bottom left side of the hull
+            glVertex2f(-0.6f, -0.4f);    // Upper right point
+            glVertex2f(-0.65f, -0.44f);  // Upper right close point
+            glVertex2f(-0.75f, -0.44f);  // Upper left closing point
+            glVertex2f(-0.8f, -0.4f);    // Upper left point
+            glVertex2f(-0.65f, -0.44f);  // Upper right close point
+            glVertex2f(-0.75f, -0.44f);  // End the upper left closing point
+            glEnd();  // End of drawing the boat hull
+
+            glColor3f(0.9f,0.5f,0.0f);// Set the base color to orange
+
+            // Define the vertices of the base rectangle
+            glVertex2f(-0.72f, -0.39f);  // Bottom left of the base
+            glVertex2f(-0.67f, -0.39f);  // Bottom right of the base
+            glVertex2f(-0.65f, -0.435f); // Top right of the base
+            glVertex2f(-0.7f, -0.435f);  // Top left of the base
+            glEnd();  // End of drawing the base
+
+
+            // Draw the boat's mast (black triangle)
+            glBegin(GL_TRIANGLES);
+            glColor3f(0.0f, 0.0f, 0.0f);  // Set the mast color to black
+
+            // Define the vertices of the mast triangle
+            glVertex2f(-0.72f, -0.39f);  // Left point of the mast
+            glVertex2f(-0.7f, -0.43f);   // Right point of the mast
+            glVertex2f(-0.75f, -0.418f); // Peak of the mast
+            glEnd();  // End of drawing the mast
+
+            glLoadIdentity();
+            glPopMatrix();
+
+            glPopMatrix();
+
+        }
+        //big_boat...............................................................................................
+
+        glPushMatrix();
+        glTranslatef(s4_run10,0,0); // Move the boat horizontally based on s4_run10
+
+        glPushMatrix();
+        glTranslatef(0.01f,-0.3f, 0.0f);
+        glScalef(.7f,0.6f,0.0f);// Scale the boat (larger in width and smaller in height)
+
+        // Drawing the hull of the boat
+        glBegin(GL_QUADS);
+        glColor3f(0.6f,0.29f,0.0f);
+
+        glColor3f(0.6f, 0.29f, 0.0f);  // Set the hull color to a dark brown
+        glVertex2f(0.1f, -0.8f);   // Bottom left point
+        glVertex2f(0.5f, -0.8f);   // Bottom right point
+        glVertex2f(0.4f, -0.9f);   // Top right point
+        glVertex2f(0.2f, -0.9f);   // Top left point
+
+        glColor3f(0.0f, 0.0f, 0.0f);  // Set color to black for the next part
+        glVertex2f(0.6f, -0.8f);   // Bottom left point of the black part
+        glVertex2f(0.5f, -0.8f);   // Bottom right point
+        glVertex2f(0.4f, -0.9f);   // Top right point
+        glVertex2f(0.5f, -0.9f);   // Top left point
+
+        glColor3f(1.0f, 1.0f, 1.0f);  // Set color to white for this part
+        glVertex2f(0.18f, -0.88f);  // Bottom left point
+        glVertex2f(0.2f, -0.9f);   // Bottom right point
+        glColor3f(0.0f, 0.0f, 0.0f);  // Set color back to black
+        glVertex2f(0.4f, -0.9f);   // Top right point
+        glVertex2f(0.42f, -0.88f);  // Top left point
+
+        // Additional parts of the boat (base, other features)
+        glColor3f(0.5f, 0.5f, 0.5f);  // Gray color for the boat base
+        glVertex2f(0.15f, -0.75f);  // Bottom left point
+        glVertex2f(0.45f, -0.75f);  // Bottom right point
+        glVertex2f(0.45f, -0.8f);   // Top right point
+        glVertex2f(0.15f, -0.8f);   // Top left point
+
+        // White base color for another section
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glVertex2f(0.55f, -0.75f);  // Bottom left point
+        glVertex2f(0.45f, -0.75f);  // Bottom right point
+        glVertex2f(0.45f, -0.8f);   // Top right point
+        glVertex2f(0.55f, -0.8f);   // Top left point
+
+        // Blue section of the boat (upper side)
+        glColor3f(0.8f, 0.6f, 1.0f);  // Light blue color
+        glVertex2f(0.15f, -0.75f);  // Bottom left point
+        glVertex2f(0.45f, -0.75f);  // Bottom right point
+        glVertex2f(0.4f, -0.7f);    // Top right point
+        glVertex2f(0.15f, -0.7f);   // Top left point
+
+        glColor3f(0.6f, 0.6f, 1.0f);  // Slightly darker blue
+        glVertex2f(0.55f, -0.75f);  // Bottom left point
+        glVertex2f(0.45f, -0.75f);  // Bottom right point
+        glVertex2f(0.4f, -0.7f);    // Top right point
+        glVertex2f(0.5f, -0.7f);    // Top left point
+        glEnd();  // End drawing the hull
+
+
+        /**.................................... big boat-Pillar .......................................**/
+
+        glColor3f(0.0f,0.0f,0.0f);// Black color for the pillars
+        glBegin(GL_QUADS);
+        glVertex2f(0.18f, -0.65f);  // Bottom left point of pillar 1
+        glVertex2f(0.21f, -0.65f);  // Bottom right point
+        glVertex2f(0.21f, -0.7f);   // Top right point
+        glVertex2f(0.18f, -0.7f);   // Top left point
+        glEnd();  // End pillar drawing
+
+        // Draw the brown part of the pillars
+        glColor3f(0.6f, 0.29f, 0.0f);  // Brown color for the upper part of the pillars
+        glBegin(GL_QUADS);
+        glVertex2f(0.18f, -0.65f);  // Bottom left point of pillar 1
+        glVertex2f(0.21f, -0.65f);  // Bottom right point
+        glVertex2f(0.21f, -0.63f);  // Top right point
+        glVertex2f(0.18f, -0.63f);  // Top left point
+        glEnd();  // End drawing the brown part
+
+        glColor3f(0.0f,0.0f,0.0f);
+        glBegin(GL_QUADS);
+        glVertex2f(0.28f, -0.65f);
+        glVertex2f(0.31f, -0.65f);
+        glVertex2f(0.31f, -0.7f);
+        glVertex2f(0.28f, -0.7f);
+        glEnd();
+
+        glColor3f(0.6f,0.29f,0.0f);
+        glBegin(GL_QUADS);
+        glVertex2f(0.28f, -0.65f);
+        glVertex2f(0.31f, -0.65f);
+        glVertex2f(0.31f, -0.63f);
+        glVertex2f(0.28f, -0.63f);
+        glEnd();
+
+        glColor3f(0.0f,0.0f,0.0f);
+        glBegin(GL_QUADS);
+        glVertex2f(0.38f, -0.65f);
+        glVertex2f(0.41f, -0.65f);
+        glVertex2f(0.41f, -0.7f);
+        glVertex2f(0.38f, -0.7f);
+        glEnd();
+
+        glColor3f(0.6f,0.29f,0.0f);
+        glBegin(GL_QUADS);
+        glVertex2f(0.38f, -0.65f);
+        glVertex2f(0.41f, -0.65f);
+        glVertex2f(0.41f, -0.63f);
+        glVertex2f(0.38f, -0.63f);
+        glEnd();
+
+
+        /**.................................... big boat-design .......................................**/
+
+        glColor3f(0.6f,0.8f,1.0f);// Set the sail color (light blue)
+        if (s4_night)
+        {
+            glColor3f(0.9f,0.9f,0.0f);// Change sail color to yellow if it's s4_night
+        }
+        glBegin(GL_QUADS);
+        glVertex2f(0.16f, -0.79f);
+        glVertex2f(0.19f, -0.79f);
+        glVertex2f(0.19f, -0.76f);
+        glVertex2f(0.16f, -0.76f);
+        glEnd();
+
+        glPushMatrix();
+        glTranslatef(0.05f, 0.0f, 0.0f); // Move the sails horizontally
+        glColor3f(0.6f,0.8f,1.0f);
+        if (s4_night)
+        {
+            glColor3f(0.9f,0.9f,0.0f);
+        }
+        glBegin(GL_QUADS);
+        glVertex2f(0.16f, -0.79f);
+        glVertex2f(0.19f, -0.79f);
+        glVertex2f(0.19f, -0.76f);
+        glVertex2f(0.16f, -0.76f);
+        glEnd();
+
+        glPopMatrix();
+
+        glPushMatrix();
+        glTranslatef(0.1f, 0.0f, 0.0f);
+        glColor3f(0.6f,0.8f,1.0f);
+        if (s4_night)
+        {
+            glColor3f(0.9f,0.9f,0.0f);
+        }
+        glBegin(GL_QUADS);
+        glVertex2f(0.16f, -0.79f);
+        glVertex2f(0.19f, -0.79f);
+        glVertex2f(0.19f, -0.76f);
+        glVertex2f(0.16f, -0.76f);
+        glEnd();
+
+        glPopMatrix();
+
+        glPushMatrix();
+        glTranslatef(0.15f, 0.0f, 0.0f);
+        glColor3f(0.6f,0.8f,1.0f);
+        if (s4_night)
+        {
+            glColor3f(0.9f,0.9f,0.0f);
+        }
+        glBegin(GL_QUADS);
+        glVertex2f(0.16f, -0.79f);
+        glVertex2f(0.19f, -0.79f);
+        glVertex2f(0.19f, -0.76f);
+        glVertex2f(0.16f, -0.76f);
+        glEnd();
+
+        glPopMatrix();
+
+        glPushMatrix();
+        glTranslatef(0.2f, 0.0f, 0.0f);
+        glColor3f(0.6f,0.8f,1.0f);
+        if (s4_night)
+        {
+            glColor3f(0.9f,0.9f,0.0f);
+        }
+        glBegin(GL_QUADS);
+        glVertex2f(0.16f, -0.79f);
+        glVertex2f(0.19f, -0.79f);
+        glVertex2f(0.19f, -0.76f);
+        glVertex2f(0.16f, -0.76f);
+        glEnd();
+
+        glPopMatrix();
+
+        glPushMatrix();
+        glTranslatef(0.25f, 0.0f, 0.0f);
+        glColor3f(0.6f,0.8f,1.0f);
+        if (s4_night)
+        {
+            glColor3f(0.9f,0.9f,0.0f);
+        }
+        glBegin(GL_QUADS);
+        glVertex2f(0.16f, -0.79f);
+        glVertex2f(0.19f, -0.79f);
+        glVertex2f(0.19f, -0.76f);
+        glVertex2f(0.16f, -0.76f);
+        glEnd();
+
+        glPopMatrix();
+
+        glColor3f(0.6f,0.8f,1.0f);
+        if (s4_night)
+        {
+            glColor3f(0.9f,0.9f,0.0f);
+        }
+        glBegin(GL_QUADS);
+        glVertex2f(0.46f, -0.79f);
+        glVertex2f(0.54f, -0.79f);
+        glVertex2f(0.54f, -0.76f);
+        glVertex2f(0.46f, -0.76f);
+        glEnd();
+
+
+        GLfloat xboat1=0.175f;
+        GLfloat yboat1=-0.84f;
+        GLfloat radiusb =.015f;// Circle radius for decoration
+
+        glColor3f(1.0f, 1.0f, 1.0f); // Set color to white
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xboat1, yboat1);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xboat1 + (radiusb * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yboat1 + (radiusb * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+
+
+
+
+        glPushMatrix();
+        glTranslatef(0.045f, 0.0f, 0.0f);
+        GLfloat xboat2=0.18f;
+        GLfloat yboat2=-0.84f;
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xboat2, yboat2);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xboat2 + (radiusb * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yboat2 + (radiusb * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+
+        glPopMatrix();
+
+        glPushMatrix();
+        glTranslatef(0.095f, 0.0f, 0.0f);
+        GLfloat xboat3=0.18f;
+        GLfloat yboat3=-0.84f;
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xboat3, yboat3);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xboat3 + (radiusb * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yboat3 + (radiusb * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+
+        glPopMatrix();
+
+
+        glPushMatrix();
+        glTranslatef(0.145f, 0.0f, 0.0f);
+        GLfloat xboat4=0.18f;
+        GLfloat yboat4=-0.84f;
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xboat4, yboat4);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xboat4 + (radiusb * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yboat4 + (radiusb * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+
+        glPopMatrix();
+
+        glPushMatrix();
+        glTranslatef(0.195f, 0.0f, 0.0f);
+        GLfloat xboat5=0.18f;
+        GLfloat yboat5=-0.84f;
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xboat5, yboat5);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xboat5 + (radiusb * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yboat5 + (radiusb * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+
+        glPopMatrix();
+
+
+        glPushMatrix();
+        glTranslatef(0.245f, 0.0f, 0.0f);
+        GLfloat xboat6=0.18f;
+        GLfloat yboat6=-0.84f;
+        glColor3f(1.0f, 1.0f, 1.0f);
+        glBegin(GL_TRIANGLE_FAN);
+        glVertex2f(xboat6, yboat6);
+        for(int i = 0; i <= s4_triangleAmount; i++)
+        {
+            glVertex2f( xboat6 + (radiusb * cos(i *  s4_twicePi / s4_triangleAmount)),
+                        yboat6 + (radiusb * sin(i * s4_twicePi / s4_triangleAmount)) );
+        }
+        glEnd();
+
+        glPopMatrix();
+        glLoadIdentity();
+
+        glPopMatrix();
+
+        glPopMatrix();
+
+            }
+
+            void s4_displayScene()
+            {
+                s4_clearColor(0.0f, 0.7f, 0.4f, 1.0f); // Set background color to a greenish shade (daytime)
+                if(s4_night)
+                {
+                    s4_clearColor(0.07, 0.30, 0.15, 1);// If it's s4_night time, change the background color to a darker green
+                }
+
+                glClear(GL_COLOR_BUFFER_BIT);    // Clear the color buffer (remove previous frames to avoid overlap)
+
+
+
+            s4_sky();
+            s4_sun();
+            s4_moon();
+            s4_star();
+            s4_cloud();
+            s4_beach();
+
+            s4_hill1();
+            s4_hill2();
+            s4_hill3();
+            s4_hill4();
+            s4_hill5();
+            s4_hill6();
+
+
+
+            s4_lampUpSide();
+            s4_road();
+            s4_bus2();
+            s4_lamp2();
+            s4_leftBuilding();
+            s4_leftTree();
+            s4_secondBuilding();
+            s4_carForSecondBuilding();
+            s4_thirdBuilding();
+
+            s4_fourthBuilding();
+//            carForFourthBuilding();
+            s4_fifthBuilding();
+//            sixthBuilding();
+            s4_bus();
+
+            s4_rightTree();
+
+
+
+        //////tree-N017
+
+            glPushMatrix();
+            glTranslatef(1.f, .2f, 0.0f);
+            glScalef(.5,.5,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.4f, 0.0f, 0.0f);
+            glVertex2f(-0.64f, 0.2f);
+            glVertex2f(-0.64f, 0.3f);
+            glVertex2f(-0.65f, 0.3f);
+            glVertex2f(-0.65f, 0.2f);
+            glEnd();
+
+
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPushMatrix();
+            glTranslatef(-0.01f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPopMatrix();
+
+
+            glPushMatrix();
+            glTranslatef(0.02f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(0.01f, 0.02f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPopMatrix();
+
+            GLfloat xf1=-0.645f;
+            GLfloat yf1=0.3f;
+            GLfloat radiusf1 =0.039f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf1, yf1);
+            GLfloat twice1Pi = 1.0f * PI;
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf1 + (radiusf1 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf1 + (radiusf1 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+            GLfloat xf2=-0.645f;
+            GLfloat yf2=0.33f;
+            GLfloat radiusf2 =0.034f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf2, yf2);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf2 + (radiusf2 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf2 + (radiusf2 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xf3=-0.645f;
+            GLfloat yf3=0.36f;
+            GLfloat radiusf3 =0.029f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf3, yf3);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf3 + (radiusf3 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf3 + (radiusf3 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            glLoadIdentity();
+
+            glPopMatrix();
+
+
+            //tree-N017
+
+            glPushMatrix();
+            glTranslatef(1.01f, .15f, 0.0f);
+            glScalef(.5,.5,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.4f, 0.0f, 0.0f);
+            glVertex2f(-0.64f, 0.2f);
+            glVertex2f(-0.64f, 0.3f);
+            glVertex2f(-0.65f, 0.3f);
+            glVertex2f(-0.65f, 0.2f);
+            glEnd();
+
+
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPushMatrix();
+            glTranslatef(-0.01f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPopMatrix();
+
+
+            glPushMatrix();
+            glTranslatef(0.02f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(0.01f, 0.02f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPopMatrix();
+
+
+
+            GLfloat xf4=-0.645f;
+            GLfloat yf4=0.3f;
+            GLfloat radiusf4 =0.039f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf4, yf4);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf4 + (radiusf4 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf4 + (radiusf4 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+            GLfloat xf5=-0.645f;
+            GLfloat yf5=0.33f;
+            GLfloat radiusf5 =0.034f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf5, yf5);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf5 + (radiusf5 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf5 + (radiusf5 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xf6=-0.645f;
+            GLfloat yf6=0.36f;
+            GLfloat radiusf6 =0.029f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf6, yf6);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf6 + (radiusf6 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf6 + (radiusf6 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            glLoadIdentity();
+
+            glPopMatrix();
+
+            //tree-N017
+
+            glPushMatrix();
+            glTranslatef(.95f, .35f, 0.0f);
+            glScalef(.3,.3,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.4f, 0.0f, 0.0f);
+            glVertex2f(-0.64f, 0.2f);
+            glVertex2f(-0.64f, 0.3f);
+            glVertex2f(-0.65f, 0.3f);
+            glVertex2f(-0.65f, 0.2f);
+            glEnd();
+
+
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPushMatrix();
+            glTranslatef(-0.01f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPopMatrix();
+
+
+            glPushMatrix();
+            glTranslatef(0.02f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(0.01f, 0.02f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+
+
+            glEnd();
+
+
+            glPopMatrix();
+
+
+            GLfloat xf7=-0.645f;
+            GLfloat yf7=0.3f;
+            GLfloat radiusf7 =0.039f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf7, yf7);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf7 + (radiusf7 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf7 + (radiusf7 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+            GLfloat xf8=-0.645f;
+            GLfloat yf8=0.33f;
+            GLfloat radiusf8 =0.034f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf8, yf8);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf8 + (radiusf8 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf8 + (radiusf8 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xf9=-0.645f;
+            GLfloat yf9=0.36f;
+            GLfloat radiusf9 =0.029f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf9, yf9);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf9 + (radiusf9 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf9 + (radiusf9 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+            glLoadIdentity();
+            glPopMatrix();
+
+            //tree-N017
+
+            glPushMatrix();
+            glTranslatef(1.12f, .35f, 0.0f);
+            glScalef(.3,.3,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.4f, 0.0f, 0.0f);
+            glVertex2f(-0.64f, 0.2f);
+            glVertex2f(-0.64f, 0.3f);
+            glVertex2f(-0.65f, 0.3f);
+            glVertex2f(-0.65f, 0.2f);
+            glEnd();
+
+
+            glBegin(GL_TRIANGLES);
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+
+
+            glPushMatrix();
+            glTranslatef(-0.01f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+             glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+            glPopMatrix();
+
+
+            glPushMatrix();
+            glTranslatef(0.02f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+            glPopMatrix();
+
+            glPushMatrix();
+            glTranslatef(0.01f, 0.02f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+            glPopMatrix();
+
+
+            GLfloat xf10=-0.645f;
+            GLfloat yf10=0.3f;
+            GLfloat radiusf10 =0.039f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf10, yf10);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf10 + (radiusf10* cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf10 + (radiusf10 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+            GLfloat xf11=-0.645f;
+            GLfloat yf11=0.33f;
+            GLfloat radiusf11 =0.034f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf11, yf11);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf11 + (radiusf11 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf11 + (radiusf11 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xf12=-0.645f;
+            GLfloat yf12=0.36f;
+            GLfloat radiusf12 =0.029f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf12, yf12);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf12 + (radiusf12 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf12 + (radiusf12 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            glLoadIdentity();
+
+            glPopMatrix();
+
+
+            //tree-N017
+
+            glPushMatrix();
+            glTranslatef(1.16f, .35f, 0.0f);
+            glScalef(.3,.3,0);
+            glBegin(GL_QUADS);
+            glColor3f(0.4f, 0.0f, 0.0f);
+            glVertex2f(-0.64f, 0.2f);
+            glVertex2f(-0.64f, 0.3f);
+            glVertex2f(-0.65f, 0.3f);
+            glVertex2f(-0.65f, 0.2f);
+            glEnd();
+
+
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+
+
+            glPushMatrix();
+            glTranslatef(-0.01f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+            glPopMatrix();
+
+
+            glPushMatrix();
+            glTranslatef(0.02f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+            glPopMatrix();
+
+
+            glPushMatrix();
+            glTranslatef(0.01f, 0.02f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+            glPopMatrix();
+
+
+            GLfloat xf13=-0.645f;
+            GLfloat yf13=0.3f;
+            GLfloat radiusf13 =0.039f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf13, yf13);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf13 + (radiusf13* cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf13 + (radiusf13 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+            GLfloat xf14=-0.645f;
+            GLfloat yf14=0.33f;
+            GLfloat radiusf14 =0.034f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf14, yf14);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf14 + (radiusf14 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf14 + (radiusf14 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xf15=-0.645f;
+            GLfloat yf15=0.36f;
+            GLfloat radiusf15 =0.029f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xf15, yf15);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xf15 + (radiusf15 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yf15 + (radiusf15 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            glLoadIdentity();
+
+            glPopMatrix();
+
+
+        //buldings-N018
+
+            glPushMatrix();
+            glTranslatef(0.02f, 0.01f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+            glPopMatrix();
+
+
+            glPushMatrix();
+            glTranslatef(0.01f, 0.02f, 0.0f);
+            glBegin(GL_TRIANGLES);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.645f, 0.25f);
+            glVertex2f(-0.64f, 0.2f);
+
+            glColor3f(0.0f, 0.2f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.655f, 0.26f);
+            glVertex2f(-0.658f, 0.2f);
+
+
+            glColor3f(0.0f, 0.5f, 0.0f);
+            glVertex2f(-0.645f, 0.2f);
+            glVertex2f(-0.635f, 0.26f);
+            glVertex2f(-0.638f, 0.2f);
+            glEnd();
+            glPopMatrix();
+
+            GLfloat xt1=-0.645f;
+            GLfloat yt1=0.3f;
+            GLfloat radiust1 =0.039f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xt1, yt1);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xt1 + (radiust1 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yt1 + (radiust1 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+            GLfloat xt2=-0.645f;
+            GLfloat yt2=0.33f;
+            GLfloat radiust2 =0.034f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xt2, yt2);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xt2 + (radiust2 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yt2 + (radiust2 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xt3=-0.645f;
+            GLfloat yt3=0.36f;
+            GLfloat radiust3 =0.029f;
+            glColor3f(0.0f,0.2f,0.0f);
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xt3, yt3);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xt3 + (radiust3 * cos(i *  twice1Pi / s4_triangleAmount)),
+                            yt3 + (radiust3 * sin(i * twice1Pi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            glPopMatrix();
+
+            //rains
+
+            if(s4_rain)
+            {
+                // First s4_rain layer
+                glPushMatrix();
+                glTranslatef(s4_rain1x,s4_rain1y,0);// Translate the s4_rain to its position
+                glBegin(GL_LINES);// Begin drawing lines (raindrops)
+                glColor3f(1,1,1);// Set the color of the s4_rain to white
+
+                // Drawing vertical lines to represent individual raindrops
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+                glEnd();
+
+                // Duplicate layer of s4_rain with a small horizontal shift
+                glPushMatrix();
+                glTranslatef(-.05,0,0);// Translate the s4_rain slightly left
+                glBegin(GL_LINES);
+                glColor3f(1,1,1); // White color for the s4_rain
+
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+
+                glEnd();
+                glPopMatrix();// Pop the s4_rain shift matrix
+                glPopMatrix();// Pop the first s4_rain matrix
+
+                //rain2 <<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+                glPushMatrix();
+                glTranslatef(s4_rain3x,s4_rain3y,0);
+                glPushMatrix();
+
+                glTranslatef(-.0,-.4,0);
+                glBegin(GL_LINES);
+                glColor3f(1,1,1);
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+                glEnd();
+
+                glPushMatrix();
+                glTranslatef(-.05,0,0);
+                glBegin(GL_LINES);
+                glColor3f(1,1,1);
+
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+
+                glEnd();
+                glPopMatrix();
+
+                glPopMatrix();
+
+                glPopMatrix();
+                 //s4_rain 3 <<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+                glPushMatrix();
+                glTranslatef(s4_rain5x,s4_rain5y,0);
+
+                glPushMatrix();
+                glTranslatef(-.03,-.8,0);
+                glBegin(GL_LINES);
+                glColor3f(1,1,1);
+
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+
+                glEnd();
+
+                glPushMatrix();
+                glTranslatef(-.05,0,0);
+                glBegin(GL_LINES);
+                glColor3f(1,1,1);
+
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+
+                glEnd();
+                glPopMatrix();
+
+                glPopMatrix();
+
+                glPopMatrix();
+
+
+                //s4_rain 4 <<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+                glPushMatrix();
+                glTranslatef(s4_rain7x,s4_rain7y,0);
+
+                glPushMatrix();
+                glTranslatef(-.03,-1.2,0);
+                glBegin(GL_LINES);
+                glColor3f(1,1,1);
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+
+                glEnd();
+
+                glPushMatrix();
+                glTranslatef(-.05,0,0);
+                glBegin(GL_LINES);
+                glColor3f(1,1,1);
+
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+
+                glEnd();
+                glPopMatrix();
+
+                glPopMatrix();
+
+                glPopMatrix();
+
+                //s4_rain 5 <<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+                glPushMatrix();
+                glTranslatef(s4_rain9x,s4_rain9y,0);
+
+                glPushMatrix();
+                glTranslatef(-.03,-1.6,0);
+                glBegin(GL_LINES);
+                glColor3f(1,1,1);
+
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+
+                glEnd();
+
+                glPushMatrix();
+                glTranslatef(-.05,0,0);
+                glBegin(GL_LINES);
+                glColor3f(1,1,1);
+
+                glVertex2f(-.95,.9);
+                glVertex2f(-.955,.85);
+                glVertex2f(-.85,.9);
+                glVertex2f(-.855,.85);
+                glVertex2f(-.75,.9);
+                glVertex2f(-.755,.85);
+                glVertex2f(-.65,.9);
+                glVertex2f(-.655,.85);
+                glVertex2f(-.55,.9);
+                glVertex2f(-.555,.85);
+                glVertex2f(-.45,.9);
+                glVertex2f(-.455,.85);
+                glVertex2f(-.35,.9);
+                glVertex2f(-.355,.85);
+                glVertex2f(-.25,.9);
+                glVertex2f(-.255,.85);
+                glVertex2f(-.15,.9);
+                glVertex2f(-.155,.85);
+                glVertex2f(-.05,.9);
+                glVertex2f(-.055,.85);
+                glVertex2f(.05,.9);
+                glVertex2f(.045,.85);
+                glVertex2f(.15,.9);
+                glVertex2f(.145,.85);
+                glVertex2f(.25,.9);
+                glVertex2f(.245,.85);
+                glVertex2f(.35,.9);
+                glVertex2f(.345,.85);
+                glVertex2f(.45,.9);
+                glVertex2f(.445,.85);
+                glVertex2f(.55,.9);
+                glVertex2f(.545,.85);
+                glVertex2f(.65,.9);
+                glVertex2f(.645,.85);
+                glVertex2f(.75,.9);
+                glVertex2f(.745,.85);
+                glVertex2f(.85,.9);
+                glVertex2f(.845,.85);
+                glVertex2f(.95,.9);
+                glVertex2f(.945,.85);
+                glVertex2f(1.05,.9);
+                glVertex2f(1.045,.85);
+                glVertex2f(1.15,.9);
+                glVertex2f(1.145,.85);
+                glVertex2f(1.25,.9);
+                glVertex2f(1.245,.85);
+                glVertex2f(1.35,.9);
+                glVertex2f(1.345,.85);
+
+                glEnd();
+                glPopMatrix();
+
+                glPopMatrix();
+
+                glPopMatrix();
+
+
+            }
+
+            //render-"render" means to display or draw something on the screen.
+            glColor3f(0.0,0.0,0.0);// Render empty space (in black)
+            s4_renderBitmapString(0.52f, 0.5f, 0.0f, GLUT_BITMAP_9_BY_15, "");//display text on the screen using bitmap font
+
+            //glColor3f(0.0,0.0,0.0);// Render "BULDING-01" in white at the specified position
+            //s4_renderBitmapString(0.811f, 0.3f, 0.0f, GLUT_BITMAP_HELVETICA_10, "BULDING-01");
+
+
+            glColor3f(0.6,0.0,0.0);// Render "BULDING-02" in dark red at the specified position
+            s4_renderBitmapString(-0.85f, 0.4f, 0.0f, GLUT_BITMAP_HELVETICA_10, "BULDING-01");
+
+            glColor3f(1.0,1.0,1.0);// Render "BULDING-03" in white at the specified position
+            s4_renderBitmapString(-0.59f, 0.61f, 0.0f, GLUT_BITMAP_HELVETICA_10, "BULDING-02");
+             glColor3f(0.0,0.2,0.0);// Render "CASTLE" in dark green at the specified position
+            s4_renderBitmapString(0.11f, 0.375f, 0.0f, GLUT_BITMAP_HELVETICA_10, "             CASTLE          ");
+
+
+            ////ENDS Here
+
+                glFlush();  // Render now
+        }
+
+
+
 
 // ============================================================
 // UNIFIED DISPLAY  (final er moto; ekhane Scenario 1, 1-Rain, 2 ache)
