@@ -12105,6 +12105,398 @@ void s4_rightTree(){//tree-N017
             }
         }
 
+         void s4_star(){    // moon-N013
+            if(s4_night)
+            {
+                GLfloat xsm1=0.78f;
+                GLfloat ysm1=0.9f;
+                GLfloat radiussm1 =0.05f;
+                glColor3f(1.0f,1.0f,1.0);
+                glBegin(GL_TRIANGLE_FAN);
+                glVertex2f(xsm1, ysm1);
+                //GLfloat s4_twicePi = 2.0f * PI;
+                for(int i = 0; i <= s4_triangleAmount; i++)
+                {
+                    glVertex2f( xsm1 + (radiussm1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                                ysm1 + (radiussm1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+                }
+                glEnd();
+
+
+
+                GLfloat xsm2=0.8f;
+                GLfloat ysm2=0.9f;
+                glColor3f(0.0, 0.01, 0.02);
+                glBegin(GL_TRIANGLE_FAN);
+                glVertex2f(xsm2, ysm2);
+                for(int i = 0; i <= s4_triangleAmount; i++)
+                {
+                    glVertex2f( xsm2 + (radiussm1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                                ysm2 + (radiussm1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+                }
+                glEnd();
+
+            }
+
+            // star-N014
+            if(s4_night && !s4_rain)
+            {
+                glBegin(GL_POINTS);
+                glColor3f(1.0f,1.0f,1.0f);// Set star color to white
+                glVertex2f(-0.9f, 0.9f);
+                glVertex2f(-0.7f, 0.9f);
+                glVertex2f(-0.5f, 0.9f);
+                glVertex2f(-0.3f, 0.9f);
+                glVertex2f(-0.1f, 0.9f);
+                glVertex2f(0.1f, 0.9f);
+                glVertex2f(0.3f, 0.9f);
+                glVertex2f(0.5f, 0.9f);
+                glVertex2f(0.7f, 0.9f);
+                glVertex2f(0.9f, 0.9f);
+                glVertex2f(-0.98f, 0.93f);
+                glVertex2f(-0.88f, 0.94f);
+                glVertex2f(-0.68f, 0.91f);
+                glVertex2f(-0.55f, 0.92f);
+                glVertex2f(-0.45f, 0.93f);
+                glVertex2f(-0.25f, 0.94f);
+                glVertex2f(0.0f, 0.9f);
+                glVertex2f(0.13f, 0.91f);
+                glVertex2f(0.25f, 0.92f);
+                glVertex2f(0.37f, 0.93f);
+                glVertex2f(0.49f, 0.92f);
+                glVertex2f(-0.8f, 0.85f);
+                glVertex2f(-0.6f, 0.85f);
+                glVertex2f(-0.4f, 0.85f);
+                glVertex2f(-0.2f, 0.85f);
+                glVertex2f(0.0f, 0.85f);
+                glVertex2f(0.2f, 0.85f);
+                glVertex2f(0.4f, 0.85f);
+                glVertex2f(0.6f, 0.85f);
+                glVertex2f(0.8f, 0.85f);
+                glVertex2f(1.0f, 0.85f);
+
+                glEnd();
+            }
+        }
+        void s4_cloud(){//cloud-N016......................
+            glPushMatrix();
+            glTranslatef(s4_run1,0,0);// Apply translation to the first cloud
+
+            glPushMatrix();
+            glTranslatef(0.05f, 0.14f, 0.0f);
+            glScalef(.7,.8,0);// Scale the cloud (make it slightly smaller and more oval-shaped)
+
+            GLfloat xm1=-0.8f;
+            GLfloat ym1=0.9f;
+            GLfloat radiusm1 =0.08f;
+            glColor3f(0.95f,0.95f,0.95); // Default color (white)
+            if(s4_night)
+            {
+                glColor3f(0.5f,0.5f,0.5);// Darker color for the cloud if it's s4_night
+            }
+            if(s4_rain && !s4_night)
+            {
+                glColor3f(0.43, 0.63, 0.85); // Cloud color for rainy daytime
+            }
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xm1, ym1);// Center of the cloud
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xm1 + (radiusm1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            ym1 + (radiusm1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xm2=-0.72f;
+            GLfloat ym2=0.9f;
+            glColor3f(0.95f,0.95f,0.95);
+            if(s4_night)
+            {
+                glColor3f(0.5f,0.5f,0.5);
+            }
+            if(s4_rain && !s4_night)
+            {
+                glColor3f(0.43, 0.63, 0.85);
+            }
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xm2, ym2);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xm2 + (radiusm1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            ym2 + (radiusm1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xm3=-0.77f;
+            GLfloat ym3=0.82f;
+            GLfloat radiusm2 =0.05f;
+            glColor3f(0.95f,0.95f,0.95);
+            if(s4_night)
+            {
+                glColor3f(0.5f,0.5f,0.5);
+            }
+            if(s4_rain && !s4_night)
+            {
+                glColor3f(0.43, 0.63, 0.85);
+            }
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xm3, ym3);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xm3 + (radiusm2 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            ym3 + (radiusm2 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xm4=-0.85f;
+            GLfloat ym4=0.82f;
+            glColor3f(0.95f,0.95f,0.95);
+            if(s4_night)
+            {
+                glColor3f(0.5f,0.5f,0.5);
+            }
+            if(s4_rain && !s4_night)
+            {
+                glColor3f(0.43, 0.63, 0.85);
+            }
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xm4, ym4);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xm4 + (radiusm2 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            ym4 + (radiusm2 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+
+            GLfloat xm5=-0.69f;
+            GLfloat ym5=0.82f;
+            glColor3f(0.95f,0.95f,0.95);
+            if(s4_night)
+            {
+                glColor3f(0.5f,0.5f,0.5);
+            }
+            if(s4_rain && !s4_night)
+            {
+                glColor3f(0.43, 0.63, 0.85);
+            }
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xm5, ym5);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xm5 + (radiusm2 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            ym5 + (radiusm2 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            glLoadIdentity();
+            glPopMatrix();
+
+            glPopMatrix();
+            //cloud-N016...........
+            glPushMatrix();
+            glTranslatef(s4_run2,0,0);
+
+            glPushMatrix();
+            glTranslatef(0.3f, 0.4f, 0.0f);
+            glScalef(.6,.6,0);
+
+            GLfloat xcl1=0.8f;
+            GLfloat ycl1=0.83f;
+            GLfloat radiusm3 =0.08f;
+            glColor3f(0.95f,0.95f,0.95);
+            if(s4_night)
+            {
+                glColor3f(0.5f,0.5f,0.5);
+            }
+            if(s4_rain && !s4_night)
+            {
+                glColor3f(0.43, 0.63, 0.85);
+            }
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xcl1, ycl1);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xcl1 + (radiusm1 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            ycl1 + (radiusm1 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xcl2=0.84f;
+            GLfloat ycl2=0.76f;
+            GLfloat radiusm4 =0.08f;
+            glColor3f(0.95f,0.95f,0.95);
+            if(s4_night)
+            {
+                glColor3f(0.5f,0.5f,0.5);
+            }
+            if(s4_rain && !s4_night)
+            {
+                glColor3f(0.43, 0.63, 0.85);
+            }
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xcl2, ycl2);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xcl2 + (radiusm4 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            ycl2 + (radiusm4 * sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xcl3=0.725f;
+            GLfloat ycl3=0.79f;
+            GLfloat radiusm5 =0.092f;
+            glColor3f(0.95f,0.95f,0.95);
+            if(s4_night)
+            {
+                glColor3f(0.5f,0.5f,0.5);
+            }
+            if(s4_rain && !s4_night)
+            {
+                glColor3f(0.43, 0.63, 0.85);
+            }
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xcl3, ycl3);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xcl3 + (radiusm5 * cos(i *  s4_twicePi / s4_triangleAmount)),
+                            ycl3 + (radiusm5* sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+
+            GLfloat xcl4=0.72f;
+            GLfloat ycl4=0.88f;
+            GLfloat radiusm6 =0.06f;
+            glColor3f(0.95f,0.95f,0.95);
+            if(s4_night)
+            {
+                glColor3f(0.5f,0.5f,0.5);
+            }
+            if(s4_rain && !s4_night)
+            {
+                glColor3f(0.43, 0.63, 0.85);
+            }
+            glBegin(GL_TRIANGLE_FAN);
+            glVertex2f(xcl4, ycl4);
+            for(int i = 0; i <= s4_triangleAmount; i++)
+            {
+                glVertex2f( xcl4 + (radiusm6* cos(i *  s4_twicePi / s4_triangleAmount)),
+                            ycl4 + (radiusm6* sin(i * s4_twicePi / s4_triangleAmount)) );
+            }
+            glEnd();
+            glLoadIdentity();
+            glPopMatrix();
+
+            glPopMatrix();
+
+        }
+        void s4_lampUpSide()
+{
+    // Lamp 1
+    glBegin(GL_QUADS);
+
+    glColor3f(0.8f,0.9f,1.0f);
+
+    glVertex2f(-0.9025f, 0.21f);
+    glVertex2f(-0.8975f, 0.21f);
+    glVertex2f(-0.8975f, 0.11f);
+    glVertex2f(-0.9025f, 0.11f);
+
+    glVertex2f(-0.915f, 0.21f);
+    glVertex2f(-0.885f, 0.21f);
+    glVertex2f(-0.885f, 0.216f);
+    glVertex2f(-0.915f, 0.216f);
+
+    glEnd();
+
+    glPointSize(4);
+    glBegin(GL_POINTS);
+
+    if(s4_night)
+        glColor3f(0.9f,0.9f,0.0f);
+    else
+        glColor3f(0.0f,0.0f,0.0f);
+
+    glVertex2f(-0.915f, 0.213f);
+    glVertex2f(-0.885f, 0.213f);
+
+    glEnd();
+
+
+
+    // Lamp 2
+    glPushMatrix();
+    glTranslatef(0.8f,0.0f,0.0f);
+
+    glBegin(GL_QUADS);
+
+    glColor3f(0.8f,0.9f,1.0f);
+
+    glVertex2f(-0.9025f, 0.21f);
+    glVertex2f(-0.8975f, 0.21f);
+    glVertex2f(-0.8975f, 0.11f);
+    glVertex2f(-0.9025f, 0.11f);
+
+    glVertex2f(-0.915f, 0.21f);
+    glVertex2f(-0.885f, 0.21f);
+    glVertex2f(-0.885f, 0.216f);
+    glVertex2f(-0.915f, 0.216f);
+
+    glEnd();
+
+    glPointSize(4);
+    glBegin(GL_POINTS);
+
+    if(s4_night)
+        glColor3f(0.9f,0.9f,0.0f);
+    else
+        glColor3f(0.0f,0.0f,0.0f);
+
+    glVertex2f(-0.915f, 0.213f);
+    glVertex2f(-0.885f, 0.213f);
+
+    glEnd();
+
+    glPopMatrix();
+
+
+
+    // Lamp 3
+    glPushMatrix();
+    glTranslatef(1.6f,0.0f,0.0f);
+
+    glBegin(GL_QUADS);
+
+    glColor3f(0.8f,0.9f,1.0f);
+
+    glVertex2f(-0.9025f, 0.21f);
+    glVertex2f(-0.8975f, 0.21f);
+    glVertex2f(-0.8975f, 0.11f);
+    glVertex2f(-0.9025f, 0.11f);
+
+    glVertex2f(-0.915f, 0.21f);
+    glVertex2f(-0.885f, 0.21f);
+    glVertex2f(-0.885f, 0.216f);
+    glVertex2f(-0.915f, 0.216f);
+
+    glEnd();
+
+    glPointSize(4);
+    glBegin(GL_POINTS);
+
+    if(s4_night)
+        glColor3f(0.9f,0.9f,0.0f);
+    else
+        glColor3f(0.0f,0.0f,0.0f);
+
+    glVertex2f(-0.915f, 0.213f);
+    glVertex2f(-0.885f, 0.213f);
+
+    glEnd();
+
+    glPopMatrix();
+}
+
 
 // ============================================================
 // UNIFIED DISPLAY  (final er moto; ekhane Scenario 1, 1-Rain, 2 ache)
